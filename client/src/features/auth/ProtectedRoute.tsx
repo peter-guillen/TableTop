@@ -2,16 +2,16 @@ import type { ReactElement } from "react";
 import { Navigate } from "react-router-dom";
 import { useGetCurrentUserQuery } from "../auth/api/authApi.tsx";
 import { LoadingSpinner } from "../../shared/components/LoadingSpinner";
-import type { UserType } from "../users/userTypes.ts";
 
 interface ProtectedRouteProps {
   children: ReactElement;
-  roles?: UserType["role"][];
+  // One permission from the server's list, for example "content:edit"
+  permission?: string;
 }
 
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   children,
-  roles,
+  permission,
 }) => {
   const { data: currentUser, isLoading, isFetching } = useGetCurrentUserQuery();
 
@@ -20,7 +20,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   // mounted instead of swapping it for a spinner and losing its state
   if (isLoading || (isFetching && !currentUser)) return <LoadingSpinner />;
   if (!currentUser) return <Navigate to="/login" replace />;
-  if (roles && !roles.includes(currentUser.role)) {
+  if (permission && !currentUser.permissions.includes(permission)) {
     return <Navigate to="/forbidden" replace />;
   }
 

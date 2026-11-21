@@ -1,4 +1,4 @@
-import { UserFormData, UserType } from "../../users/userTypes";
+import { CurrentUser, UserFormData, UserType } from "../../users/userTypes";
 import { baseApi } from "../../../shared/api/baseApi.ts";
 
 type LoginCredentials = Pick<UserFormData, "email" | "password">;
@@ -6,7 +6,7 @@ type LoginCredentials = Pick<UserFormData, "email" | "password">;
 // A 401 from any endpoint is handled once, in shared/api/baseApi.ts
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getCurrentUser: builder.query<UserType, void>({
+    getCurrentUser: builder.query<CurrentUser, void>({
       query: () => "/api/auth/me",
       providesTags: ["Auth"],
     }),

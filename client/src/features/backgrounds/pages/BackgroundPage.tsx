@@ -13,7 +13,7 @@ export const BackgroundPage = () => {
         <Route
           path="create"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor"]}>
+            <ProtectedRoute permission="content:edit">
               <BackgroundForm />
             </ProtectedRoute>
           }
@@ -21,7 +21,7 @@ export const BackgroundPage = () => {
         <Route
           path=":id/edit"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor"]}>
+            <ProtectedRoute permission="content:edit">
               <BackgroundForm />
             </ProtectedRoute>
           }

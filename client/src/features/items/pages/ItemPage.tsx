@@ -13,7 +13,7 @@ export const ItemPage = () => {
         <Route
           path="create"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor"]}>
+            <ProtectedRoute permission="content:edit">
               <ItemForm />
             </ProtectedRoute>
           }
@@ -21,7 +21,7 @@ export const ItemPage = () => {
         <Route
           path=":id/edit"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor"]}>
+            <ProtectedRoute permission="content:edit">
               <ItemForm />
             </ProtectedRoute>
           }

@@ -103,9 +103,7 @@ export function ProfessionDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { data: currentUser } = useGetCurrentUserQuery();
-  const canEdit = ["admin", "moderator", "editor"].includes(
-    currentUser?.role ?? "",
-  );
+  const canEdit = currentUser?.permissions.includes("content:edit") ?? false;
 
   const {
     data: profession,
@@ -145,7 +143,7 @@ export function ProfessionDetails() {
             <span>Back to Professions</span>
           </button>
 
-          {/* Edit is only offered to roles the server lets edit */}
+          {/* Edit is only offered to users the server lets edit */}
           {canEdit && (
             <Link
               to={`/professions/${id}/edit`}

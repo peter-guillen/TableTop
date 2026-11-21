@@ -37,7 +37,7 @@ const router = createBrowserRouter(
         <Route
           path="/admin/*"
           element={
-            <ProtectedRoute roles={["admin", "moderator"]}>
+            <ProtectedRoute permission="content:delete">
               <AdminPage />
             </ProtectedRoute>
           }
@@ -45,7 +45,7 @@ const router = createBrowserRouter(
         <Route
           path="/create"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor"]}>
+            <ProtectedRoute permission="content:edit">
               <QuickActions />
             </ProtectedRoute>
           }

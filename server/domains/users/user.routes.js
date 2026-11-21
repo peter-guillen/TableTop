@@ -47,25 +47,25 @@ router.post("/register", signupLimiter, createUser);
 router.patch("/me/profile", checkAuthenticated, updateMyProfile);
 
 // Everything below is user management and admin-only
-router.get("/", checkAuthenticated, checkAuthorization(["admin"]), getAllUsers);
+router.get("/", checkAuthenticated, checkAuthorization("users:manage"), getAllUsers);
 router.get(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin"]),
+  checkAuthorization("users:manage"),
   validateObjectId,
   getUserById,
 );
 router.patch(
   "/:id/role",
   checkAuthenticated,
-  checkAuthorization(["admin"]),
+  checkAuthorization("users:manage"),
   validateObjectId,
   updateUserRole,
 );
 router.delete(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin"]),
+  checkAuthorization("users:manage"),
   validateObjectId,
   deleteUser,
 );
