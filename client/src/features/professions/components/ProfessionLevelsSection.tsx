@@ -16,7 +16,7 @@ import {
   line,
 } from "../../../shared/styles/theme.ts";
 
-// Spells, abilities and traits can be granted (techniques come from weapons)
+// Spells and traits can be granted (techniques come from weapons)
 interface PowerOption {
   _id: string;
   name: string;
@@ -37,7 +37,7 @@ const GRANT_TYPE_LABELS: Record<LevelGrant["type"], string> = {
   playerChoice: "Free pick (any power)",
 };
 
-const POWER_GROUPS: PowerGroup[] = ["spells", "abilities", "traits"];
+const POWER_GROUPS: PowerGroup[] = ["spells", "traits"];
 
 export const ProfessionLevelsSection = ({
   levelRewards,
@@ -270,7 +270,7 @@ export const ProfessionLevelsSection = ({
 
                           {grant.type === "playerChoice" && (
                             <p className={`text-sm md:mt-8 ${inkSubtle}`}>
-                              The player picks any spell, ability or trait.
+                              The player picks any spell or trait.
                             </p>
                           )}
                         </div>

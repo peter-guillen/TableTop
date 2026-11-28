@@ -709,13 +709,13 @@ const powerSeeds = [
   },
 
   // ============================================================
-  // ABILITIES
+  // FORMER ABILITIES (the ability kind was removed)
   // ============================================================
 
-  // 18. ABILITY — defensive reaction, granted by several items
+  // 18. TRAIT — defensive reaction, granted by several items
   {
     name: "Guard",
-    kind: "ability",
+    kind: "trait",
     description:
       "The user braces against an incoming blow, hardening their body for a brief moment.",
     targeting: {
@@ -746,10 +746,11 @@ const powerSeeds = [
     requirements: {},
   },
 
-  // 19. ABILITY — debuff curse, granted by several items
+  // 19. SPELL — debuff curse, granted by several items
   {
     name: "Weaken",
-    kind: "ability",
+    kind: "spell",
+    school: "necromancy",
     description:
       "A sapping curse drains the strength from the target's limbs.",
     targeting: {

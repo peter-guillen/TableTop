@@ -117,7 +117,7 @@ export interface StatCategory {
   stats: Stats[];
 }
 
-export type PowerGroup = "spells" | "abilities" | "traits";
+export type PowerGroup = "spells" | "traits";
 
 export interface LevelGrant {
   type: "auto" | "professionChoice" | "playerChoice";

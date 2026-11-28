@@ -183,7 +183,7 @@ export const MAX_LEVEL = 10;
 // Each character group starts with this many power slots; levelRewards[].slotIncreases add to it
 export const BASE_POWER_SLOTS = 3;
 
-export const POWER_GROUPS = ["spells", "abilities", "traits"];
+export const POWER_GROUPS = ["spells", "traits"];
 
 // Classless characters have no profession, so they follow this track instead.
 // Same shape as Profession.levelRewards.
@@ -202,7 +202,7 @@ export const CLASSLESS_LEVEL_REWARDS = [
     level: 3,
     grants: [{ type: "playerChoice" }],
     statIncreases: [],
-    slotIncreases: [{ group: "abilities", value: 1 }],
+    slotIncreases: [{ group: "spells", value: 1 }],
   },
   {
     level: 4,

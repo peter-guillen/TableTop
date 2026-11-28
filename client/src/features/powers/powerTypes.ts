@@ -4,7 +4,7 @@ import type {
   StatModifier,
 } from "../../shared/constants/constantTypes";
 
-export type PowerKind = "spell" | "ability" | "technique" | "trait";
+export type PowerKind = "spell" | "technique" | "trait";
 
 export type SpellSchool =
   | "evocation"

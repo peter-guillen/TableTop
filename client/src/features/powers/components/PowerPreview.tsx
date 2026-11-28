@@ -8,7 +8,6 @@ import {
   GiBlood,
   GiWarlockEye,
   GiBroadsword,
-  GiStarSwirl,
   GiFamilyTree,
 } from "react-icons/gi";
 
@@ -20,11 +19,10 @@ interface PowerPreviewProps {
   conditionsById?: Record<string, Condition>;
 }
 
-// Icon fallback by kind — used when there's no school (technique/ability/trait)
+// Icon fallback by kind — used when there's no school (technique/trait)
 const kindIconMap: Record<PowerKind, typeof GiIceBolt> = {
   spell: GiSparkSpirit,
   technique: GiBroadsword,
-  ability: GiStarSwirl,
   trait: GiFamilyTree,
 };
 

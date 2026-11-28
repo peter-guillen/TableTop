@@ -81,12 +81,12 @@ export function ProfessionForm() {
     levelRewards: Profession["levelRewards"],
   ) => setFormData((prev) => ({ ...prev, levelRewards }));
 
-  // Level grants can hand out spells, abilities and traits
+  // Level grants can hand out spells and traits
   // (techniques come from weapons, so they're left out)
   const grantablePowers = powers.filter(
     (p): p is typeof p & { _id: string } =>
       p._id !== undefined &&
-      (p.kind === "spell" || p.kind === "ability" || p.kind === "trait"),
+      (p.kind === "spell" || p.kind === "trait"),
   );
 
   const itemOptions = items.filter(

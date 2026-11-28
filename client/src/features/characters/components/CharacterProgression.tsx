@@ -11,13 +11,11 @@ import type { PowerGroup } from "../../../shared/constants/constantTypes";
 // Techniques are left out on purpose: they come from weapon properties
 const KIND_TO_GROUP: Record<string, PowerGroup> = {
   spell: "spells",
-  ability: "abilities",
   trait: "traits",
 };
 
 const GROUP_LABELS: Record<PowerGroup, string> = {
   spells: "Spells",
-  abilities: "Abilities",
   traits: "Traits",
 };
 
@@ -65,7 +63,7 @@ export const CharacterProgression = ({
     slotsAfter[group] += value;
   });
 
-  const owned = [...powers.spells, ...powers.abilities, ...powers.traits];
+  const owned = [...powers.spells, ...powers.traits];
   const autoIds = grants
     .filter((g) => g.type === "auto" && g.trait)
     .map((g) => g.trait as string);

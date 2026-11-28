@@ -63,7 +63,7 @@ const contentTypes = [
   {
     label: "Power",
     plural: "Powers",
-    description: "Spells, techniques, abilities, and traits.",
+    description: "Spells, techniques and traits.",
     to: "/powers",
     icon: LuSparkles,
   },

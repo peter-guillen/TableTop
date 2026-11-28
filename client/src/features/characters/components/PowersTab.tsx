@@ -15,7 +15,6 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
 
   const groups: { label: string; key: keyof Powers; kinds: string[] }[] = [
     { label: "Spells", key: "spells", kinds: ["spell"] },
-    { label: "Abilities", key: "abilities", kinds: ["ability"] },
     { label: "Traits", key: "traits", kinds: ["trait"] },
   ];
 

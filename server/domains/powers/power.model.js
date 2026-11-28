@@ -11,7 +11,7 @@ const PowerSchema = new mongoose.Schema(
     name: { type: String, required: true, unique: true },
     kind: {
       type: String,
-      enum: ["spell", "technique", "ability", "trait"],
+      enum: ["spell", "technique", "trait"],
       required: true,
     },
     description: { type: String, required: true },

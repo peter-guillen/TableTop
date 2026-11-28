@@ -7,11 +7,19 @@ const base = { name: "Test", description: "D" };
 
 describe("Power pre('validate') rules", () => {
   it("rejects a non-spell with a school as a 400", async () => {
-    const power = new Power({ ...base, kind: "ability", school: "evocation" });
+    const power = new Power({ ...base, kind: "trait", school: "evocation" });
 
     await expect(power.validate()).rejects.toMatchObject({
       status: 400,
-      message: "ability documents cannot declare a school",
+      message: "trait documents cannot declare a school",
+    });
+  });
+
+  it("rejects the removed ability kind", async () => {
+    const power = new Power({ ...base, kind: "ability" });
+
+    await expect(power.validate()).rejects.toMatchObject({
+      name: "ValidationError",
     });
   });
 
@@ -33,10 +41,7 @@ describe("Power pre('validate') rules", () => {
     });
   });
 
-  it("accepts an ability, technique and trait sent without a school", async () => {
-    await expect(
-      new Power({ ...base, kind: "ability" }).validate(),
-    ).resolves.toBeUndefined();
+  it("accepts a technique and a trait sent without a school", async () => {
     await expect(
       new Power({
         ...base,

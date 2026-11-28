@@ -11,7 +11,7 @@ import { FilterDropdown } from "../../../shared/components/FilterDropdown.tsx";
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner.tsx";
 import { SearchInput } from "../../../shared/components/SearchInput.tsx";
 
-const KIND_OPTIONS = ["spell", "technique", "ability", "trait"] as const;
+const KIND_OPTIONS = ["spell", "technique", "trait"] as const;
 const KIND_TABS = ["all", ...KIND_OPTIONS] as const;
 
 const SCHOOL_OPTIONS = [
@@ -35,7 +35,6 @@ const WEAPON_TAG_OPTIONS = [
   "two-handed",
 ] as const;
 
-const ABILITY_OPTIONS: string[] = []; // placeholder — swap in real values later
 const TRAIT_OPTIONS: string[] = []; // placeholder — swap in real values later
 
 export const PowerList = () => {
@@ -53,9 +52,6 @@ export const PowerList = () => {
 
   const [selectedSchools, setSelectedSchools] = useState<string[]>([]);
   const [selectedWeaponTags, setSelectedWeaponTags] = useState<string[]>([]);
-  const [selectedAbilityOptions, setSelectedAbilityOptions] = useState<
-    string[]
-  >([]);
   const [selectedTraitOptions, setSelectedTraitOptions] = useState<string[]>(
     [],
   );
@@ -96,8 +92,8 @@ export const PowerList = () => {
       if (!hasMatch) return false;
     }
 
-    // ability/trait filters have no real field to match against yet —
-    // selectedAbilityOptions/selectedTraitOptions are wired up but no-op
+    // trait filters have no real field to match against yet —
+    // selectedTraitOptions is wired up but no-op
     // until those option lists and their matching power fields are built
 
     return true;
@@ -108,11 +104,9 @@ export const PowerList = () => {
       ? selectedSchools.length
       : selectedKind === "technique"
         ? selectedWeaponTags.length
-        : selectedKind === "ability"
-          ? selectedAbilityOptions.length
-          : selectedKind === "trait"
-            ? selectedTraitOptions.length
-            : 0;
+        : selectedKind === "trait"
+          ? selectedTraitOptions.length
+          : 0;
 
   return (
     <>
@@ -161,7 +155,6 @@ export const PowerList = () => {
                   onClear={() => {
                     setSelectedSchools([]);
                     setSelectedWeaponTags([]);
-                    setSelectedAbilityOptions([]);
                     setSelectedTraitOptions([]);
                   }}
                 >
@@ -180,15 +173,6 @@ export const PowerList = () => {
                       options={WEAPON_TAG_OPTIONS}
                       selected={selectedWeaponTags}
                       onChange={setSelectedWeaponTags}
-                    />
-                  )}
-
-                  {selectedKind === "ability" && (
-                    <FilterCheckboxGroup
-                      label="Ability Filters"
-                      options={ABILITY_OPTIONS}
-                      selected={selectedAbilityOptions}
-                      onChange={setSelectedAbilityOptions}
                     />
                   )}
 

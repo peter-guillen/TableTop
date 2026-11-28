@@ -48,7 +48,6 @@ const SIGNED_STATS: string[] = ["might"];
 
 const POWER_GROUPS = [
   { label: "Spells", key: "spells" },
-  { label: "Abilities", key: "abilities" },
   { label: "Traits", key: "traits" },
 ] as const;
 

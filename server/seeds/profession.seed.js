@@ -38,7 +38,7 @@ const MARTIAL_REWARDS = [
       { stat: STATS.HP_MAX, value: 5 },
       { stat: STATS.MP_MAX, value: 5 },
     ],
-    slotIncreases: [{ group: "abilities", value: 1 }],
+    slotIncreases: [{ group: "spells", value: 1 }],
   },
   {
     level: 8,

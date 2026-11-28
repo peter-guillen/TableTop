@@ -64,7 +64,6 @@ export const PowerBasicInfoSection = ({
             </option>
             <option value="spell">Spell</option>
             <option value="technique">Technique</option>
-            <option value="ability">Ability</option>
             <option value="trait">Trait</option>
           </select>
         </div>
