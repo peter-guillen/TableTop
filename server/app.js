@@ -2,12 +2,46 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
+import mongoose from "mongoose";
 
 const app = express();
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 
 // Security headers on every response. Also removes x-powered-by: Express
 app.use(helmet());
+
+// One JSON log line per request (ROADMAP item 23): method, path without the
+// query string, status and duration. No IPs, bodies, cookies or headers.
+// Health checks are skipped, since Railway can call them every few seconds
+app.use((req, res, next) => {
+  if (req.path === "/api/health") return next();
+  const start = process.hrtime.bigint();
+  res.on("finish", () => {
+    console.log(
+      JSON.stringify({
+        time: new Date().toISOString(),
+        level: "info",
+        event: "request",
+        method: req.method,
+        path: req.originalUrl.split("?")[0],
+        status: res.statusCode,
+        ms: Number((process.hrtime.bigint() - start) / 1_000_000n),
+      }),
+    );
+  });
+  next();
+});
+
+// Health check (ROADMAP item 23). Public, and says only whether the server
+// can reach MongoDB: 200 when connected, 503 otherwise, so a health checker
+// (such as Railway's) sees a server that's up but can't serve data
+app.get("/api/health", (req, res) => {
+  const connected = mongoose.connection.readyState === 1;
+  res.status(connected ? 200 : 503).json({
+    status: connected ? "ok" : "unavailable",
+    db: connected ? "connected" : "disconnected",
+  });
+});
 
 // No trust proxy on purpose. Behind Netlify -> Railway, X-Forwarded-For
 // holds Netlify's egress address, not the visitor's, so no hop count gives
@@ -75,8 +109,19 @@ app.use((err, req, res, next) => {
   if (err.status >= 400 && err.status < 500) {
     return res.status(err.status).json({ error: err.message });
   }
-  // Anything else is a server failure. Log the details, but don't send them
-  console.error(err);
+  // Anything else is a server failure. Log the details (one JSON line, the
+  // stack included), but don't send them
+  console.error(
+    JSON.stringify({
+      time: new Date().toISOString(),
+      level: "error",
+      event: "unhandled_error",
+      method: req.method,
+      path: req.originalUrl.split("?")[0],
+      message: err?.message,
+      stack: err?.stack,
+    }),
+  );
   res.status(500).json({ error: "Something went wrong" });
 });
 

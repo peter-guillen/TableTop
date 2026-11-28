@@ -8,6 +8,7 @@ import {
   afterEach,
 } from "vitest";
 import request from "supertest";
+import mongoose from "mongoose";
 import app from "./app.js";
 import User from "./domains/users/user.model.js";
 
@@ -91,7 +92,65 @@ describe("error handler", () => {
     expect(res.status).toBe(500);
     expect(res.body).toEqual({ error: "Something went wrong" });
     expect(JSON.stringify(res.body)).not.toContain("secret");
-    expect(console.error).toHaveBeenCalled();
+    // One JSON line with the details, which stay in the log
+    const line = JSON.parse(console.error.mock.calls.at(-1)[0]);
+    expect(line).toMatchObject({
+      level: "error",
+      event: "unhandled_error",
+      method: "POST",
+      path: "/api/auth/login",
+      message: "secret connection string in this message",
+    });
+    expect(line.stack).toContain("Error: secret connection string");
+  });
+});
+
+describe("GET /api/health", () => {
+  it("answers 200 when MongoDB is connected", async () => {
+    vi.spyOn(mongoose.connection, "readyState", "get").mockReturnValue(1);
+
+    const res = await request(server).get("/api/health");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ status: "ok", db: "connected" });
+  });
+
+  it("answers 503 when MongoDB isn't connected", async () => {
+    // 0 = disconnected
+    vi.spyOn(mongoose.connection, "readyState", "get").mockReturnValue(0);
+
+    const res = await request(server).get("/api/health");
+
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ status: "unavailable", db: "disconnected" });
+  });
+});
+
+describe("request log", () => {
+  it("writes one JSON line per request, without the query string", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+
+    await request(server).get("/api/nothing-here?email=someone@example.com");
+
+    const lines = log.mock.calls.map(([text]) => JSON.parse(text));
+    const line = lines.find((entry) => entry.event === "request");
+    expect(line).toMatchObject({
+      level: "info",
+      method: "GET",
+      path: "/api/nothing-here",
+      status: 404,
+    });
+    expect(typeof line.ms).toBe("number");
+    expect(typeof line.time).toBe("string");
+    expect(JSON.stringify(lines)).not.toContain("someone@example.com");
+  });
+
+  it("skips health checks", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+
+    await request(server).get("/api/health");
+
+    expect(log).not.toHaveBeenCalled();
   });
 });
 

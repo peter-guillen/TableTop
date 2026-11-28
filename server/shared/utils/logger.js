@@ -10,7 +10,15 @@ async function logAction({ userId, action, target, targetId, metadata }) {
       metadata,
     });
   } catch (err) {
-    console.error("Failed to write activity log:", err.message);
+    console.error(
+      JSON.stringify({
+        time: new Date().toISOString(),
+        level: "error",
+        event: "activity_log_failed",
+        action,
+        message: err.message,
+      }),
+    );
   }
 }
 

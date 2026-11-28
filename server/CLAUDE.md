@@ -13,7 +13,7 @@ npm run test:coverage
 node seeds/power.seed.js    # each seed is runnable directly; it WIPES that collection and reinserts
 ```
 
-`.env`: `MONGODB_URI`, `JWT_SECRET`, `PEPPER` (read by `user.model.js` for password hashing). Optional: `PORT`, `CLIENT_URL` (CORS origin, default `http://localhost:5173`), `NODE_ENV`, `NETLIFY_PROXY_SECRET` (production only: lets the rate limiters trust Netlify's client IP header, see `shared/middlewares/clientIpKey.js`).
+`.env`: `MONGODB_URI`, `JWT_SECRET`, `PEPPER` (read by `user.model.js` for password hashing). `server.js` refuses to start without `JWT_SECRET` and `PEPPER` (and, in production, `MONGODB_URI`). Optional: `PORT`, `CLIENT_URL` (CORS origin, default `http://localhost:5173`), `NODE_ENV`, `NETLIFY_PROXY_SECRET` (production only: lets the rate limiters trust Netlify's client IP header, see `shared/middlewares/clientIpKey.js`).
 
 ## Language
 
@@ -21,7 +21,7 @@ node seeds/power.seed.js    # each seed is runnable directly; it WIPES that coll
 
 ## Structure
 
-- `app.js` builds the Express app and mounts every router under `/api/<domain>`. `server.js` connects to Mongo and listens. Tests import `app.js` directly, so no DB connection is needed. A new domain must be mounted in `app.js`.
+- `app.js` builds the Express app and mounts every router under `/api/<domain>`. `server.js` loads `.env` (its first import, `dotenv/config`), runs the startup checks, connects to Mongo (exiting with code 1 if that fails), listens, and shuts down cleanly on SIGTERM/SIGINT. Tests import `app.js` directly, so no DB connection is needed. A new domain must be mounted in `app.js`.
 - Each domain lives in `domains/<name>/` as `<name>.model.js`, `<name>.routes.js`, `<name>.controller.js`, `<name>.service.js`, plus tests next to them.
 
 ## Domain rules
@@ -40,7 +40,8 @@ node seeds/power.seed.js    # each seed is runnable directly; it WIPES that coll
 
 ## Known issues
 
-- `app.js` reads `CLIENT_URL` before `server.js` calls `dotenv.config()` (ESM imports run first), so `CLIENT_URL` from `.env` is ignored (ROADMAP item 6).
+- Logs are JSON lines through `console` (`{ time, level, event, ... }`), with no logging library: one line per request (method, path without the query string, status, ms; never IPs, bodies or cookies), plus startup, shutdown, DB and error events. Write new log calls the same way, inline.
+- `GET /api/health` is public: 200 `{ status: "ok", db: "connected" }` when Mongo is connected, otherwise 503. It isn't request-logged.
 - All server tests pass. Any failure is real.
 - The production database is named `test` (ROADMAP item 27).
 
