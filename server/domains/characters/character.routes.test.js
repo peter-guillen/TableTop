@@ -1,10 +1,33 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  afterAll,
+  afterEach,
+} from "vitest";
 import request from "supertest";
 import jwt from "jsonwebtoken";
 import app from "../../app.js";
 import Character from "./character.model.js";
 import User from "../users/user.model.js";
 import RevokedToken from "../auth/revokedToken.model.js";
+
+// One server per file, bound to 127.0.0.1 explicitly. supertest(app) listens
+// on all interfaces but connects to 127.0.0.1, and on macOS another process
+// (say, a test run in another checkout) can hold 127.0.0.1 on the same port
+// and answer instead, which shows up as a stray 404.
+let server;
+
+beforeAll(async () => {
+  server = app.listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
+});
+
+afterAll(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -23,7 +46,7 @@ describe("character routes", () => {
     });
     const findOne = vi.spyOn(Character, "findOne");
 
-    const res = await request(app)
+    const res = await request(server)
       .get("/api/characters/not-an-id")
       .set("Cookie", `token=${token}`);
 

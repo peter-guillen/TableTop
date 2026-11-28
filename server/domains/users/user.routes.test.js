@@ -1,10 +1,33 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  afterAll,
+  afterEach,
+} from "vitest";
 import request from "supertest";
 import jwt from "jsonwebtoken";
 import app from "../../app.js";
 import User from "./user.model.js";
 import RevokedToken from "../auth/revokedToken.model.js";
 import { logAction } from "../../shared/utils/logger.js";
+
+// One server per file, bound to 127.0.0.1 explicitly. supertest(app) listens
+// on all interfaces but connects to 127.0.0.1, and on macOS another process
+// (say, a test run in another checkout) can hold 127.0.0.1 on the same port
+// and answer instead, which shows up as a stray 404.
+let server;
+
+beforeAll(async () => {
+  server = app.listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
+});
+
+afterAll(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
 
 // The activity log would wait on a database these tests don't have
 vi.mock("../../shared/utils/logger.js", () => ({ logAction: vi.fn() }));
@@ -19,7 +42,7 @@ afterEach(() => {
 
 describe("POST /api/users/register", () => {
   it("returns 400 instead of crashing when the body is empty", async () => {
-    const res = await request(app).post("/api/users/register").send({});
+    const res = await request(server).post("/api/users/register").send({});
 
     expect(res.status).toBe(400);
     expect(res.body.message).toContain("username");
@@ -28,7 +51,7 @@ describe("POST /api/users/register", () => {
   });
 
   it("returns 400 when only some fields are sent", async () => {
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/users/register")
       .send({ email: "someone@example.com" });
 
@@ -40,7 +63,7 @@ describe("POST /api/users/register", () => {
   it("returns 400 when the email is already registered", async () => {
     vi.spyOn(User.prototype, "save").mockRejectedValue({ code: 11000 });
 
-    const res = await request(app).post("/api/users/register").send({
+    const res = await request(server).post("/api/users/register").send({
       username: "someone",
       email: "someone@example.com",
       password: "a-password",
@@ -55,7 +78,7 @@ describe("POST /api/users/register", () => {
       new Error("connection lost"),
     );
 
-    const res = await request(app).post("/api/users/register").send({
+    const res = await request(server).post("/api/users/register").send({
       username: "someone",
       email: "someone@example.com",
       password: "a-password",
@@ -69,7 +92,7 @@ describe("POST /api/users/register", () => {
     vi.spyOn(User.prototype, "save").mockResolvedValue();
     vi.stubEnv("JWT_SECRET", "test-secret");
 
-    const res = await request(app).post("/api/users/register").send({
+    const res = await request(server).post("/api/users/register").send({
       username: "someone",
       email: "someone@example.com",
       password: "a-password",
@@ -89,7 +112,7 @@ describe("POST /api/users/register", () => {
     vi.spyOn(User.prototype, "save").mockResolvedValue();
     vi.stubEnv("JWT_SECRET", "test-secret");
 
-    const res = await request(app).post("/api/users/register").send({
+    const res = await request(server).post("/api/users/register").send({
       username: "someone",
       email: "someone@example.com",
       password: "a-password",
@@ -110,7 +133,7 @@ describe("POST /api/users/register", () => {
     vi.stubEnv("JWT_SECRET", "test-secret");
     vi.stubEnv("NODE_ENV", "production");
 
-    const res = await request(app).post("/api/users/register").send({
+    const res = await request(server).post("/api/users/register").send({
       username: "someone",
       email: "someone@example.com",
       password: "a-password",
@@ -137,7 +160,7 @@ describe("user admin routes: errors get a response instead of crashing", () => {
       select: () => ({ lean: () => Promise.reject(new Error("connection lost")) }),
     });
 
-    const res = await request(app)
+    const res = await request(server)
       .get("/api/users")
       .set("Cookie", `token=${token}`);
 
@@ -155,7 +178,7 @@ describe("user admin routes: errors get a response instead of crashing", () => {
       jwtid: "t1",
     });
 
-    const res = await request(app)
+    const res = await request(server)
       .delete("/api/users/not-an-id")
       .set("Cookie", `token=${token}`);
 
@@ -181,7 +204,7 @@ describe("user admin routes: errors get a response instead of crashing", () => {
     });
     const findByIdAndDelete = vi.spyOn(User, "findByIdAndDelete");
 
-    const res = await request(app)
+    const res = await request(server)
       .delete("/api/users/6a580c1ec136c681a00e62c6")
       .set("Cookie", `token=${token}`);
 
@@ -201,7 +224,7 @@ describe("user admin routes: errors get a response instead of crashing", () => {
     });
     const findByIdAndDelete = vi.spyOn(User, "findByIdAndDelete");
 
-    const res = await request(app)
+    const res = await request(server)
       .delete("/api/users/6a580c1ec136c681a00e62c5")
       .set("Cookie", `token=${token}`);
 
@@ -221,7 +244,7 @@ describe("user admin routes: errors get a response instead of crashing", () => {
     });
     const findByIdAndUpdate = vi.spyOn(User, "findByIdAndUpdate");
 
-    const res = await request(app)
+    const res = await request(server)
       .patch("/api/users/6a580c1ec136c681a00e62c5/role")
       .set("Cookie", `token=${token}`)
       .send({ role: "user" });

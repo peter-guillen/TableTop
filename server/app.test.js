@@ -1,7 +1,30 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  afterAll,
+  afterEach,
+} from "vitest";
 import request from "supertest";
 import app from "./app.js";
 import User from "./domains/users/user.model.js";
+
+// One server per file, bound to 127.0.0.1 explicitly. supertest(app) listens
+// on all interfaces but connects to 127.0.0.1, and on macOS another process
+// (say, a test run in another checkout) can hold 127.0.0.1 on the same port
+// and answer instead, which shows up as a stray 404.
+let server;
+
+beforeAll(async () => {
+  server = app.listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
+});
+
+afterAll(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
 
 // The error handler at the end of app.js
 afterEach(() => {
@@ -10,7 +33,7 @@ afterEach(() => {
 
 describe("error handler", () => {
   it("returns 400 JSON for a malformed JSON body", async () => {
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/login")
       .set("Content-Type", "application/json")
       .send('{"email": ');
@@ -28,7 +51,7 @@ describe("error handler", () => {
       }),
     );
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/login")
       .send({ email: "demo@rpg.com", password: "demo" });
 
@@ -47,7 +70,7 @@ describe("error handler", () => {
       }),
     );
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/login")
       .send({ email: "demo@rpg.com", password: "demo" });
 
@@ -61,7 +84,7 @@ describe("error handler", () => {
       new Error("secret connection string in this message"),
     );
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/login")
       .send({ email: "demo@rpg.com", password: "demo" });
 
@@ -75,7 +98,7 @@ describe("error handler", () => {
 describe("security headers", () => {
   it("sends helmet's headers and hides x-powered-by", async () => {
     // Malformed JSON is answered by express.json() before any database call
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/login")
       .set("Content-Type", "application/json")
       .send('{"email": ');

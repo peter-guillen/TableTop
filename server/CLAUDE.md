@@ -56,6 +56,8 @@ node seeds/power.seed.js    # each seed is runnable directly; it WIPES that coll
 - Service tests: `vi.mock` the model and `shared/utils/logger.js`, then assert on both the return value and the `logAction` call. See `domains/powers/power.service.test.js`.
 - Controller tests: mock the service.
 - Route/middleware tests: use supertest against the real `app`, `vi.spyOn` the model methods, and `vi.stubEnv` for `NODE_ENV`/`JWT_SECRET`. Restore everything in `afterEach`. See `domains/auth/auth.routes.test.js`.
+- Start one server per test file with `app.listen(0, "127.0.0.1")` in `beforeAll` (close it in `afterAll`) and call `request(server)`, not `request(app)`. `request(app)` listens on all interfaces but connects to 127.0.0.1, so on macOS another process on the same port can answer, which shows up as a stray 404. Written out in each file, no shared helper.
+- CI (`.github/workflows/ci.yml`) runs `npm test` on every PR and push to `main`.
 
 ## Seeds
 
