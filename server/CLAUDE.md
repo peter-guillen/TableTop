@@ -13,7 +13,7 @@ npm run test:coverage
 node seeds/power.seed.js    # each seed is runnable directly; it WIPES that collection and reinserts
 ```
 
-`.env`: `MONGODB_URI`, `JWT_SECRET`, `PEPPER` (read by `user.model.js` for password hashing). Optional: `PORT`, `CLIENT_URL` (CORS origin, default `http://localhost:5173`), `NODE_ENV`.
+`.env`: `MONGODB_URI`, `JWT_SECRET`, `PEPPER` (read by `user.model.js` for password hashing). Optional: `PORT`, `CLIENT_URL` (CORS origin, default `http://localhost:5173`), `NODE_ENV`, `NETLIFY_PROXY_SECRET` (production only: lets the rate limiters trust Netlify's client IP header, see `shared/middlewares/clientIpKey.js`).
 
 ## Language
 

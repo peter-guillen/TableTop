@@ -29,13 +29,12 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] **3. Fix the 2 character tests.** They were out of date: they expected `user` (the code uses `userId`) and a 400 (the code returns 500). Rewritten to mock the new character service (item 28) on 2026-11-21; they check the list is scoped to the user and a database failure answers 500.
   - `coverage/` is in `server/.gitignore` on its own line.
   - Delete enforces ownership in one `findOneAndDelete({ _id, userId })` (now in `character.service.js`). Service tests cover the delete and the not-yours case.
-- [ ] **4. Rate limiting** on login and signup. Set Express `trust proxy` so limits apply per visitor behind Netlify. (Live today: 6 bad logins in a row were never blocked.)
-  - Requests pass through Netlify and Railway's edge, so check the real `X-Forwarded-For` chain before choosing the hop count. Too low and every visitor shares one limit. Too high and clients can fake their IP.
-  - Don't deploy the limits until `trust proxy` is set. Without it, every visitor shares one IP, and 5 failed logins from anyone lock everyone out.
-  - Limit per IP and per email, and count only failed logins, so normal logins are never blocked.
-  - Exempt the demo account from the per-email limit. Its password is public, so anyone could lock every visitor out of "Try the demo". Keep it under the per-IP limit.
-  - Show the 429 message, including how long to wait, on the login and signup pages.
-  - Unblocked: PR #17 fixed `proxy-addr`, so setting `trust proxy` is now safe.
+- [ ] **4. Rate limiting** on login and signup. Built on `feat/rate-limiting` (2026-11-28); tick once it's deployed and checked live. (Before it: 6 bad logins in a row were never blocked.)
+  - `trust proxy` doesn't work here. The probe (PR #29) showed `X-Forwarded-For` holds Netlify's egress address, not the visitor's, so every visitor would share one limit. The visitor's IP is only in Netlify's `x-nf-client-connection-ip`.
+  - **Decided (2026-11-28):** the per-IP limits use `x-nf-client-connection-ip`, but only when the request carries a valid `x-nf-sign` (Netlify signed proxy redirect, `NETLIFY_PROXY_SECRET` on both Netlify and Railway). Otherwise they use `req.ip`. IPv6 is grouped by /56. One shared function, `shared/middlewares/clientIpKey.js`. The `/api` and SPA rules moved from `public/_redirects` to `client/netlify.toml`, since signed redirects only work there.
+  - express-rate-limit, in-memory counts. Login: 20 failed per IP and 5 failed per email per 15 minutes; only failed logins count; the demo account is exempt from the per-email limit but not the per-IP one. Signup: 5 new accounts per IP per hour; failed signups don't count.
+  - The 429 body is `{ error, retryAfterMinutes }`, and the login and signup pages show its message.
+  - The temporary probe is removed in the same PR.
 - [ ] **5. Server-side auth validation.**
   - Make emails lowercase and trimmed.
   - Make usernames unique.

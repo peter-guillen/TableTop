@@ -40,8 +40,18 @@ export const Register = () => {
       // Mobile keyboards often add a trailing space after an email suggestion
       await createUser({ ...formData, email: formData.email.trim() }).unwrap();
       navigate("/");
-    } catch {
-      setErrorMessage("Registration failed");
+    } catch (error) {
+      // A 429 is the signup rate limit, and its message says how long to
+      // wait. Other specific signup errors are ROADMAP item 12
+      const { status, data } = error as {
+        status?: number | string;
+        data?: { error?: string };
+      };
+      setErrorMessage(
+        status === 429
+          ? (data?.error ?? "Too many new accounts. Please try again later.")
+          : "Registration failed",
+      );
     }
   };
 

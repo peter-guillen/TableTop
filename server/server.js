@@ -12,6 +12,15 @@ if (!process.env.MONGODB_URI && process.env.NODE_ENV === "production") {
   throw new Error("MONGODB_URI is required in production");
 }
 
+// A warning, not a crash: without the secret the site still works, but the
+// login and signup rate limits can't tell visitors apart behind Netlify, so
+// all of them share one allowance (shared/middlewares/clientIpKey.js)
+if (!process.env.NETLIFY_PROXY_SECRET && process.env.NODE_ENV === "production") {
+  console.warn(
+    "NETLIFY_PROXY_SECRET is not set: login and signup rate limits will treat every visitor as one. Set it to the same value on Railway and Netlify.",
+  );
+}
+
 mongoose
   .connect(MONGODB_URI)
   .then(() => {
