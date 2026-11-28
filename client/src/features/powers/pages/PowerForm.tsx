@@ -163,6 +163,7 @@ export function PowerForm() {
                 school={formData.school ?? ""}
                 offensiveStat={formData.offensiveStat}
                 offensiveStatOptions={constants?.OFFENSIVE_STATS ?? []}
+                schoolOptions={constants?.SPELL_SCHOOLS ?? []}
                 onInputChange={handleInputChange}
               />
 

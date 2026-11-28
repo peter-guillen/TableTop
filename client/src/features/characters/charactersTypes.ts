@@ -74,7 +74,6 @@ export interface Equipment {
 
 export interface Powers {
   spells: Id[];
-  abilities: Id[];
   traits: Id[];
 }
 

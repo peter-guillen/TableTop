@@ -501,7 +501,7 @@ Techniques are the **main source of weapon damage**. A weapon offers a technique
 | TEC-09 | Trip          | T0   | Major | 0    | chained, polearm, reach | Save | 1d4 and prone 1 turn                               | Rog, Kni |
 | TEC-10 | Shove         | T0   | Major | 0    | blunt, heavy, polearm   | Save | Push 10 ft `[PQ-6]`. No damage.                    | Kni, War |
 | TEC-11 | Pommel Strike | T0   | Major | 0    | bladed, hafted          | Save | 1d4 bludgeoning and deafened 1 turn (ringing head) | War, Kni |
-| TEC-57 | Shield Bash   | T0   | Major | 0    | shield `[PQ-8]`         | Save | 1d4 bludgeoning and push 5 ft `[PQ-6]`             | Any      |
+| TEC-57 | Shield Bash   | T0   | Major | 0    | shield                  | Save | 1d4 bludgeoning and push 5 ft `[PQ-6]`             | Any      |
 | TEC-61 | Feint | T0 | Minor | 0 | finesse, light | Save | On a fail, your next attack against that target this turn gets +2 | Rog, Mag |
 
 ### 3.2 Tier 1 (L1+)
@@ -696,7 +696,7 @@ The shared **core** of each profession (PROFESSION_CATALOG §3), granted `auto` 
 
 | ID     | Name        | Tier | Act   | Cost | Properties      | Roll | Effect                                              | Fits |
 | ------ | ----------- | ---- | ----- | ---- | --------------- | ---- | --------------------------------------------------- | ---- |
-| TEC-58 | Shield Slam | T1   | Major | 2 MP | shield `[PQ-8]` | Save | 1d6 bludgeoning and prone. **Trait-only** (TRT-69). | Kni  |
+| TEC-58 | Shield Slam | T1   | Major | 2 MP | shield          | Save | 1d6 bludgeoning and prone. **Trait-only** (TRT-69). | Kni  |
 
 #### Paladin: the burden-bearer
 

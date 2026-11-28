@@ -48,7 +48,7 @@ const ProfessionSchema = new mongoose.Schema({
     },
   ],
   armorProficiencies: [{ type: String, enum: ARMOR }],
-  weaponProficiencies: [{ type: String, enum: PROPERTIES }],
+  weaponProficiencies: [{ type: String, enum: Object.values(PROPERTIES) }],
   skillProficiencies: [{ type: String, enum: SKILLS }],
   startingItems: [
     {

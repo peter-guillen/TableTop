@@ -51,6 +51,8 @@ export const DAMAGE_TYPES = {
   PIERCING: "piercing",
   BLUDGEONING: "bludgeoning",
   FIRE: "fire",
+  ICE: "ice",
+  LIGHTNING: "lightning",
   WATER: "water",
   AIR: "air",
   EARTH: "earth",
@@ -60,8 +62,16 @@ export const DAMAGE_TYPES = {
   PSYCHIC: "psychic",
   POISON: "poison",
   ACID: "acid",
-  RADIANT: "radiant",
   NECROTIC: "necrotic",
+  BLIGHT: "blight",
+};
+
+export const SPELL_SCHOOLS = {
+  MANIFESTATION: "manifestation",
+  TRANSMUTATION: "transmutation",
+  MANIPULATION: "manipulation",
+  NOETICS: "noetics",
+  VITALISM: "vitalism",
 };
 
 export const STATS = {
@@ -159,16 +169,21 @@ export const RARITY = {
   MYTHIC: "mythic",
 };
 
+// Weapon form tags (GAME_RULES §10). A weapon offers a technique when they
+// share one. Handedness (one_handed, versatile, ...) is the item's own field.
 export const PROPERTIES = {
-  // Change to Weapon_Properties since not all items use this
   FINESSE: "finesse",
   HEAVY: "heavy",
   LIGHT: "light",
   REACH: "reach",
   THROWN: "thrown",
-  ONE_HANDED: "one-handed",
-  TWO_HANDED: "two-handed",
-  VERSATILE: "versatile",
+  BLADED: "bladed",
+  BLUNT: "blunt",
+  POLEARM: "polearm",
+  HAFTED: "hafted",
+  RANGED: "ranged",
+  CHAINED: "chained",
+  SHIELD: "shield",
 };
 
 export const ARMOR = [
@@ -183,7 +198,7 @@ export const MAX_LEVEL = 10;
 // Each character group starts with this many power slots; levelRewards[].slotIncreases add to it
 export const BASE_POWER_SLOTS = 3;
 
-export const POWER_GROUPS = ["spells", "abilities", "traits"];
+export const POWER_GROUPS = ["spells", "traits"];
 
 // Classless characters have no profession, so they follow this track instead.
 // Same shape as Profession.levelRewards.
@@ -202,7 +217,7 @@ export const CLASSLESS_LEVEL_REWARDS = [
     level: 3,
     grants: [{ type: "playerChoice" }],
     statIncreases: [],
-    slotIncreases: [{ group: "abilities", value: 1 }],
+    slotIncreases: [{ group: "spells", value: 1 }],
   },
   {
     level: 4,

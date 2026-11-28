@@ -84,7 +84,7 @@ export function AdminDashboard({
       label: "Powers",
       count: powers.length,
       icon: LuSparkles,
-      rows: ["spell", "technique", "ability", "trait"].map((kind) => ({
+      rows: ["spell", "technique", "trait"].map((kind) => ({
         label: kind,
         count: powers.filter((power) => power.kind === kind).length,
       })),

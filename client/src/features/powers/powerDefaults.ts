@@ -34,7 +34,7 @@ export const defaultPowerFormData: Power = {
   name: "",
   kind: "spell",
   description: "",
-  school: "evocation",
+  school: "manifestation",
 
   // tier: 1,
   // domain: "",

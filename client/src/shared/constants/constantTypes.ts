@@ -2,7 +2,7 @@
 // server/shared/constants/constants.js and the sub-documents several models
 // repeat. Types used by only one domain live in that domain's <x>Types.ts.
 import type { Rarity, Quality, Materials } from "../../features/items/itemTypes";
-import type { OffensiveStat } from "../../features/powers/powerTypes";
+import type { OffensiveStat, SpellSchool } from "../../features/powers/powerTypes";
 import type { Armor } from "../../features/professions/professionTypes";
 
 export type DamageType =
@@ -10,6 +10,8 @@ export type DamageType =
   | "piercing"
   | "bludgeoning"
   | "fire"
+  | "ice"
+  | "lightning"
   | "water"
   | "air"
   | "earth"
@@ -19,8 +21,8 @@ export type DamageType =
   | "psychic"
   | "poison"
   | "acid"
-  | "radiant"
-  | "necrotic";
+  | "necrotic"
+  | "blight";
 
 export type DurationType = "turns" | "until_broken" | "permanent";
 
@@ -32,9 +34,13 @@ export type Properties =
   | "light"
   | "reach"
   | "thrown"
-  | "one-handed"
-  | "two-handed"
-  | "versatile";
+  | "bladed"
+  | "blunt"
+  | "polearm"
+  | "hafted"
+  | "ranged"
+  | "chained"
+  | "shield";
 
 export type Skills =
   | "acrobatics"
@@ -117,7 +123,7 @@ export interface StatCategory {
   stats: Stats[];
 }
 
-export type PowerGroup = "spells" | "abilities" | "traits";
+export type PowerGroup = "spells" | "traits";
 
 export interface LevelGrant {
   type: "auto" | "professionChoice" | "playerChoice";
@@ -144,6 +150,7 @@ export interface Constants {
   >;
 
   DAMAGE_TYPES: DamageType[];
+  SPELL_SCHOOLS: SpellSchool[];
   SKILLS: Record<string, Skills>;
 
   RARITY: Rarity[];

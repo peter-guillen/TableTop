@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { useGetAllConditionsQuery } from "../../conditions/api/conditionApi";
 import { useGetAllPowersQuery } from "../api/powerApi";
+import { useGetConstantsQuery } from "../../../shared/constants/api/constantsApi.ts";
 
 import { PowerPreview } from "./PowerPreview";
 import { EmptyState } from "../../../shared/components/EmptyState.tsx";
@@ -11,35 +12,14 @@ import { FilterDropdown } from "../../../shared/components/FilterDropdown.tsx";
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner.tsx";
 import { SearchInput } from "../../../shared/components/SearchInput.tsx";
 
-const KIND_OPTIONS = ["spell", "technique", "ability", "trait"] as const;
+const KIND_OPTIONS = ["spell", "technique", "trait"] as const;
 const KIND_TABS = ["all", ...KIND_OPTIONS] as const;
 
-const SCHOOL_OPTIONS = [
-  "abjuration",
-  "conjuration",
-  "divination",
-  "enchantment",
-  "evocation",
-  "illusion",
-  "necromancy",
-  "transmutation",
-] as const;
-
-const WEAPON_TAG_OPTIONS = [
-  "finesse",
-  "heavy",
-  "light",
-  "loading",
-  "reach",
-  "thrown",
-  "two-handed",
-] as const;
-
-const ABILITY_OPTIONS: string[] = []; // placeholder — swap in real values later
 const TRAIT_OPTIONS: string[] = []; // placeholder — swap in real values later
 
 export const PowerList = () => {
   const { data: powers, isLoading, isError } = useGetAllPowersQuery();
+  const { data: constants } = useGetConstantsQuery();
 
   const {
     data: conditions = [],
@@ -53,9 +33,6 @@ export const PowerList = () => {
 
   const [selectedSchools, setSelectedSchools] = useState<string[]>([]);
   const [selectedWeaponTags, setSelectedWeaponTags] = useState<string[]>([]);
-  const [selectedAbilityOptions, setSelectedAbilityOptions] = useState<
-    string[]
-  >([]);
   const [selectedTraitOptions, setSelectedTraitOptions] = useState<string[]>(
     [],
   );
@@ -96,8 +73,8 @@ export const PowerList = () => {
       if (!hasMatch) return false;
     }
 
-    // ability/trait filters have no real field to match against yet —
-    // selectedAbilityOptions/selectedTraitOptions are wired up but no-op
+    // trait filters have no real field to match against yet —
+    // selectedTraitOptions is wired up but no-op
     // until those option lists and their matching power fields are built
 
     return true;
@@ -108,11 +85,9 @@ export const PowerList = () => {
       ? selectedSchools.length
       : selectedKind === "technique"
         ? selectedWeaponTags.length
-        : selectedKind === "ability"
-          ? selectedAbilityOptions.length
-          : selectedKind === "trait"
-            ? selectedTraitOptions.length
-            : 0;
+        : selectedKind === "trait"
+          ? selectedTraitOptions.length
+          : 0;
 
   return (
     <>
@@ -161,14 +136,13 @@ export const PowerList = () => {
                   onClear={() => {
                     setSelectedSchools([]);
                     setSelectedWeaponTags([]);
-                    setSelectedAbilityOptions([]);
                     setSelectedTraitOptions([]);
                   }}
                 >
                   {selectedKind === "spell" && (
                     <FilterCheckboxGroup
                       label="School"
-                      options={SCHOOL_OPTIONS}
+                      options={constants?.SPELL_SCHOOLS ?? []}
                       selected={selectedSchools}
                       onChange={setSelectedSchools}
                     />
@@ -177,18 +151,9 @@ export const PowerList = () => {
                   {selectedKind === "technique" && (
                     <FilterCheckboxGroup
                       label="Weapon Tags"
-                      options={WEAPON_TAG_OPTIONS}
+                      options={constants?.PROPERTIES ?? []}
                       selected={selectedWeaponTags}
                       onChange={setSelectedWeaponTags}
-                    />
-                  )}
-
-                  {selectedKind === "ability" && (
-                    <FilterCheckboxGroup
-                      label="Ability Filters"
-                      options={ABILITY_OPTIONS}
-                      selected={selectedAbilityOptions}
-                      onChange={setSelectedAbilityOptions}
                     />
                   )}
 

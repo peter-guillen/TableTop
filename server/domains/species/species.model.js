@@ -17,7 +17,7 @@ const SpeciesSchema = new mongoose.Schema({
   ],
   resistances: [
     {
-      damageType: { type: String, enum: DAMAGE_TYPES },
+      damageType: { type: String, enum: Object.values(DAMAGE_TYPES) },
       rule: {
         type: String,
         enum: ["resistance", "vulnerability", "immunity", "absorption"],
