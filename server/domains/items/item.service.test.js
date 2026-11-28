@@ -107,47 +107,77 @@ describe("createItem", () => {
 });
 
 describe("updateItem", () => {
-  it("updates a item, logs the action, and returns the updated item", async () => {
-    const updatedItem = { ...mockItem, name: "Frostball" };
-    Item.findById.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(mockItem),
-    });
-    Item.findByIdAndUpdate.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(updatedItem),
-    });
+  // A stand-in for a loaded Mongoose document: set() applies the changes,
+  // save() runs validation (including pre("validate")) and writes
+  const fakeDocument = (data) => {
+    let current = { ...data };
+    return {
+      toObject: vi.fn(() => ({ ...current })),
+      set: vi.fn((changes) => {
+        current = { ...current, ...changes };
+      }),
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+  };
 
+  it("loads the item, applies the changes, saves, logs, and returns the result", async () => {
+    const document = fakeDocument(mockItem);
+    Item.findById.mockResolvedValue(document);
+
+    // The form sends the whole record back; only real changes reach set()
     const result = await updateItem(
       "item123",
-      { name: "Frostball" },
+      {
+        name: "Longsword +1",
+        _id: "item123",
+        __v: 0,
+        createdAt: "2020-01-01T00:00:00.000Z",
+        updatedAt: "2020-01-01T00:00:00.000Z",
+      },
       mockUserId,
     );
 
-    expect(Item.findByIdAndUpdate).toHaveBeenCalledWith(
-      "item123",
-      { $set: { name: "Frostball" } },
-      { new: true, runValidators: true },
-    );
+    expect(Item.findById).toHaveBeenCalledWith("item123");
+    expect(document.set).toHaveBeenCalledWith({ name: "Longsword +1" });
+    expect(document.save).toHaveBeenCalled();
+    expect(Item.findByIdAndUpdate).not.toHaveBeenCalled();
     expect(logAction).toHaveBeenCalledWith({
       userId: mockUserId,
       action: "Updated Item",
       target: "Item",
-      targetId: updatedItem._id,
-      metadata: { before: mockItem, after: updatedItem },
+      targetId: mockItem._id,
+      metadata: {
+        before: mockItem,
+        after: { ...mockItem, name: "Longsword +1" },
+      },
     });
-    expect(result).toEqual(updatedItem);
+    expect(result).toEqual({ ...mockItem, name: "Longsword +1" });
   });
 
-  it("returns null without updating when item does not exist", async () => {
-    Item.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue(null) });
+  it("passes a save() validation error on and logs nothing", async () => {
+    const document = fakeDocument(mockItem);
+    const ruleError = Object.assign(new Error("a model rule failed"), {
+      status: 400,
+    });
+    document.save.mockRejectedValue(ruleError);
+    Item.findById.mockResolvedValue(document);
+
+    await expect(
+      updateItem("item123", { name: "Longsword +1" }, mockUserId),
+    ).rejects.toBe(ruleError);
+    expect(logAction).not.toHaveBeenCalled();
+  });
+
+  it("returns null without saving when the item does not exist", async () => {
+    Item.findById.mockResolvedValue(null);
 
     const result = await updateItem(
       "nonexistent",
-      { name: "Frostball" },
+      { name: "Longsword +1" },
       mockUserId,
     );
 
     expect(result).toBeNull();
-    expect(Item.findByIdAndUpdate).not.toHaveBeenCalled();
     expect(logAction).not.toHaveBeenCalled();
   });
 });

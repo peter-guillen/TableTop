@@ -107,38 +107,69 @@ describe("createPower", () => {
 });
 
 describe("updatePower", () => {
-  it("updates a power, logs the action, and returns the updated power", async () => {
-    const updatedPower = { ...mockPower, name: "Frostball" };
-    Power.findById.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(mockPower),
-    });
-    Power.findByIdAndUpdate.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(updatedPower),
-    });
+  // A stand-in for a loaded Mongoose document: set() applies the changes,
+  // save() runs validation (including pre("validate")) and writes
+  const fakeDocument = (data) => {
+    let current = { ...data };
+    return {
+      toObject: vi.fn(() => ({ ...current })),
+      set: vi.fn((changes) => {
+        current = { ...current, ...changes };
+      }),
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+  };
 
+  it("loads the power, applies the changes, saves, logs, and returns the result", async () => {
+    const document = fakeDocument(mockPower);
+    Power.findById.mockResolvedValue(document);
+
+    // The form sends the whole record back; only real changes reach set()
     const result = await updatePower(
       "power123",
-      { name: "Frostball" },
+      {
+        name: "Frostball",
+        _id: "power123",
+        __v: 0,
+        createdAt: "2020-01-01T00:00:00.000Z",
+        updatedAt: "2020-01-01T00:00:00.000Z",
+      },
       mockUserId,
     );
 
-    expect(Power.findByIdAndUpdate).toHaveBeenCalledWith(
-      "power123",
-      { $set: { name: "Frostball" } },
-      { new: true, runValidators: true },
-    );
+    expect(Power.findById).toHaveBeenCalledWith("power123");
+    expect(document.set).toHaveBeenCalledWith({ name: "Frostball" });
+    expect(document.save).toHaveBeenCalled();
+    expect(Power.findByIdAndUpdate).not.toHaveBeenCalled();
     expect(logAction).toHaveBeenCalledWith({
       userId: mockUserId,
       action: "Updated Power",
       target: "Power",
-      targetId: updatedPower._id,
-      metadata: { before: mockPower, after: updatedPower },
+      targetId: mockPower._id,
+      metadata: {
+        before: mockPower,
+        after: { ...mockPower, name: "Frostball" },
+      },
     });
-    expect(result).toEqual(updatedPower);
+    expect(result).toEqual({ ...mockPower, name: "Frostball" });
   });
 
-  it("returns null without updating when power does not exist", async () => {
-    Power.findById.mockReturnValue({ lean: vi.fn().mockResolvedValue(null) });
+  it("passes a save() validation error on and logs nothing", async () => {
+    const document = fakeDocument(mockPower);
+    const ruleError = Object.assign(new Error("a model rule failed"), {
+      status: 400,
+    });
+    document.save.mockRejectedValue(ruleError);
+    Power.findById.mockResolvedValue(document);
+
+    await expect(
+      updatePower("power123", { name: "Frostball" }, mockUserId),
+    ).rejects.toBe(ruleError);
+    expect(logAction).not.toHaveBeenCalled();
+  });
+
+  it("returns null without saving when the power does not exist", async () => {
+    Power.findById.mockResolvedValue(null);
 
     const result = await updatePower(
       "nonexistent",
@@ -147,7 +178,6 @@ describe("updatePower", () => {
     );
 
     expect(result).toBeNull();
-    expect(Power.findByIdAndUpdate).not.toHaveBeenCalled();
     expect(logAction).not.toHaveBeenCalled();
   });
 });
