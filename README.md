@@ -1,5 +1,7 @@
 # RPGHub
 
+[![CI](https://github.com/peter-guillen/TableTop/actions/workflows/ci.yml/badge.svg)](https://github.com/peter-guillen/TableTop/actions/workflows/ci.yml)
+
 A full-stack TTRPG companion application for browsing, managing, and building around RPGHub's custom RPG system — powers, items, species, backgrounds, professions, and character creation. Built as a portfolio project to demonstrate deliberate backend architecture, not just CRUD plumbing.
 
 **Live app:** https://rpgtabletop.netlify.app/

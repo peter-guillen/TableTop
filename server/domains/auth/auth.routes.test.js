@@ -1,9 +1,32 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  afterAll,
+  afterEach,
+} from "vitest";
 import request from "supertest";
 import jwt from "jsonwebtoken";
 import app from "../../app.js";
 import User from "../users/user.model.js";
 import RevokedToken from "./revokedToken.model.js";
+
+// One server per file, bound to 127.0.0.1 explicitly. supertest(app) listens
+// on all interfaces but connects to 127.0.0.1, and on macOS another process
+// (say, a test run in another checkout) can hold 127.0.0.1 on the same port
+// and answer instead, which shows up as a stray 404.
+let server;
+
+beforeAll(async () => {
+  server = app.listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
+});
+
+afterAll(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
 
 // Real routes and real cookie settings. Only the database calls
 // (User.findOne, RevokedToken.updateOne/exists) are replaced.
@@ -24,7 +47,7 @@ describe("auth cookie in production", () => {
       comparePassword: async () => true,
     });
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/login")
       .send({ email: "demo@rpg.com", password: "demo" });
 
@@ -40,7 +63,7 @@ describe("auth cookie in production", () => {
   it("logout clears the cookie with the same settings it was set with", async () => {
     vi.stubEnv("NODE_ENV", "production");
 
-    const res = await request(app).post("/api/auth/logout");
+    const res = await request(server).post("/api/auth/logout");
 
     expect(res.status).toBe(200);
     const cookie = res.headers["set-cookie"]?.[0] ?? "";
@@ -64,7 +87,7 @@ describe("logout revokes the session", () => {
       .spyOn(RevokedToken, "updateOne")
       .mockResolvedValue({ acknowledged: true });
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/logout")
       .set("Cookie", `token=${token}`);
 
@@ -80,7 +103,7 @@ describe("logout revokes the session", () => {
   it("does not touch the database when there is no cookie", async () => {
     const updateOne = vi.spyOn(RevokedToken, "updateOne");
 
-    const res = await request(app).post("/api/auth/logout");
+    const res = await request(server).post("/api/auth/logout");
 
     expect(res.status).toBe(200);
     expect(updateOne).not.toHaveBeenCalled();
@@ -90,7 +113,7 @@ describe("logout revokes the session", () => {
     vi.stubEnv("JWT_SECRET", "test-secret");
     const updateOne = vi.spyOn(RevokedToken, "updateOne");
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/logout")
       .set("Cookie", "token=not-a-real-token");
 
@@ -108,7 +131,7 @@ describe("logout revokes the session", () => {
       new Error("connection lost"),
     );
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/auth/logout")
       .set("Cookie", `token=${token}`);
 
@@ -136,18 +159,18 @@ describe("logout revokes the session", () => {
       revokedIds.includes(filter.jti) ? { _id: "r1" } : null,
     );
 
-    const login = await request(app)
+    const login = await request(server)
       .post("/api/auth/login")
       .send({ email: "demo@rpg.com", password: "demo" });
     const copiedToken = login.headers["set-cookie"][0]
       .split(";")[0]
       .replace("token=", "");
 
-    await request(app)
+    await request(server)
       .post("/api/auth/logout")
       .set("Cookie", `token=${copiedToken}`);
 
-    const afterLogout = await request(app)
+    const afterLogout = await request(server)
       .get("/api/auth/me")
       .set("Cookie", `token=${copiedToken}`);
 
@@ -176,7 +199,7 @@ describe("auth routes: errors get a response instead of crashing", () => {
       jwtid: "t1",
     });
 
-    const res = await request(app)
+    const res = await request(server)
       .get("/api/auth/me")
       .set("Cookie", `token=${token}`);
 

@@ -47,7 +47,9 @@ Check items off as they land; delete ones that become irrelevant.
   - Left open: react-router's open-redirect advisory covers all of 6.x and is fixed only in v7 (item 39). nodemon's minimatch advisory has no fix yet (see Housekeeping).
 - [x] **8. Client type check.** Fixed the 16 type errors, then made `npm run build` run `tsc --noEmit` first. Along the way, `/api/constants` now sends `DAMAGE_TYPES`, `RARITY`, `QUALITY`, `MATERIALS` and `PROPERTIES` as arrays (the client called `.map` on them as objects), and the duplicate game types were merged into `constantTypes.ts` (shared) or the one domain that uses them.
 - [x] **9. Lint.** `eslint.config.js` (flat config, `typescript-eslint`) lints `.js`, `.jsx`, `.ts` and `.tsx` with 0 errors and 0 warnings. `react/prop-types` is off (TypeScript checks props), and `react/no-unescaped-entities` only forbids `>` and `}`.
-- [ ] **10. CI.** GitHub Actions running lint, the type check, server tests and the build, plus a status badge. Add client tests to CI once item 24 exists.
+- [x] **10. CI.** `.github/workflows/ci.yml` (2026-11-28): on every PR and push to `main`, one job runs the server tests and another runs the client type check, lint and build (Node 22, `npm ci`). Status badge in the README. Add client tests to CI once item 24 exists.
+  - Fixed the flaky route tests along the way: each test file now binds its supertest server to `127.0.0.1`, because on macOS another process could answer on the same port (a stray 404).
+  - **Decided (2026-11-28):** no required status checks or branch protection yet. CI is informational; revisit after a few PRs have run.
 - [x] **11. README accuracy.** Done on `chore/quick-wins` (2026-11-27).
   - Removed "production-grade" (bring it back once item 10, CI, is done).
   - Removed "migrating to TypeScript" (the client is TS, the server stays JS) and "RTK Query + slices" (there are no slices).
