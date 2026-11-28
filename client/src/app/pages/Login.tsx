@@ -42,12 +42,18 @@ export const Login = () => {
       await login({ ...formData, email: formData.email.trim() }).unwrap();
       navigate("/");
     } catch (error) {
-      // Only a 401 means bad credentials, anything else is a network/server problem
-      const status = (error as { status?: number | string })?.status;
+      // Only a 401 means bad credentials. A 429 is the rate limit, and its
+      // message says how long to wait. Anything else is a network/server problem
+      const { status, data } = error as {
+        status?: number | string;
+        data?: { error?: string };
+      };
       setErrorMessage(
         status === 401
           ? "Invalid email or password"
-          : "Unable to log in right now. Please try again.",
+          : status === 429
+            ? (data?.error ?? "Too many failed logins. Please try again later.")
+            : "Unable to log in right now. Please try again.",
       );
     }
   };
@@ -59,11 +65,17 @@ export const Login = () => {
       await login({ email: "demo@rpg.com", password: "demo" }).unwrap();
       navigate("/");
     } catch (error) {
-      const status = (error as { status?: number | string })?.status;
+      // The demo account still counts toward the per-IP limit (429)
+      const { status, data } = error as {
+        status?: number | string;
+        data?: { error?: string };
+      };
       setErrorMessage(
         status === 401
           ? "The demo account is unavailable right now."
-          : "Unable to log in right now. Please try again.",
+          : status === 429
+            ? (data?.error ?? "Too many failed logins. Please try again later.")
+            : "Unable to log in right now. Please try again.",
       );
     }
   };

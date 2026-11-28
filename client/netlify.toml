@@ -1,0 +1,21 @@
+# Netlify config. The site's base directory is client/, so Netlify reads this
+# file from here. It replaces public/_redirects: rules in _redirects run before
+# this file, so keeping either rule there would bypass the signed proxy below.
+
+# Proxy API calls through Netlify so the auth cookie stays first-party (iOS
+# Safari blocks third-party cookies). "signed" names a Netlify environment
+# variable (Runtime scope), not the secret itself: Netlify adds an x-nf-sign
+# JWS made with it, and the server checks it with the same NETLIFY_PROXY_SECRET
+# before trusting x-nf-client-connection-ip for rate limiting (ROADMAP item 4).
+[[redirects]]
+  from = "/api/*"
+  to = "https://tabletop-production.up.railway.app/api/:splat"
+  status = 200
+  force = true
+  signed = "NETLIFY_PROXY_SECRET"
+
+# Single-page app fallback: every other path loads the React app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
