@@ -256,10 +256,9 @@ Used on species and items (`resistances[]`). They're rare: most creatures have n
 | Space and reality (Manipulation) | force |
 
 - **Radiant is removed** and folded into light. **Gloom is dropped**; the name is dark.
-- **17 types, grouped by spell school.** Ice and lightning are their own types (this replaces the earlier "water covers ice" rule). *Pending code change.*
+- **17 types, grouped by spell school.** Ice and lightning are their own types (this replaces the earlier "water covers ice" rule).
 - **Blight is new.** Necrotic is death; blight is nature's raw, wild force.
 - **No damage type has an "opposite".** Every type is simply a type; none is paired against another.
-- *Pending code change.*
 
 ## 9. Powers
 
@@ -348,7 +347,7 @@ Some traits let you take a **form** (the Wild Witch's beast shapes).
 
 - **category:** weapon, armor, accessory (equippable, not a weapon or armor), trinket (consumable-like but recharges), consumable.
 - **Handedness decides the slot.** Weapons require it: one_handed, two_handed, main_hand_only, off_hand_only, versatile.
-- **Properties decide the techniques.** They describe the weapon's form, and a technique becomes available when the weapon shares a property with it. Handedness values don't belong in properties. *Pending code change.*
+- **Properties decide the techniques.** They describe the weapon's form, and a technique becomes available when the weapon shares a property with it. Handedness values don't belong in properties.
 
 | Property | Describes | Example weapons |
 | -------- | --------- | --------------- |
@@ -363,6 +362,7 @@ Some traits let you take a **form** (the Wild Witch's beast shapes).
 | hafted   | Short handle with a weighted head | axe, mace, warpick |
 | ranged   | Fires projectiles | bow, crossbow, sling |
 | chained  | Flexible chain or cord | flail, kusarigama, whip |
+| shield   | A shield used as a weapon (user decision, 2026-11-28) | buckler, kite shield, tower shield |
 
 A weapon usually carries 2–3 properties (a halberd is heavy, reach, polearm, bladed), which lets it offer more techniques. Write technique requirements against these tags. Note that "light" the property and "light" the damage type share a name but are unrelated.
 - **Weapon riders** (`healthEffects` on a weapon) are optional bonus damage, usually from quality (runed, blessed, cursed). They apply only to techniques made with that weapon; spells are not weapon-based. Most common weapons have none.
@@ -525,16 +525,12 @@ Rules decided in this doc that the code doesn't match yet. Each one is a contrac
 | Change | Server | Client | Existing seeds affected |
 | ------ | ------ | ------ | ----------------------- |
 | Momentum starts at 0 | `character.model.js`: `mom` default 5 → 0 | character defaults | None |
-| Damage types: remove radiant; add blight, ice, lightning (17 total) | `constants.js` `DAMAGE_TYPES` (light and dark already exist) | `constantTypes.ts` | 1 item resistance (`item.seed.js:412`) |
-| Properties exclude handedness | `constants.js` `PROPERTIES`: drop one-handed, two-handed, versatile; add bladed, blunt, polearm, hafted, ranged, chained | `constantTypes.ts`, `PowerList.tsx` | 6 professions, 3 items, 4 techniques |
 | HP/MP grow every level | `constants.js` `CLASSLESS_LEVEL_REWARDS`: +5 hpMax / +5 mpMax at levels 2–10 (replacing +3 at 2, 5, 8); add a classless base stat line | classless reward display | Profession seeds' `levelRewards` |
 | Max 2 accessories | `character.model.js`: validate `equipment.accessories` length ≤ 2 | `CharacterDetails.tsx` equip UI blocks a third | None |
 | Remove armor weight and proficiencies (schema redesign) | `profession.model.js`: drop `armorProficiencies`; `constants.js` and `constants.controller.js`: drop `ARMOR` | `professionTypes.ts`, `professionDefaults.ts`, `ProfessionForm.tsx`, `ProfessionProficienciesSection.tsx`, `ProfessionPreview.tsx`, `ProfessionDetails.tsx`, `constantTypes.ts`, and a reference in `AdminRoutes.tsx` | 6 profession seeds list armor proficiencies |
 | New materials | `constants.js` `MATERIALS`: add spidersilk, nacre, leviathan hide, salamander hide, heartwood, leather, wood; merge silvered into silver | `itemTypes.ts` | 1 item uses silvered |
 | Rename rarity mythic → mythical | `constants.js` `RARITY.MYTHIC` value | `itemTypes.ts`, rarity color maps in `ItemPreview.tsx`, `ItemDetails.tsx`, `ArmorsTab.tsx`, `WeaponsTab.tsx` | 1 item (`item.seed.js:496`) |
-| New spell schools | `power.model.js` `school` enum: manifestation, transmutation, manipulation, noetics, vitalism | `powerTypes.ts`, `powerDefaults.ts`, `PowerBasicInfoSection.tsx`, `PowerPreview.tsx`, `PowerList.tsx` | Every spell seed's `school` |
 | Skill ranks | `character.model.js`: `skills` changes from a string array to ranks per skill (0–5) | `charactersTypes.ts`, `characterDefaults.ts`, skills UI | Existing characters' skills migrate to rank 1 |
 | Enforce `requiredTraits` (path grants, OPEN-27) | When a level reward or power choice is applied, reject an option whose `requirements.requiredTraits` the character doesn't have (the field exists on `power.model.js`; nothing checks it today) | Level-up choice UI offers only options whose `requiredTraits` the character has, and auto-picks when only one qualifies | None (path grants aren't seeded yet) |
-| Remove the `ability` kind (2026-11-27; plan in DECISIONS, Powers) | `power.model.js`: drop `ability` from the `kind` enum (and its tests); `character.model.js`: drop `powerSlots.abilities` and `powers.abilities` | `powerTypes.ts`, `PowerBasicInfoSection.tsx`, `PowerList.tsx`, `AdminDashboard.tsx`, `charactersTypes.ts`, `characterDefaults.ts`, `CharacterArchetype.tsx`, `CharacterDetails.tsx`, `CharacterProgression.tsx`, `ProfessionLevelsSection.tsx` | Delete every power with `kind: "ability"` and every character's `powers.abilities` (user decision: delete, don't migrate). Profession slot grants for abilities become spells. |
 | Spell flags are spell-only | `power.model.js` pre-validate: reject `ritual`, `concentration`, `channel`, `castTime > 0` on non-spells | power form hides them for non-spells | Check existing seeds |
 | Player rules page matches this doc | — | `Rules.tsx`: "Defense" → 10 + Evasion, "Presence" → Dominance, Might adds to damage, Momentum starts at 0 and resets after combat, Momentum action costs, crit examples, affinity damage types, successful save = no damage, save DC 11 + Dominance, natural 20/1, downed and rally rules (one rally per fight), movement +5 ft per point, damage types light/dark and blight/necrotic, minimum damage 1 | None |
