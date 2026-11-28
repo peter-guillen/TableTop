@@ -20,14 +20,11 @@ const PowerSchema = new mongoose.Schema(
     school: {
       type: String,
       enum: [
-        "abjuration",
-        "conjuration",
-        "divination",
-        "enchantment",
-        "evocation",
-        "illusion",
-        "necromancy",
+        "manifestation",
         "transmutation",
+        "manipulation",
+        "noetics",
+        "vitalism",
       ],
     },
 

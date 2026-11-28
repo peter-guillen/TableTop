@@ -7,14 +7,11 @@ import type {
 export type PowerKind = "spell" | "technique" | "trait";
 
 export type SpellSchool =
-  | "evocation"
-  | "abjuration"
-  | "conjuration"
-  | "divination"
-  | "enchantment"
-  | "illusion"
-  | "necromancy"
-  | "transmutation";
+  | "manifestation"
+  | "transmutation"
+  | "manipulation"
+  | "noetics"
+  | "vitalism";
 
 export type EffectType =
   | "damage"

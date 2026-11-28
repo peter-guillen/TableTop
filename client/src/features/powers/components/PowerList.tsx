@@ -15,14 +15,11 @@ const KIND_OPTIONS = ["spell", "technique", "trait"] as const;
 const KIND_TABS = ["all", ...KIND_OPTIONS] as const;
 
 const SCHOOL_OPTIONS = [
-  "abjuration",
-  "conjuration",
-  "divination",
-  "enchantment",
-  "evocation",
-  "illusion",
-  "necromancy",
+  "manifestation",
   "transmutation",
+  "manipulation",
+  "noetics",
+  "vitalism",
 ] as const;
 
 const WEAPON_TAG_OPTIONS = [

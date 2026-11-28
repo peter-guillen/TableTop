@@ -3,7 +3,6 @@ import {
   GiIceBolt,
   GiFireball,
   GiLightningHelix,
-  GiSunbeams,
   GiSparkSpirit,
   GiBlood,
   GiWarlockEye,
@@ -29,14 +28,11 @@ const kindIconMap: Record<PowerKind, typeof GiIceBolt> = {
 // Icon override by school — spells only. The icon carries the school's
 // identity, so the card itself stays in the stone/emerald palette.
 const schoolIconMap: Record<SpellSchool, typeof GiIceBolt> = {
-  abjuration: GiFireball,
-  evocation: GiLightningHelix,
-  transmutation: GiSunbeams,
-  divination: GiBlood,
-  necromancy: GiWarlockEye,
-  conjuration: GiSparkSpirit,
-  enchantment: GiSparkSpirit,
-  illusion: GiSparkSpirit,
+  manifestation: GiFireball,
+  transmutation: GiIceBolt,
+  manipulation: GiLightningHelix,
+  noetics: GiWarlockEye,
+  vitalism: GiBlood,
 };
 
 export const PowerPreview = ({

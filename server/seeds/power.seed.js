@@ -34,7 +34,7 @@ const powerSeeds = [
   {
     name: "Fireball",
     kind: "spell",
-    school: "evocation",
+    school: "manifestation",
     description:
       "A roaring ball of fire erupts at the target point, engulfing all within range.",
     targeting: {
@@ -74,7 +74,7 @@ const powerSeeds = [
   {
     name: "Ignite",
     kind: "spell",
-    school: "evocation",
+    school: "manifestation",
     description: "The target is set ablaze, taking burning damage each turn.",
     targeting: {
       targetCategory: "creature",
@@ -244,7 +244,7 @@ const powerSeeds = [
   {
     name: "Aegis",
     kind: "spell",
-    school: "abjuration",
+    school: "manipulation",
     description:
       "A thin veil of arcane force flashes into existence, turning aside an incoming blow.",
     targeting: {
@@ -281,7 +281,7 @@ const powerSeeds = [
   {
     name: "Frostbind",
     kind: "spell",
-    school: "conjuration",
+    school: "manifestation",
     description:
       "A burst of supernatural frost spreads across the ground, slowing creatures caught within it.",
     targeting: {
@@ -327,7 +327,7 @@ const powerSeeds = [
   {
     name: "Thunder Lance",
     kind: "spell",
-    school: "evocation",
+    school: "manifestation",
     description:
       "A concentrated spear of lightning tears through the air and strikes a single target with explosive force.",
     targeting: {
@@ -367,7 +367,7 @@ const powerSeeds = [
   {
     name: "Mending Light",
     kind: "spell",
-    school: "evocation",
+    school: "vitalism",
     description:
       "Warm radiance closes wounds and restores a portion of the target's vitality.",
     targeting: {
@@ -402,7 +402,7 @@ const powerSeeds = [
   {
     name: "Void Collapse",
     kind: "spell",
-    school: "evocation",
+    school: "manipulation",
     description:
       "The caster tears open a momentary distortion in space, crushing everything caught within its center.",
     targeting: {
@@ -750,7 +750,7 @@ const powerSeeds = [
   {
     name: "Weaken",
     kind: "spell",
-    school: "necromancy",
+    school: "vitalism",
     description:
       "A sapping curse drains the strength from the target's limbs.",
     targeting: {

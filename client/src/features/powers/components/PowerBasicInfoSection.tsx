@@ -84,14 +84,11 @@ export const PowerBasicInfoSection = ({
               <option value="" disabled>
                 Select School
               </option>
-              <option value="evocation">Evocation</option>
-              <option value="abjuration">Abjuration</option>
-              <option value="conjuration">Conjuration</option>
-              <option value="divination">Divination</option>
-              <option value="enchantment">Enchantment</option>
-              <option value="illusion">Illusion</option>
-              <option value="necromancy">Necromancy</option>
+              <option value="manifestation">Manifestation</option>
               <option value="transmutation">Transmutation</option>
+              <option value="manipulation">Manipulation</option>
+              <option value="noetics">Noetics</option>
+              <option value="vitalism">Vitalism</option>
             </select>
           </div>
         )}
