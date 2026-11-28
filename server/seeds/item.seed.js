@@ -388,7 +388,7 @@ const itemSeeds = [
   },
 
   // 12. ARMOR — ancestral + heroic: bound to a bloodline rather than generically
-  //    magic, exercising a radiant resistance and a divine-flavored buff.
+  //    magic, exercising a light resistance and a divine-flavored buff.
   {
     name: "Aegis of the Sunborn Line",
     description:
@@ -409,7 +409,7 @@ const itemSeeds = [
       },
     ],
     resistances: [
-      { damageType: DAMAGE_TYPES.RADIANT, rule: "resistance" },
+      { damageType: DAMAGE_TYPES.LIGHT, rule: "resistance" },
       { damageType: DAMAGE_TYPES.NECROTIC, rule: "vulnerability" },
     ],
     grantedPowers: [],

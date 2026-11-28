@@ -10,6 +10,8 @@ export type DamageType =
   | "piercing"
   | "bludgeoning"
   | "fire"
+  | "ice"
+  | "lightning"
   | "water"
   | "air"
   | "earth"
@@ -19,8 +21,8 @@ export type DamageType =
   | "psychic"
   | "poison"
   | "acid"
-  | "radiant"
-  | "necrotic";
+  | "necrotic"
+  | "blight";
 
 export type DurationType = "turns" | "until_broken" | "permanent";
 

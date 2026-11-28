@@ -51,6 +51,8 @@ export const DAMAGE_TYPES = {
   PIERCING: "piercing",
   BLUDGEONING: "bludgeoning",
   FIRE: "fire",
+  ICE: "ice",
+  LIGHTNING: "lightning",
   WATER: "water",
   AIR: "air",
   EARTH: "earth",
@@ -60,8 +62,8 @@ export const DAMAGE_TYPES = {
   PSYCHIC: "psychic",
   POISON: "poison",
   ACID: "acid",
-  RADIANT: "radiant",
   NECROTIC: "necrotic",
+  BLIGHT: "blight",
 };
 
 export const SPELL_SCHOOLS = {
