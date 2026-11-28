@@ -1,10 +1,33 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
+import {
+  describe,
+  it,
+  expect,
+  vi,
+  beforeAll,
+  afterAll,
+  afterEach,
+} from "vitest";
 import request from "supertest";
 import jwt from "jsonwebtoken";
 import app from "../../app.js";
 import Species from "./species.model.js";
 import User from "../users/user.model.js";
 import RevokedToken from "../auth/revokedToken.model.js";
+
+// One server per file, bound to 127.0.0.1 explicitly. supertest(app) listens
+// on all interfaces but connects to 127.0.0.1, and on macOS another process
+// (say, a test run in another checkout) can hold 127.0.0.1 on the same port
+// and answer instead, which shows up as a stray 404.
+let server;
+
+beforeAll(async () => {
+  server = app.listen(0, "127.0.0.1");
+  await new Promise((resolve) => server.once("listening", resolve));
+});
+
+afterAll(async () => {
+  await new Promise((resolve) => server.close(resolve));
+});
 
 // Real routes and middleware. Only the model calls are replaced, so none of
 // these need a database. Logged-in requests sign a real token with a test
@@ -18,7 +41,7 @@ describe("Species routes: errors get a response instead of crashing", () => {
   it("GET /api/species/:id with a malformed id returns 404 without querying", async () => {
     const findById = vi.spyOn(Species, "findById");
 
-    const res = await request(app).get("/api/species/not-an-id");
+    const res = await request(server).get("/api/species/not-an-id");
 
     expect(res.status).toBe(404);
     expect(res.body).toEqual({ error: "Invalid ID" });
@@ -30,7 +53,7 @@ describe("Species routes: errors get a response instead of crashing", () => {
       lean: () => Promise.reject(new Error("connection lost")),
     });
 
-    const res = await request(app).get("/api/species");
+    const res = await request(server).get("/api/species");
 
     expect(res.status).toBe(500);
     expect(res.body).toEqual({ error: "Failed to load species" });
@@ -39,7 +62,7 @@ describe("Species routes: errors get a response instead of crashing", () => {
   it("GET /api/species/:id returns 404 when the record doesn't exist", async () => {
     vi.spyOn(Species, "findById").mockReturnValue({ lean: async () => null });
 
-    const res = await request(app).get("/api/species/6a580c1ec136c681a00e62c5");
+    const res = await request(server).get("/api/species/6a580c1ec136c681a00e62c5");
 
     expect(res.status).toBe(404);
     expect(res.body).toEqual({ error: "Species Not Found!" });
@@ -55,7 +78,7 @@ describe("Species routes: errors get a response instead of crashing", () => {
         ),
     });
 
-    const res = await request(app).get("/api/species/6a580c1ec136c681a00e62c5");
+    const res = await request(server).get("/api/species/6a580c1ec136c681a00e62c5");
 
     expect(res.status).toBe(400);
     expect(res.body).toEqual({ error: "Cast to ObjectId failed" });
@@ -76,7 +99,7 @@ describe("Species routes: errors get a response instead of crashing", () => {
       }),
     );
 
-    const res = await request(app)
+    const res = await request(server)
       .post("/api/species")
       .set("Cookie", `token=${token}`)
       .send({});
@@ -97,7 +120,7 @@ describe("Species routes: errors get a response instead of crashing", () => {
     vi.spyOn(Species, "findById").mockReturnValue({ lean: async () => null });
     const findByIdAndDelete = vi.spyOn(Species, "findByIdAndDelete");
 
-    const res = await request(app)
+    const res = await request(server)
       .delete("/api/species/6a580c1ec136c681a00e62c6")
       .set("Cookie", `token=${token}`);
 

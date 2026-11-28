@@ -1,5 +1,7 @@
 # RPGHub
 
+[![CI](https://github.com/peter-guillen/TableTop/actions/workflows/ci.yml/badge.svg)](https://github.com/peter-guillen/TableTop/actions/workflows/ci.yml)
+
 A full-stack TTRPG companion application for browsing, managing, and building around RPGHub's custom RPG system — powers, items, species, backgrounds, professions, and character creation. Built as a portfolio project to demonstrate deliberate backend architecture, not just CRUD plumbing.
 
 **Live app:** https://rpgtabletop.netlify.app/
@@ -86,7 +88,9 @@ CLIENT_URL=http://localhost:5173
 
 `PORT` defaults to 1234, which the Vite dev proxy expects. `CLIENT_URL` is the origin allowed by CORS and defaults to `http://localhost:5173`.
 
-The client reads one optional variable, `VITE_API_URL`, the base URL for API calls. Leave it unset: the client then calls `/api` on its own origin (the Vite proxy in development, Netlify's `_redirects` proxy in production), which keeps the auth cookie first-party.
+In production only, `NETLIFY_PROXY_SECRET` (a long random string, set to the same value on Railway and on Netlify) lets the login and signup rate limits see each visitor's real IP behind the Netlify proxy. Leave it unset locally.
+
+The client reads one optional variable, `VITE_API_URL`, the base URL for API calls. Leave it unset: the client then calls `/api` on its own origin (the Vite proxy in development, the Netlify proxy in `client/netlify.toml` in production), which keeps the auth cookie first-party.
 
 Run both dev servers:
 

@@ -29,13 +29,12 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] **3. Fix the 2 character tests.** They were out of date: they expected `user` (the code uses `userId`) and a 400 (the code returns 500). Rewritten to mock the new character service (item 28) on 2026-11-21; they check the list is scoped to the user and a database failure answers 500.
   - `coverage/` is in `server/.gitignore` on its own line.
   - Delete enforces ownership in one `findOneAndDelete({ _id, userId })` (now in `character.service.js`). Service tests cover the delete and the not-yours case.
-- [ ] **4. Rate limiting** on login and signup. Set Express `trust proxy` so limits apply per visitor behind Netlify. (Live today: 6 bad logins in a row were never blocked.)
-  - Requests pass through Netlify and Railway's edge, so check the real `X-Forwarded-For` chain before choosing the hop count. Too low and every visitor shares one limit. Too high and clients can fake their IP.
-  - Don't deploy the limits until `trust proxy` is set. Without it, every visitor shares one IP, and 5 failed logins from anyone lock everyone out.
-  - Limit per IP and per email, and count only failed logins, so normal logins are never blocked.
-  - Exempt the demo account from the per-email limit. Its password is public, so anyone could lock every visitor out of "Try the demo". Keep it under the per-IP limit.
-  - Show the 429 message, including how long to wait, on the login and signup pages.
-  - Unblocked: PR #17 fixed `proxy-addr`, so setting `trust proxy` is now safe.
+- [ ] **4. Rate limiting** on login and signup. Built on `feat/rate-limiting` (2026-11-28); tick once it's deployed and checked live. (Before it: 6 bad logins in a row were never blocked.)
+  - `trust proxy` doesn't work here. The probe (PR #29) showed `X-Forwarded-For` holds Netlify's egress address, not the visitor's, so every visitor would share one limit. The visitor's IP is only in Netlify's `x-nf-client-connection-ip`.
+  - **Decided (2026-11-28):** the per-IP limits use `x-nf-client-connection-ip`, but only when the request carries a valid `x-nf-sign` (Netlify signed proxy redirect, `NETLIFY_PROXY_SECRET` on both Netlify and Railway). Otherwise they use `req.ip`. IPv6 is grouped by /56. One shared function, `shared/middlewares/clientIpKey.js`. The `/api` and SPA rules moved from `public/_redirects` to `client/netlify.toml`, since signed redirects only work there.
+  - express-rate-limit, in-memory counts. Login: 20 failed per IP and 5 failed per email per 15 minutes; only failed logins count; the demo account is exempt from the per-email limit but not the per-IP one. Signup: 5 new accounts per IP per hour; failed signups don't count.
+  - The 429 body is `{ error, retryAfterMinutes }`, and the login and signup pages show its message.
+  - The temporary probe is removed in the same PR.
 - [ ] **5. Server-side auth validation.**
   - Make emails lowercase and trimmed.
   - Make usernames unique.
@@ -48,7 +47,9 @@ Check items off as they land; delete ones that become irrelevant.
   - Left open: react-router's open-redirect advisory covers all of 6.x and is fixed only in v7 (item 39). nodemon's minimatch advisory has no fix yet (see Housekeeping).
 - [x] **8. Client type check.** Fixed the 16 type errors, then made `npm run build` run `tsc --noEmit` first. Along the way, `/api/constants` now sends `DAMAGE_TYPES`, `RARITY`, `QUALITY`, `MATERIALS` and `PROPERTIES` as arrays (the client called `.map` on them as objects), and the duplicate game types were merged into `constantTypes.ts` (shared) or the one domain that uses them.
 - [x] **9. Lint.** `eslint.config.js` (flat config, `typescript-eslint`) lints `.js`, `.jsx`, `.ts` and `.tsx` with 0 errors and 0 warnings. `react/prop-types` is off (TypeScript checks props), and `react/no-unescaped-entities` only forbids `>` and `}`.
-- [ ] **10. CI.** GitHub Actions running lint, the type check, server tests and the build, plus a status badge. Add client tests to CI once item 24 exists.
+- [x] **10. CI.** `.github/workflows/ci.yml` (2026-11-28): on every PR and push to `main`, one job runs the server tests and another runs the client type check, lint and build (Node 22, `npm ci`). Status badge in the README. Add client tests to CI once item 24 exists.
+  - Fixed the flaky route tests along the way: each test file now binds its supertest server to `127.0.0.1`, because on macOS another process could answer on the same port (a stray 404).
+  - **Decided (2026-11-28):** no required status checks or branch protection yet. CI is informational; revisit after a few PRs have run.
 - [x] **11. README accuracy.** Done on `chore/quick-wins` (2026-11-27).
   - Removed "production-grade" (bring it back once item 10, CI, is done).
   - Removed "migrating to TypeScript" (the client is TS, the server stays JS) and "RTK Query + slices" (there are no slices).
