@@ -13,17 +13,17 @@ dotenv.config();
 
 // Fighters: durable, gain traits and HP, pick up a little defensive magic
 const MARTIAL_REWARDS = [
-  { level: 1, grants: [{ type: "auto", trait: "Guard" }] },
+  { level: 1, grants: [{ type: "auto", trait: "Brace" }] },
   { level: 2, grants: [], statIncreases: [{ stat: STATS.HP_MAX, value: 5 }] },
   { level: 3, grants: [{ type: "auto", trait: "Iron Will" }] },
   {
     level: 4,
-    grants: [{ type: "professionChoice", options: ["Aegis", "Mending Light"] }],
+    grants: [{ type: "professionChoice", options: ["Ward", "Knit Flesh"] }],
     statIncreases: [{ stat: STATS.HP_MAX, value: 5 }],
   },
   {
     level: 5,
-    grants: [{ type: "auto", trait: "Brutal Technique" }],
+    grants: [{ type: "auto", trait: "Swift Technique" }],
     slotIncreases: [{ group: "traits", value: 1 }],
   },
   {
@@ -56,7 +56,7 @@ const MARTIAL_REWARDS = [
   {
     level: 10,
     grants: [
-      { type: "professionChoice", options: ["Thunder Lance", "Void Collapse"] },
+      { type: "professionChoice", options: ["Lightning Line", "Collapse"] },
       { type: "playerChoice" },
     ],
     statIncreases: [{ stat: STATS.MOM_MAX, value: 1 }],
@@ -65,11 +65,11 @@ const MARTIAL_REWARDS = [
 
 // Casters: spell-heavy, gain MP and spell slots
 const CASTER_REWARDS = [
-  { level: 1, grants: [{ type: "auto", trait: "Ignite" }] },
+  { level: 1, grants: [{ type: "auto", trait: "Ember Bolt" }] },
   { level: 2, grants: [], statIncreases: [{ stat: STATS.MP_MAX, value: 5 }] },
   {
     level: 3,
-    grants: [{ type: "professionChoice", options: ["Fireball", "Frostbind"] }],
+    grants: [{ type: "professionChoice", options: ["Scorching Lance", "Chill Grip"] }],
   },
   {
     level: 4,
@@ -77,7 +77,7 @@ const CASTER_REWARDS = [
     statIncreases: [{ stat: STATS.MP_MAX, value: 5 }],
     slotIncreases: [{ group: "spells", value: 1 }],
   },
-  { level: 5, grants: [{ type: "auto", trait: "Thunder Lance" }] },
+  { level: 5, grants: [{ type: "auto", trait: "Lightning Line" }] },
   {
     level: 6,
     grants: [{ type: "playerChoice" }],
@@ -93,7 +93,7 @@ const CASTER_REWARDS = [
   },
   {
     level: 8,
-    grants: [{ type: "professionChoice", options: ["Aegis", "Mending Light"] }],
+    grants: [{ type: "professionChoice", options: ["Ward", "Knit Flesh"] }],
     slotIncreases: [{ group: "spells", value: 1 }],
   },
   {
@@ -103,7 +103,7 @@ const CASTER_REWARDS = [
   },
   {
     level: 10,
-    grants: [{ type: "auto", trait: "Void Collapse" }],
+    grants: [{ type: "auto", trait: "Collapse" }],
     statIncreases: [{ stat: STATS.MP_MAX, value: 10 }],
     slotIncreases: [{ group: "spells", value: 1 }],
   },

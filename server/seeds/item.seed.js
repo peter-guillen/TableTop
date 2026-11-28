@@ -174,7 +174,7 @@ const itemSeeds = [
   },
 
   // 5. ACCESSORY — exercises grantedPowers with a recharge + usesPerRecharge,
-  //    referencing the real Guard Power from powerSeed.js.
+  //    referencing the real Brace trait from power.seed.js.
   {
     name: "Warding Signet",
     description:
@@ -190,7 +190,7 @@ const itemSeeds = [
     resistances: [],
     grantedPowers: [
       {
-        power: "Guard",
+        power: "Brace",
         recharge: "short_rest",
         usesPerRecharge: 1,
       },
@@ -227,7 +227,7 @@ const itemSeeds = [
 
   // 7. TRINKET — rechargeable, exercises selfCharges (distinct from
   //    grantedPowers.recharge — this is the item's own charge pool) and
-  //    grantedPowers referencing Weaken.
+  //    grantedPowers referencing Enfeeble.
   {
     name: "Hexcaller's Bauble",
     description:
@@ -243,7 +243,7 @@ const itemSeeds = [
     resistances: [],
     grantedPowers: [
       {
-        power: "Weaken",
+        power: "Enfeeble",
         recharge: "long_rest",
         usesPerRecharge: 1,
       },
@@ -462,7 +462,7 @@ const itemSeeds = [
   },
 
   // 15. ACCESSORY — forbidden, independent of raw power: strong effect but
-  //    flagged narratively/mechanically as taboo to own. Grants Weaken.
+  //    flagged narratively/mechanically as taboo to own. Grants Enfeeble.
   {
     name: "Warlock's Bound Tongue",
     description:
@@ -478,7 +478,7 @@ const itemSeeds = [
     resistances: [],
     grantedPowers: [
       {
-        power: "Weaken",
+        power: "Enfeeble",
         recharge: "long_rest",
         usesPerRecharge: 1,
       },
@@ -503,7 +503,7 @@ const itemSeeds = [
     resistances: [],
     grantedPowers: [
       {
-        power: "Guard",
+        power: "Brace",
         recharge: "daily",
         usesPerRecharge: 1,
       },
@@ -532,7 +532,7 @@ const itemSeeds = [
     resistances: [],
     grantedPowers: [
       {
-        power: "Guard",
+        power: "Brace",
         recharge: "short_rest",
         usesPerRecharge: 2,
       },
