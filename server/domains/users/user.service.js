@@ -8,16 +8,36 @@ import { logAction } from "../../shared/utils/logger.js";
 // so full records (email, profile) stay out of it.
 
 const getAllUsers = async () => {
-  return await User.find({}).select("-password").lean();
+  return await User.find({}).select("-password -hashVersion").lean();
 };
 
 const getUserById = async (id) => {
-  return await User.findById(id).select("-password").lean();
+  return await User.findById(id).select("-password -hashVersion").lean();
 };
 
 const createUser = async (userData) => {
   // role is never taken from the request; new accounts get the schema default
   const { email, username, password } = userData ?? {};
+  // Checked here, not in the schema: the schema only ever sees the hash.
+  // 8 characters minimum; 128 maximum just bounds the hashing work (the
+  // HMAC in user.model.js means bcrypt's 72-byte limit no longer applies).
+  // A missing password is left to the schema, so one message lists every
+  // missing field
+  if (
+    password !== undefined &&
+    (typeof password !== "string" || password.length < 8)
+  ) {
+    throw Object.assign(
+      new Error("Password must be at least 8 characters"),
+      { status: 400 },
+    );
+  }
+  if (typeof password === "string" && password.length > 128) {
+    throw Object.assign(
+      new Error("Password must be at most 128 characters"),
+      { status: 400 },
+    );
+  }
   // new + save (not findOneAndUpdate) so the pre("save") hook hashes the password
   const user = new User({ email, username, password });
   await user.save();
@@ -32,7 +52,7 @@ const updateUserRole = async (id, role, actingUserId) => {
     });
   }
 
-  const before = await User.findById(id).select("-password").lean();
+  const before = await User.findById(id).select("-password -hashVersion").lean();
   if (!before) return null;
 
   // runValidators rejects any role outside the enum in user.model.js
@@ -41,7 +61,7 @@ const updateUserRole = async (id, role, actingUserId) => {
     { $set: { role } },
     { new: true, runValidators: true },
   )
-    .select("-password")
+    .select("-password -hashVersion")
     .lean();
   // Deleted between the two queries
   if (!after) return null;
@@ -68,7 +88,7 @@ const deleteUser = async (id, actingUserId) => {
     });
   }
 
-  const before = await User.findById(id).select("-password").lean();
+  const before = await User.findById(id).select("-password -hashVersion").lean();
   if (!before) return null;
 
   await User.findByIdAndDelete(id);
@@ -108,7 +128,7 @@ const updateMyProfile = async (userId, profileData) => {
     },
     { new: true, runValidators: true },
   )
-    .select("-password")
+    .select("-password -hashVersion")
     .lean();
 };
 

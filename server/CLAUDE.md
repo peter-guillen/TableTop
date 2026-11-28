@@ -49,6 +49,9 @@ node seeds/power.seed.js    # each seed is runnable directly; it WIPES that coll
 - The JWT lives in an HttpOnly `token` cookie (`SameSite=Lax`, `Secure` in production, 7-day expiry). `shared/middlewares/jwtoken.js` signs it with a `jti` (per-token id) and `tv` (the user's `tokenVersion`).
 - `checkAuthenticated` rejects a token when it has no `jti`, when its `jti` is in `RevokedToken` (logout revokes one device), or when its `tv` doesn't match the user's current `tokenVersion` (bumping that revokes every session). It reloads the role from the DB on every request, so `checkAuthorization` sees role changes immediately.
 - When clearing the cookie, pass the same options it was set with, as Express recommends for `clearCookie`. (Browsers match cookies by name, domain and path, so this is for consistency rather than something removal depends on.)
+- Passwords are stored as `bcrypt(HMAC-SHA256(PEPPER, password))` with `hashVersion: 2`. Accounts without `hashVersion` still use the original `bcrypt(password + PEPPER)`, and a successful login re-saves them in the new form. Don't add a default to `hashVersion`: old accounts would look like version 2. Password length (8 to 128 characters) is checked in `user.service.js`, because the schema only sees the hash.
+- Emails are stored lowercased and trimmed and looked up the same way at login. Usernames are unique regardless of case (a collation index). `scripts/lowercase-emails.js` converted existing accounts.
+- Error bodies are `{ error }` everywhere, auth included.
 
 ## Tests
 

@@ -68,7 +68,7 @@ describe("checkAuthenticated", () => {
     expect(RevokedToken.exists).toHaveBeenCalledWith({ jti: "id-1" });
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith({
-      message: "Unauthorized: Session has ended",
+      error: "Unauthorized: Session has ended",
     });
     expect(findById).not.toHaveBeenCalled();
     expect(next).not.toHaveBeenCalled();
@@ -90,7 +90,7 @@ describe("checkAuthenticated", () => {
 
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith({
-      message: "Unauthorized: User not found",
+      error: "Unauthorized: User not found",
     });
     expect(next).not.toHaveBeenCalled();
   });
@@ -111,7 +111,7 @@ describe("checkAuthenticated", () => {
 
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith({
-      message: "Unauthorized: Session has ended",
+      error: "Unauthorized: Session has ended",
     });
     expect(next).not.toHaveBeenCalled();
   });

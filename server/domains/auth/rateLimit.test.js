@@ -127,13 +127,13 @@ describe("signup rate limit", () => {
       });
 
   it("allows 5 new accounts per IP per hour, and failed signups don't count", async () => {
-    // Failed signups first: an email that's already taken answers 400
+    // Failed signups first: an email that's already taken answers 409
     const save = vi
       .spyOn(User.prototype, "save")
       .mockRejectedValue(Object.assign(new Error("dup"), { code: 11000 }));
     for (let i = 0; i < 3; i++) {
       const res = await signup(`taken${i}`);
-      expect(res.status).toBe(400);
+      expect(res.status).toBe(409);
     }
 
     save.mockResolvedValue(undefined);
