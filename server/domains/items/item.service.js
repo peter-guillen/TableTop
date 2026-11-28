@@ -22,14 +22,22 @@ const createItem = async (itemData, userId) => {
 };
 
 const updateItem = async (id, updateData, userId) => {
-  const before = await Item.findById(id).lean();
-  if (!before) return null;
+  // Load, apply, save() instead of findByIdAndUpdate: an update query only
+  // checks fields one at a time and skips the pre("validate") rules in
+  // item.model.js, so a PATCH could break them (ROADMAP item 38)
+  const item = await Item.findById(id);
+  if (!item) return null;
 
-  const after = await Item.findByIdAndUpdate(
-    id,
-    { $set: updateData },
-    { new: true, runValidators: true },
-  ).lean();
+  // The form sends the whole fetched record back. Drop the fields the server
+  // owns: a stale __v from the client would make save() look for an old
+  // version and fail (VersionError, a 500), and _id and the timestamps
+  // aren't editable anyway
+  const { _id, __v, createdAt, updatedAt, ...changes } = updateData ?? {};
+
+  const before = item.toObject();
+  item.set(changes);
+  await item.save();
+  const after = item.toObject();
 
   await logAction({
     userId,

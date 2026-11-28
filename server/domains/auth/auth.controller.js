@@ -6,11 +6,11 @@ const userMe = async (req, res) => {
   try {
     const user = await authService.getCurrentUser(req.user._id);
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ error: "User not found" });
     }
     res.json(user);
   } catch (error) {
-    res.status(500).json({ message: "Failed to load the current user" });
+    res.status(500).json({ error: "Failed to load the current user" });
   }
 };
 
@@ -23,7 +23,7 @@ const loginUser = async (req, res, next) => {
     return next(error);
   }
   if (!user) {
-    return res.status(401).json({ message: "Invalid username or password" });
+    return res.status(401).json({ error: "Invalid email or password" });
   }
   const token = generateToken(user);
   const isProduction = process.env.NODE_ENV === "production";
@@ -71,7 +71,7 @@ const logoutUser = async (req, res) => {
       });
       return res
         .status(500)
-        .json({ message: "Logged out here, but the session could not be revoked" });
+        .json({ error: "Logged out here, but the session could not be revoked" });
     }
   }
 

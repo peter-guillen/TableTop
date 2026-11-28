@@ -1,10 +1,27 @@
+import crypto from "node:crypto";
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 
 const UserSchema = new mongoose.Schema({
-  username: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
+  // Unique regardless of case: "Pete" blocks "pete" (see the index below).
+  // Shown with the case the user typed
+  username: { type: String, required: true, trim: true },
+  // Stored lowercased and trimmed, and looked up the same way at login.
+  // Accounts saved before this were converted by scripts/lowercase-emails.js
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true,
+  },
   password: { type: String, required: true },
+  // How the password was hashed. 2 = bcrypt(HMAC-SHA256(PEPPER, password)).
+  // Missing = the original bcrypt(password + PEPPER), which loses the pepper
+  // on long passwords (bcrypt reads only 72 bytes). Login re-saves those in
+  // the new form. No default on purpose: a default would make old accounts
+  // look like version 2
+  hashVersion: { type: Number },
   role: {
     type: String,
     enum: ["admin", "moderator", "editor", "user", "guest"],
@@ -26,17 +43,36 @@ const UserSchema = new mongoose.Schema({
   },
 });
 
-// Hash the password before saving it
+// Case-insensitive unique usernames (strength 2 ignores case, not accents)
+UserSchema.index(
+  { username: 1 },
+  { unique: true, collation: { locale: "en", strength: 2 } },
+);
+
+// Hash the password before saving it. The HMAC turns any password into 44
+// bytes that always include the pepper, well inside bcrypt's 72-byte limit
 UserSchema.pre("save", async function () {
   if (this.isModified("password")) {
+    const peppered = crypto
+      .createHmac("sha256", process.env.PEPPER)
+      .update(String(this.password))
+      .digest("base64");
     const salt = await bcrypt.genSalt(10);
-    const pepper = process.env.PEPPER;
-    this.password = await bcrypt.hash(this.password + pepper, salt);
+    this.password = await bcrypt.hash(peppered, salt);
+    this.hashVersion = 2;
   }
 });
 
-// Method to compare the password
+// Checks a password against the stored hash, in whichever form it was saved
 UserSchema.methods.comparePassword = async function (password) {
+  if (this.hashVersion === 2) {
+    const peppered = crypto
+      .createHmac("sha256", process.env.PEPPER)
+      .update(String(password))
+      .digest("base64");
+    return await bcrypt.compare(peppered, String(this.password));
+  }
+  // The original form, for accounts not yet re-saved
   return await bcrypt.compare(
     String(password) + process.env.PEPPER,
     String(this.password),

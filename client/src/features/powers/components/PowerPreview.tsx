@@ -3,12 +3,10 @@ import {
   GiIceBolt,
   GiFireball,
   GiLightningHelix,
-  GiSunbeams,
   GiSparkSpirit,
   GiBlood,
   GiWarlockEye,
   GiBroadsword,
-  GiStarSwirl,
   GiFamilyTree,
 } from "react-icons/gi";
 
@@ -20,25 +18,21 @@ interface PowerPreviewProps {
   conditionsById?: Record<string, Condition>;
 }
 
-// Icon fallback by kind — used when there's no school (technique/ability/trait)
+// Icon fallback by kind — used when there's no school (technique/trait)
 const kindIconMap: Record<PowerKind, typeof GiIceBolt> = {
   spell: GiSparkSpirit,
   technique: GiBroadsword,
-  ability: GiStarSwirl,
   trait: GiFamilyTree,
 };
 
 // Icon override by school — spells only. The icon carries the school's
 // identity, so the card itself stays in the stone/emerald palette.
 const schoolIconMap: Record<SpellSchool, typeof GiIceBolt> = {
-  abjuration: GiFireball,
-  evocation: GiLightningHelix,
-  transmutation: GiSunbeams,
-  divination: GiBlood,
-  necromancy: GiWarlockEye,
-  conjuration: GiSparkSpirit,
-  enchantment: GiSparkSpirit,
-  illusion: GiSparkSpirit,
+  manifestation: GiFireball,
+  transmutation: GiIceBolt,
+  manipulation: GiLightningHelix,
+  noetics: GiWarlockEye,
+  vitalism: GiBlood,
 };
 
 export const PowerPreview = ({

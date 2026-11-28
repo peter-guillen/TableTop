@@ -4,17 +4,14 @@ import type {
   StatModifier,
 } from "../../shared/constants/constantTypes";
 
-export type PowerKind = "spell" | "ability" | "technique" | "trait";
+export type PowerKind = "spell" | "technique" | "trait";
 
 export type SpellSchool =
-  | "evocation"
-  | "abjuration"
-  | "conjuration"
-  | "divination"
-  | "enchantment"
-  | "illusion"
-  | "necromancy"
-  | "transmutation";
+  | "manifestation"
+  | "transmutation"
+  | "manipulation"
+  | "noetics"
+  | "vitalism";
 
 export type EffectType =
   | "damage"

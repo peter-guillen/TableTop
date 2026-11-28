@@ -1,0 +1,85 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import mongoose from "mongoose";
+import Power from "../domains/powers/power.model.js";
+import Condition from "../domains/conditions/condition.model.js";
+import { CONDITIONS, PROPERTIES } from "../shared/constants/constants.js";
+import { seedPowers } from "./power.seed.js";
+
+// Runs seedPowers without a database: Condition.find, Power.deleteMany and
+// Power.insertMany are stubbed, and every document seedPowers would insert is
+// run through the real model's validate() (schema and pre-validate rules).
+const conditions = CONDITIONS.map((name) => ({
+  _id: new mongoose.Types.ObjectId(),
+  name,
+}));
+
+let inserted;
+
+beforeEach(() => {
+  vi.restoreAllMocks();
+  vi.spyOn(console, "log").mockImplementation(() => {});
+  vi.spyOn(Condition, "find").mockResolvedValue(conditions);
+  vi.spyOn(Power, "deleteMany").mockResolvedValue({});
+  vi.spyOn(Power, "insertMany").mockImplementation(async (docs) => {
+    inserted = docs;
+    return docs;
+  });
+});
+
+describe("seedPowers", () => {
+  it("builds a valid document for every catalog power", async () => {
+    await seedPowers();
+
+    expect(inserted).toHaveLength(683);
+    for (const doc of inserted) {
+      await expect(new Power(doc).validate(), doc.name).resolves.toBeUndefined();
+    }
+  });
+
+  it("gives every technique only weapon tags from PROPERTIES", async () => {
+    await seedPowers();
+    const tags = Object.values(PROPERTIES);
+
+    for (const doc of inserted.filter((d) => d.kind === "technique")) {
+      for (const tag of doc.requirements.properties) {
+        expect(tags, `${doc.name}: ${tag}`).toContain(tag);
+      }
+    }
+  });
+
+  it("swaps linked power names for the linked power's _id", async () => {
+    await seedPowers();
+    const byName = new Map(inserted.map((doc) => [doc.name, doc]));
+
+    const battleHardened = byName.get("Battle-Hardened");
+    expect(battleHardened.grantedPowers).toEqual([
+      byName.get("Second Wind")._id,
+      byName.get("Brawler")._id,
+    ]);
+    expect(byName.get("Second Combination").requirements.requiredTraits).toEqual(
+      [byName.get("Path of the Armsmaster")._id],
+    );
+  });
+
+  it("swaps condition names for the seeded condition's _id", async () => {
+    await seedPowers();
+    const chillGrip = inserted.find((doc) => doc.name === "Chill Grip");
+    const restrained = conditions.find((c) => c.name === "restrained");
+
+    expect(chillGrip.conditions).toEqual([
+      { condition: restrained._id, durationType: "turns", duration: 3 },
+    ]);
+  });
+
+  it("names the missing conditions and inserts nothing", async () => {
+    Condition.find.mockResolvedValue(
+      conditions.filter((c) => c.name !== "restrained"),
+    );
+
+    await expect(seedPowers()).rejects.toThrow(
+      "Conditions not found: restrained — run condition.seed.js first",
+    );
+    expect(Power.deleteMany).not.toHaveBeenCalled();
+    expect(Power.insertMany).not.toHaveBeenCalled();
+  });
+});

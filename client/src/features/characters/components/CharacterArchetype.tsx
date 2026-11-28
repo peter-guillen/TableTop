@@ -14,7 +14,7 @@ export const CharacterArchetype = ({
   const hasProgress =
     progression.claimedLevel > 0 ||
     progression.level > 1 ||
-    powers.spells.length + powers.abilities.length + powers.traits.length > 0;
+    powers.spells.length + powers.traits.length > 0;
   const confirmReset = () =>
     !hasProgress ||
     window.confirm(
@@ -42,7 +42,7 @@ export const CharacterArchetype = ({
                 archetype: { ...archetype, profession: undefined },
                 progression: defaultProgression,
                 stats: defaultStats,
-                powers: { spells: [], abilities: [], traits: [] },
+                powers: { spells: [], traits: [] },
               });
             }}
             className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wide transition-all duration-150 ${
@@ -120,7 +120,7 @@ export const CharacterArchetype = ({
                 },
                 progression: defaultProgression,
                 stats: defaultStats,
-                powers: { spells: [], abilities: [], traits: [] },
+                powers: { spells: [], traits: [] },
               });
             }}
           >

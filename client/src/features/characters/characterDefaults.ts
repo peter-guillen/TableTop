@@ -22,7 +22,7 @@ export const defaultArchetype: Archetype = {};
 export const defaultProgression: Progression = {
   level: 1,
   claimedLevel: 0,
-  powerSlots: { spells: 3, abilities: 3, traits: 3 },
+  powerSlots: { spells: 3, traits: 3 },
 };
 
 export const defaultStats: Stats = {
@@ -61,7 +61,6 @@ export const defaultCharacterFormData: CharacterInput = {
   },
   powers: {
     spells: [],
-    abilities: [],
     traits: [],
   },
   skills: [],

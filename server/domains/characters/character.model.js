@@ -40,7 +40,6 @@ const characterSchema = new Schema(
       claimedLevel: { type: Number, default: 0, min: 0, max: MAX_LEVEL },
       powerSlots: {
         spells: { type: Number, default: BASE_POWER_SLOTS, min: 0 },
-        abilities: { type: Number, default: BASE_POWER_SLOTS, min: 0 },
         traits: { type: Number, default: BASE_POWER_SLOTS, min: 0 },
       },
     },
@@ -85,7 +84,6 @@ const characterSchema = new Schema(
     powers: {
       spells: [{ type: Schema.Types.ObjectId, ref: "Power" }],
       traits: [{ type: Schema.Types.ObjectId, ref: "Power" }],
-      abilities: [{ type: Schema.Types.ObjectId, ref: "Power" }],
     },
 
     skills: {

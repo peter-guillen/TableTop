@@ -1,6 +1,7 @@
 import {
   PROFESSIONS,
   DAMAGE_TYPES,
+  SPELL_SCHOOLS,
   STATS,
   OFFENSIVE_STATS,
   STAT_CATEGORIES,
@@ -20,6 +21,7 @@ export const getConstants = (req, res) => {
   res.json({
     PROFESSIONS,
     DAMAGE_TYPES: Object.values(DAMAGE_TYPES),
+    SPELL_SCHOOLS: Object.values(SPELL_SCHOOLS),
     STATS,
     OFFENSIVE_STATS,
     STAT_CATEGORIES,

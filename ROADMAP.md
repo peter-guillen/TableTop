@@ -29,17 +29,18 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] **3. Fix the 2 character tests.** They were out of date: they expected `user` (the code uses `userId`) and a 400 (the code returns 500). Rewritten to mock the new character service (item 28) on 2026-11-21; they check the list is scoped to the user and a database failure answers 500.
   - `coverage/` is in `server/.gitignore` on its own line.
   - Delete enforces ownership in one `findOneAndDelete({ _id, userId })` (now in `character.service.js`). Service tests cover the delete and the not-yours case.
-- [ ] **4. Rate limiting** on login and signup. Built on `feat/rate-limiting` (2026-11-28); tick once it's deployed and checked live. (Before it: 6 bad logins in a row were never blocked.)
+- [x] **4. Rate limiting** on login and signup. PR #30, deployed and checked live (2026-11-28): 5 failed logins locked one account with the per-account message while another account logged in fine from the same network, and the `RateLimit` headers showed signed requests through Netlify counted per visitor IP, separate from unsigned direct calls to Railway. (Before it: 6 bad logins in a row were never blocked.)
   - `trust proxy` doesn't work here. The probe (PR #29) showed `X-Forwarded-For` holds Netlify's egress address, not the visitor's, so every visitor would share one limit. The visitor's IP is only in Netlify's `x-nf-client-connection-ip`.
   - **Decided (2026-11-28):** the per-IP limits use `x-nf-client-connection-ip`, but only when the request carries a valid `x-nf-sign` (Netlify signed proxy redirect, `NETLIFY_PROXY_SECRET` on both Netlify and Railway). Otherwise they use `req.ip`. IPv6 is grouped by /56. One shared function, `shared/middlewares/clientIpKey.js`. The `/api` and SPA rules moved from `public/_redirects` to `client/netlify.toml`, since signed redirects only work there.
   - express-rate-limit, in-memory counts. Login: 20 failed per IP and 5 failed per email per 15 minutes; only failed logins count; the demo account is exempt from the per-email limit but not the per-IP one. Signup: 5 new accounts per IP per hour; failed signups don't count.
   - The 429 body is `{ error, retryAfterMinutes }`, and the login and signup pages show its message.
   - The temporary probe is removed in the same PR.
-- [ ] **5. Server-side auth validation.**
-  - Make emails lowercase and trimmed.
-  - Make usernames unique.
-  - Set password length limits, including bcrypt's 72-byte cutoff.
-  - Change the login error that says "username" when login uses email.
+- [x] **5. Server-side auth validation.** Done on `fix/auth-validation` (2026-11-28).
+  - Emails are stored lowercased and trimmed and looked up that way at login. `server/scripts/lowercase-emails.js` converts existing accounts (dry run by default, `--apply` to write; it reports clashes instead of changing them).
+  - Usernames are unique regardless of case (a unique index with a case-insensitive collation). Signup answers 409 "That username is taken" / "That email is already registered".
+  - Passwords are 8 to 128 characters (checked in `user.service.js`).
+  - **Decided (2026-11-28):** bcrypt's 72-byte cutoff applied to `password + PEPPER`, so long passwords pushed the pepper out of the hash. New hashes are `bcrypt(HMAC-SHA256(PEPPER, password))` (`hashVersion: 2`, always 44 bytes). Old hashes still work, and a successful login re-saves them in the new form.
+  - The login error says "email". All error bodies, including the auth middlewares, are now `{ error }`.
 - [x] **6. Startup checks.** Done with item 23 on `feat/startup-and-ops` (2026-11-28).
   - `server.js` refuses to start (exit 1, a `missing_env` log line) without `JWT_SECRET` and `PEPPER`, and in production without `MONGODB_URI`. A missing `NETLIFY_PROXY_SECRET` in production is a warning.
   - `.env` loads first (`import "dotenv/config"` is the first import), so `CLIENT_URL` from `.env` now reaches CORS.
@@ -61,7 +62,7 @@ Check items off as they land; delete ones that become irrelevant.
 
 - [ ] **12. Login and signup experience.**
   - Add required fields, a loading state and double-submit protection.
-  - Show specific signup errors, like an email that's already taken.
+  - [x] Show specific signup errors, like an email that's already taken (with item 5: the signup page shows the server's 400/409/429 message).
   - Return users to the page they wanted after login.
   - Redirect logged-in users away from the login and signup pages.
 - [ ] **13. `ProtectedRoute`.** Stop treating server errors as "logged out".
@@ -104,7 +105,10 @@ Check items off as they land; delete ones that become irrelevant.
   - [x] Characters (2026-11-21). The service scopes every query to the owner and applies the field allowlist (inline in create and update), so no caller can set `userId` or `_id`. Delete is owner-scoped in one query (`findOneAndDelete({ _id, userId })`). Write errors now go through `next(error)`, so a 500 no longer sends the database's error message to the client.
   - [x] Users (PR #22, logging narrowed 2026-11-22). Only role changes and admin deletes go to the activity log, storing only `{ username, role }` (moderators can read the log but not the user list). Signups and profile edits aren't logged. The "can't change your own role or delete yourself" checks live in the service and still answer 400. A user deleted mid-role-update answers 404. Role and profile updates send server failures as a generic 500 instead of 400 with the database's message.
   - Activity stays without a service, on purpose: it is the log itself, one read-only query, with writes going through `logAction`.
-- [ ] **38. PATCH skips the `pre("validate")` rules.** `findByIdAndUpdate` with `runValidators` only checks single fields, so a PATCH can break the cross-field rules in `power.model.js` (spells need a school, techniques need weapon properties, ...) and `item.model.js`. Fix: load the document, apply the changes, and `save()` so the hook runs.
+- [x] **38. PATCH skips the `pre("validate")` rules.** `findByIdAndUpdate` with `runValidators` only checks single fields, so a PATCH can break the cross-field rules in `power.model.js` (spells need a school, techniques need weapon properties, ...) and `item.model.js`. Fix: load the document, apply the changes, and `save()` so the hook runs.
+  - Done on `fix/patch-runs-validate-rules` (2026-11-28) for powers and items, the only models with cross-field rules. Their update services load the document, `set()` the changes and `save()`. A rule broken by a PATCH now answers 400 with the rule's message. `_id`, `__v`, `createdAt` and `updatedAt` are dropped from the body first: the forms send the whole fetched record back, and a stale `__v` would make `save()` fail with a `VersionError` (a 500).
+  - `save()` validates the whole document, not just the changed fields. A stored record that already breaks the current schema (say, a missing `description`) answers 400 on every PATCH until the missing field is sent too.
+  - When professions get their planned `pre("validate")` (item 20), switch `updateProfession` the same way.
 
 ## 4. Architecture
 
