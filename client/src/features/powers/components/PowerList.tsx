@@ -15,16 +15,6 @@ import { SearchInput } from "../../../shared/components/SearchInput.tsx";
 const KIND_OPTIONS = ["spell", "technique", "trait"] as const;
 const KIND_TABS = ["all", ...KIND_OPTIONS] as const;
 
-const WEAPON_TAG_OPTIONS = [
-  "finesse",
-  "heavy",
-  "light",
-  "loading",
-  "reach",
-  "thrown",
-  "two-handed",
-] as const;
-
 const TRAIT_OPTIONS: string[] = []; // placeholder — swap in real values later
 
 export const PowerList = () => {
@@ -161,7 +151,7 @@ export const PowerList = () => {
                   {selectedKind === "technique" && (
                     <FilterCheckboxGroup
                       label="Weapon Tags"
-                      options={WEAPON_TAG_OPTIONS}
+                      options={constants?.PROPERTIES ?? []}
                       selected={selectedWeaponTags}
                       onChange={setSelectedWeaponTags}
                     />

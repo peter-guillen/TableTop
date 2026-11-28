@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import mongoose from "mongoose";
 import Power from "../domains/powers/power.model.js";
 import Condition from "../domains/conditions/condition.model.js";
-import { CONDITIONS } from "../shared/constants/constants.js";
+import { CONDITIONS, PROPERTIES } from "../shared/constants/constants.js";
 import { seedPowers } from "./power.seed.js";
 
 // Runs seedPowers without a database: Condition.find, Power.deleteMany and
@@ -33,6 +33,17 @@ describe("seedPowers", () => {
     expect(inserted).toHaveLength(683);
     for (const doc of inserted) {
       await expect(new Power(doc).validate(), doc.name).resolves.toBeUndefined();
+    }
+  });
+
+  it("gives every technique only weapon tags from PROPERTIES", async () => {
+    await seedPowers();
+    const tags = Object.values(PROPERTIES);
+
+    for (const doc of inserted.filter((d) => d.kind === "technique")) {
+      for (const tag of doc.requirements.properties) {
+        expect(tags, `${doc.name}: ${tag}`).toContain(tag);
+      }
     }
   });
 

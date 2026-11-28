@@ -28,7 +28,7 @@ const itemSeeds = [
     rarity: RARITY.RARE,
     quality: [QUALITY.ENCHANTED],
     materials: [MATERIALS.STEEL],
-    properties: [PROPERTIES.HEAVY, PROPERTIES.VERSATILE],
+    properties: [PROPERTIES.HEAVY, PROPERTIES.BLADED],
     value: 450,
     healthEffects: [
       {
@@ -90,7 +90,7 @@ const itemSeeds = [
     rarity: RARITY.COMMON,
     quality: [],
     materials: [MATERIALS.STEEL],
-    properties: [PROPERTIES.HEAVY, PROPERTIES.REACH, PROPERTIES.TWO_HANDED],
+    properties: [PROPERTIES.HEAVY, PROPERTIES.REACH, PROPERTIES.POLEARM, PROPERTIES.BLADED],
     value: 20,
     healthEffects: [
       {
@@ -321,7 +321,7 @@ const itemSeeds = [
     rarity: RARITY.LEGENDARY,
     quality: [QUALITY.SENTIENT, QUALITY.RUNED],
     materials: [MATERIALS.ORICHALCUM],
-    properties: [PROPERTIES.FINESSE, PROPERTIES.ONE_HANDED],
+    properties: [PROPERTIES.FINESSE, PROPERTIES.BLADED],
     value: 8500,
     healthEffects: [
       {

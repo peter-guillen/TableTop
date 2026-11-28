@@ -34,9 +34,13 @@ export type Properties =
   | "light"
   | "reach"
   | "thrown"
-  | "one-handed"
-  | "two-handed"
-  | "versatile";
+  | "bladed"
+  | "blunt"
+  | "polearm"
+  | "hafted"
+  | "ranged"
+  | "chained"
+  | "shield";
 
 export type Skills =
   | "acrobatics"

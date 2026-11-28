@@ -169,16 +169,21 @@ export const RARITY = {
   MYTHIC: "mythic",
 };
 
+// Weapon form tags (GAME_RULES §10). A weapon offers a technique when they
+// share one. Handedness (one_handed, versatile, ...) is the item's own field.
 export const PROPERTIES = {
-  // Change to Weapon_Properties since not all items use this
   FINESSE: "finesse",
   HEAVY: "heavy",
   LIGHT: "light",
   REACH: "reach",
   THROWN: "thrown",
-  ONE_HANDED: "one-handed",
-  TWO_HANDED: "two-handed",
-  VERSATILE: "versatile",
+  BLADED: "bladed",
+  BLUNT: "blunt",
+  POLEARM: "polearm",
+  HAFTED: "hafted",
+  RANGED: "ranged",
+  CHAINED: "chained",
+  SHIELD: "shield",
 };
 
 export const ARMOR = [
