@@ -49,15 +49,26 @@ const createUser = async (req, res) => {
       role: user.role,
     });
   } catch (error) {
+    // A unique index rejected the signup. Say which field (409, like the
+    // error handler in app.js), without echoing the value back. ROADMAP
+    // item 12 asks for this specific message on the signup page
     if (error.code === 11000) {
-      return res.status(400).json({ message: "User already exists" });
+      const field = Object.keys(error.keyValue ?? error.keyPattern ?? {})[0];
+      const messages = {
+        email: "That email is already registered",
+        username: "That username is taken",
+      };
+      return res
+        .status(409)
+        .json({ error: messages[field] ?? "User already exists" });
     }
-    // Missing or invalid fields. Responding here instead of rethrowing keeps
-    // a bad signup request from crashing the server
-    if (error.name === "ValidationError") {
-      return res.status(400).json({ message: error.message });
+    // Missing or invalid fields, or a password outside the length limits
+    // (a status 400 error from the service). Responding here instead of
+    // rethrowing keeps a bad signup request from crashing the server
+    if (error.name === "ValidationError" || error.status === 400) {
+      return res.status(400).json({ error: error.message });
     }
-    res.status(500).json({ message: "Registration failed" });
+    res.status(500).json({ error: "Registration failed" });
   }
 };
 

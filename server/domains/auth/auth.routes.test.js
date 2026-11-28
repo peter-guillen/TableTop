@@ -177,7 +177,7 @@ describe("logout revokes the session", () => {
     expect(revokedIds).toEqual([jwt.decode(copiedToken).jti]);
     expect(afterLogout.status).toBe(401);
     expect(afterLogout.body).toEqual({
-      message: "Unauthorized: Session has ended",
+      error: "Unauthorized: Session has ended",
     });
   });
 });
@@ -204,6 +204,6 @@ describe("auth routes: errors get a response instead of crashing", () => {
       .set("Cookie", `token=${token}`);
 
     expect(res.status).toBe(500);
-    expect(res.body).toEqual({ message: "Failed to load the current user" });
+    expect(res.body).toEqual({ error: "Failed to load the current user" });
   });
 });

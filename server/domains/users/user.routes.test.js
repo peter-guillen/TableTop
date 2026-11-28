@@ -45,9 +45,9 @@ describe("POST /api/users/register", () => {
     const res = await request(server).post("/api/users/register").send({});
 
     expect(res.status).toBe(400);
-    expect(res.body.message).toContain("username");
-    expect(res.body.message).toContain("email");
-    expect(res.body.message).toContain("password");
+    expect(res.body.error).toContain("username");
+    expect(res.body.error).toContain("email");
+    expect(res.body.error).toContain("password");
   });
 
   it("returns 400 when only some fields are sent", async () => {
@@ -56,12 +56,15 @@ describe("POST /api/users/register", () => {
       .send({ email: "someone@example.com" });
 
     expect(res.status).toBe(400);
-    expect(res.body.message).toContain("username");
-    expect(res.body.message).toContain("password");
+    expect(res.body.error).toContain("username");
+    expect(res.body.error).toContain("password");
   });
 
-  it("returns 400 when the email is already registered", async () => {
-    vi.spyOn(User.prototype, "save").mockRejectedValue({ code: 11000 });
+  it("returns 409 naming the email when it's already registered", async () => {
+    vi.spyOn(User.prototype, "save").mockRejectedValue({
+      code: 11000,
+      keyValue: { email: "someone@example.com" },
+    });
 
     const res = await request(server).post("/api/users/register").send({
       username: "someone",
@@ -69,8 +72,53 @@ describe("POST /api/users/register", () => {
       password: "a-password",
     });
 
+    expect(res.status).toBe(409);
+    expect(res.body).toEqual({ error: "That email is already registered" });
+  });
+
+  it("returns 409 naming the username when it's taken (any case)", async () => {
+    vi.spyOn(User.prototype, "save").mockRejectedValue({
+      code: 11000,
+      keyValue: { username: "Someone" },
+    });
+
+    const res = await request(server).post("/api/users/register").send({
+      username: "Someone",
+      email: "other@example.com",
+      password: "a-password",
+    });
+
+    expect(res.status).toBe(409);
+    expect(res.body).toEqual({ error: "That username is taken" });
+  });
+
+  it("returns 400 for a password shorter than 8 characters, before saving", async () => {
+    const save = vi.spyOn(User.prototype, "save");
+
+    const res = await request(server).post("/api/users/register").send({
+      username: "someone",
+      email: "someone@example.com",
+      password: "short",
+    });
+
     expect(res.status).toBe(400);
-    expect(res.body).toEqual({ message: "User already exists" });
+    expect(res.body).toEqual({
+      error: "Password must be at least 8 characters",
+    });
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("returns 400 for a password longer than 128 characters", async () => {
+    const res = await request(server).post("/api/users/register").send({
+      username: "someone",
+      email: "someone@example.com",
+      password: "x".repeat(129),
+    });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({
+      error: "Password must be at most 128 characters",
+    });
   });
 
   it("returns 500 without exposing the error when the database fails", async () => {
@@ -85,7 +133,7 @@ describe("POST /api/users/register", () => {
     });
 
     expect(res.status).toBe(500);
-    expect(res.body).toEqual({ message: "Registration failed" });
+    expect(res.body).toEqual({ error: "Registration failed" });
   });
 
   it("returns 201 as a user, without the password, ignoring a role in the request", async () => {

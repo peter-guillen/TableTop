@@ -7,7 +7,7 @@ const checkAuthorization = (roles) => {
     if (!roles.includes(req.user.role)) {
       return res
         .status(403)
-        .json({ message: "Access Forbidden: Unauthorized Role" });
+        .json({ error: "Access Forbidden: Unauthorized Role" });
     }
     next();
   };

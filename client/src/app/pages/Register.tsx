@@ -41,15 +41,17 @@ export const Register = () => {
       await createUser({ ...formData, email: formData.email.trim() }).unwrap();
       navigate("/");
     } catch (error) {
-      // A 429 is the signup rate limit, and its message says how long to
-      // wait. Other specific signup errors are ROADMAP item 12
+      // The server's message for the errors a visitor can fix: 400 (missing
+      // field, password too short or long), 409 (email or username taken)
+      // and 429 (signup rate limit, with how long to wait). Anything else is
+      // a server or network problem
       const { status, data } = error as {
         status?: number | string;
         data?: { error?: string };
       };
       setErrorMessage(
-        status === 429
-          ? (data?.error ?? "Too many new accounts. Please try again later.")
+        (status === 400 || status === 409 || status === 429) && data?.error
+          ? data.error
           : "Registration failed",
       );
     }

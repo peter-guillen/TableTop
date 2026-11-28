@@ -47,7 +47,7 @@ describe("getAllUsers", () => {
 
     expect(result).toEqual([mockUser]);
     expect(User.find).toHaveBeenCalledWith({});
-    expect(select).toHaveBeenCalledWith("-password");
+    expect(select).toHaveBeenCalledWith("-password -hashVersion");
   });
 });
 
@@ -62,7 +62,7 @@ describe("getUserById", () => {
 
     expect(result).toEqual(mockUser);
     expect(User.findById).toHaveBeenCalledWith("user123");
-    expect(select).toHaveBeenCalledWith("-password");
+    expect(select).toHaveBeenCalledWith("-password -hashVersion");
   });
 });
 

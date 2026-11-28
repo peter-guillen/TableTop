@@ -35,11 +35,12 @@ Check items off as they land; delete ones that become irrelevant.
   - express-rate-limit, in-memory counts. Login: 20 failed per IP and 5 failed per email per 15 minutes; only failed logins count; the demo account is exempt from the per-email limit but not the per-IP one. Signup: 5 new accounts per IP per hour; failed signups don't count.
   - The 429 body is `{ error, retryAfterMinutes }`, and the login and signup pages show its message.
   - The temporary probe is removed in the same PR.
-- [ ] **5. Server-side auth validation.**
-  - Make emails lowercase and trimmed.
-  - Make usernames unique.
-  - Set password length limits, including bcrypt's 72-byte cutoff.
-  - Change the login error that says "username" when login uses email.
+- [x] **5. Server-side auth validation.** Done on `fix/auth-validation` (2026-11-28).
+  - Emails are stored lowercased and trimmed and looked up that way at login. `server/scripts/lowercase-emails.js` converts existing accounts (dry run by default, `--apply` to write; it reports clashes instead of changing them).
+  - Usernames are unique regardless of case (a unique index with a case-insensitive collation). Signup answers 409 "That username is taken" / "That email is already registered".
+  - Passwords are 8 to 128 characters (checked in `user.service.js`).
+  - **Decided (2026-11-28):** bcrypt's 72-byte cutoff applied to `password + PEPPER`, so long passwords pushed the pepper out of the hash. New hashes are `bcrypt(HMAC-SHA256(PEPPER, password))` (`hashVersion: 2`, always 44 bytes). Old hashes still work, and a successful login re-saves them in the new form.
+  - The login error says "email". All error bodies, including the auth middlewares, are now `{ error }`.
 - [ ] **6. Startup checks.** Do this together with item 23 in one PR.
   - Refuse to start without `JWT_SECRET` and `PEPPER`.
   - Load `.env` before `app.js` runs. Today `app.js` reads `CLIENT_URL` before `dotenv.config()`, because ESM imports load first.
@@ -61,7 +62,7 @@ Check items off as they land; delete ones that become irrelevant.
 
 - [ ] **12. Login and signup experience.**
   - Add required fields, a loading state and double-submit protection.
-  - Show specific signup errors, like an email that's already taken.
+  - [x] Show specific signup errors, like an email that's already taken (with item 5: the signup page shows the server's 400/409/429 message).
   - Return users to the page they wanted after login.
   - Redirect logged-in users away from the login and signup pages.
 - [ ] **13. `ProtectedRoute`.** Stop treating server errors as "logged out".
