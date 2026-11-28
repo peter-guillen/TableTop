@@ -28,6 +28,7 @@
 // so a Mongoose update would strip them from the query.
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import { SPELL_SCHOOLS } from "../shared/constants/constants.js";
 
 dotenv.config();
 
@@ -48,14 +49,10 @@ const professions = mongoose.connection.collection("professions");
 const abilityIds = (
   await powers.find({ kind: "ability" }, { projection: { _id: 1 } }).toArray()
 ).map((p) => p._id);
-const NEW_SCHOOLS = [
-  "manifestation",
-  "transmutation",
-  "manipulation",
-  "noetics",
-  "vitalism",
-];
-const oldSchoolSpells = { kind: "spell", school: { $nin: NEW_SCHOOLS } };
+const oldSchoolSpells = {
+  kind: "spell",
+  school: { $nin: Object.values(SPELL_SCHOOLS) },
+};
 const oldSchoolCount = await powers.countDocuments(oldSchoolSpells);
 const characterCount = await characters.countDocuments({});
 const professionsWithAbilitySlots = await professions.countDocuments({

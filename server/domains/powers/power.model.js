@@ -4,6 +4,7 @@ import {
   OFFENSIVE_STATS, // enum array
   DAMAGE_TYPES,
   EFFECT_TYPES,
+  SPELL_SCHOOLS,
 } from "../../shared/constants/constants.js";
 
 const PowerSchema = new mongoose.Schema(
@@ -19,13 +20,7 @@ const PowerSchema = new mongoose.Schema(
     // Spell-only
     school: {
       type: String,
-      enum: [
-        "manifestation",
-        "transmutation",
-        "manipulation",
-        "noetics",
-        "vitalism",
-      ],
+      enum: Object.values(SPELL_SCHOOLS),
     },
 
     // Trait-only

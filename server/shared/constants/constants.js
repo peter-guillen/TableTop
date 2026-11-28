@@ -64,6 +64,14 @@ export const DAMAGE_TYPES = {
   NECROTIC: "necrotic",
 };
 
+export const SPELL_SCHOOLS = {
+  MANIFESTATION: "manifestation",
+  TRANSMUTATION: "transmutation",
+  MANIPULATION: "manipulation",
+  NOETICS: "noetics",
+  VITALISM: "vitalism",
+};
+
 export const STATS = {
   MIGHT: "might",
   ACCURACY: "accuracy",

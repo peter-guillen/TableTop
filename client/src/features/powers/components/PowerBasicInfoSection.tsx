@@ -12,6 +12,7 @@ interface PowerBasicInfoProps {
   school: SpellSchool | "";
   offensiveStat: OffensiveStat;
   offensiveStatOptions: OffensiveStat[];
+  schoolOptions: SpellSchool[];
 
   onInputChange: (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -24,6 +25,7 @@ export const PowerBasicInfoSection = ({
   school,
   offensiveStat,
   offensiveStatOptions,
+  schoolOptions,
   onInputChange,
 }: PowerBasicInfoProps) => {
   return (
@@ -79,16 +81,16 @@ export const PowerBasicInfoSection = ({
               onChange={onInputChange}
               value={school}
               required
-              className={formInput}
+              className={`${formInput} capitalize`}
             >
               <option value="" disabled>
                 Select School
               </option>
-              <option value="manifestation">Manifestation</option>
-              <option value="transmutation">Transmutation</option>
-              <option value="manipulation">Manipulation</option>
-              <option value="noetics">Noetics</option>
-              <option value="vitalism">Vitalism</option>
+              {schoolOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
             </select>
           </div>
         )}

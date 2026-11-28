@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { useGetAllConditionsQuery } from "../../conditions/api/conditionApi";
 import { useGetAllPowersQuery } from "../api/powerApi";
+import { useGetConstantsQuery } from "../../../shared/constants/api/constantsApi.ts";
 
 import { PowerPreview } from "./PowerPreview";
 import { EmptyState } from "../../../shared/components/EmptyState.tsx";
@@ -13,14 +14,6 @@ import { SearchInput } from "../../../shared/components/SearchInput.tsx";
 
 const KIND_OPTIONS = ["spell", "technique", "trait"] as const;
 const KIND_TABS = ["all", ...KIND_OPTIONS] as const;
-
-const SCHOOL_OPTIONS = [
-  "manifestation",
-  "transmutation",
-  "manipulation",
-  "noetics",
-  "vitalism",
-] as const;
 
 const WEAPON_TAG_OPTIONS = [
   "finesse",
@@ -36,6 +29,7 @@ const TRAIT_OPTIONS: string[] = []; // placeholder — swap in real values later
 
 export const PowerList = () => {
   const { data: powers, isLoading, isError } = useGetAllPowersQuery();
+  const { data: constants } = useGetConstantsQuery();
 
   const {
     data: conditions = [],
@@ -158,7 +152,7 @@ export const PowerList = () => {
                   {selectedKind === "spell" && (
                     <FilterCheckboxGroup
                       label="School"
-                      options={SCHOOL_OPTIONS}
+                      options={constants?.SPELL_SCHOOLS ?? []}
                       selected={selectedSchools}
                       onChange={setSelectedSchools}
                     />
