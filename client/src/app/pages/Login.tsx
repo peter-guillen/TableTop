@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link, Navigate } from "react-router-dom";
 import { LuArrowRight } from "react-icons/lu";
 import { FaDiceD20 } from "react-icons/fa6";
-import { useLoginMutation } from "../../features/auth/api/authApi";
+import {
+  useGetCurrentUserQuery,
+  useLoginMutation,
+} from "../../features/auth/api/authApi";
 import {
   card,
   focusRing,
@@ -23,12 +26,34 @@ interface UserLogin {
 
 export const Login = () => {
   const [login] = useLoginMutation();
+  const { data: currentUser } = useGetCurrentUserQuery();
   const navigate = useNavigate();
+  const location = useLocation();
   const [formData, setFormData] = useState<UserLogin>({
     email: "",
     password: "",
   });
   const [errorMessage, setErrorMessage] = useState("");
+  // True from the click until the login fails (on success the page navigates
+  // away). Blocks a second submit, and stops the "already logged in" redirect
+  // below from racing the navigation to the page the visitor wanted
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Where to go after logging in: the page ProtectedRoute sent the visitor
+  // from, if any. It only ever comes from router state (never the URL), and
+  // only a same-site path is accepted, so no link can send someone off-site
+  const from = (location.state as { from?: unknown } | null)?.from;
+  const destination =
+    typeof from === "string" &&
+    from.startsWith("/") &&
+    !from.startsWith("//") &&
+    !from.startsWith("/login") &&
+    !from.startsWith("/register")
+      ? from
+      : "/";
+
+  // Already logged in: nothing to do here
+  if (currentUser && !isSubmitting) return <Navigate to="/" replace />;
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -37,11 +62,15 @@ export const Login = () => {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setErrorMessage("");
     try {
       // Mobile keyboards often add a trailing space after an email suggestion
       await login({ ...formData, email: formData.email.trim() }).unwrap();
-      navigate("/");
+      navigate(destination, { replace: true });
     } catch (error) {
+      setIsSubmitting(false);
       // Only a 401 means bad credentials. A 429 is the rate limit, and its
       // message says how long to wait. Anything else is a network/server problem
       const { status, data } = error as {
@@ -61,10 +90,14 @@ export const Login = () => {
   // Logs in with the public demo account (a regular "user"), so visitors can
   // try the app without signing up. The same credentials are in the README
   const handleDemoLogin = async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setErrorMessage("");
     try {
       await login({ email: "demo@rpg.com", password: "demo" }).unwrap();
-      navigate("/");
+      navigate(destination, { replace: true });
     } catch (error) {
+      setIsSubmitting(false);
       // The demo account still counts toward the per-IP limit (429)
       const { status, data } = error as {
         status?: number | string;
@@ -126,6 +159,7 @@ export const Login = () => {
                   autoCorrect="off"
                   onChange={handleInputChange}
                   value={formData[id]}
+                  required
                 />
               </div>
             ))}
@@ -140,9 +174,10 @@ export const Login = () => {
 
             <button
               type="submit"
-              className={`${primaryButton} mt-2 w-full px-8 py-3 text-lg`}
+              disabled={isSubmitting}
+              className={`${primaryButton} mt-2 w-full px-8 py-3 text-lg disabled:cursor-not-allowed disabled:opacity-60`}
             >
-              <span>Log In</span>
+              <span>{isSubmitting ? "Logging in…" : "Log In"}</span>
               <LuArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </form>
@@ -150,15 +185,18 @@ export const Login = () => {
           <button
             type="button"
             onClick={handleDemoLogin}
-            className={`${secondaryButton} mt-3 w-full px-8 py-3`}
+            disabled={isSubmitting}
+            className={`${secondaryButton} mt-3 w-full px-8 py-3 disabled:cursor-not-allowed disabled:opacity-60`}
           >
             Try the demo
           </button>
 
           <p className={`mt-6 text-center text-sm ${inkMuted}`}>
             Don't have an account?{" "}
+            {/* Passes the wanted page along, so signing up returns there too */}
             <Link
               to="/register"
+              state={location.state}
               className={`rounded font-semibold hover:underline ${inkAccent} ${focusRing}`}
             >
               Sign up

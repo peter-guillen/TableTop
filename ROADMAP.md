@@ -60,12 +60,12 @@ Check items off as they land; delete ones that become irrelevant.
 
 ## 2. Finish auth
 
-- [ ] **12. Login and signup experience.**
-  - Add required fields, a loading state and double-submit protection.
+- [x] **12. Login and signup experience.** Done on `feat/login-signup-ux` (2026-11-28). **Decided (2026-11-28)** as listed.
+  - [x] Required fields, a loading state ("Logging in…" / "Creating account…") and double-submit protection. The signup form checks the server's rules first: email format and password 8 to 128 characters, with a hint.
   - [x] Show specific signup errors, like an email that's already taken (with item 5: the signup page shows the server's 400/409/429 message).
-  - Return users to the page they wanted after login.
-  - Redirect logged-in users away from the login and signup pages.
-  - The navbar shows "Log In" when `/me` fails with a 5xx or a network error, because it only knows there's no user. Show a neutral state instead (found with item 13).
+  - [x] Return users to the page they wanted after login, or after signing up from the login page. The page travels in router state (never a URL parameter) and only same-site paths are accepted.
+  - [x] Redirect logged-in users away from the login and signup pages (to home).
+  - [x] The navbar's account area stays empty while `/me` is loading or failing with a 5xx or a network error, instead of showing "Log In". A real 401 still shows "Log In".
 - [x] **13. `ProtectedRoute`.** Stop treating server errors as "logged out".
   - [x] Only a 401 from `/me` (or no answer yet) means logged out (`fix/protected-route-errors`, 2026-11-28). A 5xx, a network failure or an unreadable reply shows "We couldn't reach the server to check your login." with a Try again button (**decided 2026-11-28**). A user already loaded stays on the page when a background refetch fails.
   - [x] It no longer remounts the page on background refetches: it shows the spinner only while there's no user yet (done with item 29, which refetches the current user more often).
