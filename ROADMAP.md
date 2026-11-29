@@ -65,8 +65,9 @@ Check items off as they land; delete ones that become irrelevant.
   - [x] Show specific signup errors, like an email that's already taken (with item 5: the signup page shows the server's 400/409/429 message).
   - Return users to the page they wanted after login.
   - Redirect logged-in users away from the login and signup pages.
-- [ ] **13. `ProtectedRoute`.** Stop treating server errors as "logged out".
-  - [ ] Still to do: only a 401 from `/me` means logged out. Today any failed `/me` (a 5xx or a network error) sends the visitor to `/login`; show the error instead.
+  - The navbar shows "Log In" when `/me` fails with a 5xx or a network error, because it only knows there's no user. Show a neutral state instead (found with item 13).
+- [x] **13. `ProtectedRoute`.** Stop treating server errors as "logged out".
+  - [x] Only a 401 from `/me` (or no answer yet) means logged out (`fix/protected-route-errors`, 2026-11-28). A 5xx, a network failure or an unreadable reply shows "We couldn't reach the server to check your login." with a Try again button (**decided 2026-11-28**). A user already loaded stays on the page when a background refetch fails.
   - [x] It no longer remounts the page on background refetches: it shows the spinner only while there's no user yet (done with item 29, which refetches the current user more often).
 - [x] **14. Expired sessions.** Fixed by item 29: a 401 on any request while a user is cached clears the whole cache, so the current user and private data are dropped and `ProtectedRoute` sends the visitor to `/login`.
 - [ ] **15. Password change.** Bump `tokenVersion` to log out the user's other devices.
