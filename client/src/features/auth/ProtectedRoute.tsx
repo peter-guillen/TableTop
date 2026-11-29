@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useGetCurrentUserQuery } from "../auth/api/authApi.tsx";
 import { LoadingSpinner } from "../../shared/components/LoadingSpinner";
 import { ErrorMessage } from "../../shared/components/ErrorMessage.tsx";
@@ -22,6 +22,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     isFetching,
     refetch,
   } = useGetCurrentUserQuery();
+  const location = useLocation();
 
   // Only wait when there is no user yet. Refetching a user we already have
   // (after login, a profile change, or a window refocus) keeps the page
@@ -35,7 +36,16 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     // proxy's HTML error page) means the check itself failed: say so and
     // offer a retry, instead of sending a logged-in visitor to /login
     const status = error && "status" in error ? error.status : undefined;
-    if (!error || status === 401) return <Navigate to="/login" replace />;
+    // Remember this page, so logging in comes back here (ROADMAP item 12)
+    if (!error || status === 401) {
+      return (
+        <Navigate
+          to="/login"
+          replace
+          state={{ from: location.pathname + location.search }}
+        />
+      );
+    }
     return (
       <div className="flex flex-col items-center pb-16">
         <ErrorMessage message="We couldn't reach the server to check your login." />

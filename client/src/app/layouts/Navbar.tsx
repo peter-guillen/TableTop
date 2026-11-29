@@ -73,7 +73,23 @@ const menuLink = ({ isActive }: { isActive: boolean }) =>
   dropdownItem(isActive);
 
 export const Navbar = () => {
-  const { data: currentUser } = useGetCurrentUserQuery();
+  const {
+    data: currentUser,
+    error: currentUserError,
+    isLoading: currentUserLoading,
+  } = useGetCurrentUserQuery();
+  // Only a 401 from /me means logged out. While the check is loading, or
+  // when it failed for another reason (server down, network), we don't know,
+  // so the account area shows neither "Log In" nor the account menu
+  // (ROADMAP items 12 and 13)
+  const currentUserStatus =
+    currentUserError && "status" in currentUserError
+      ? currentUserError.status
+      : undefined;
+  const loginStateUnknown =
+    !currentUser &&
+    (currentUserLoading ||
+      (currentUserError !== undefined && currentUserStatus !== 401));
 
   const [logout] = useLogoutMutation();
   const dispatch = useDispatch();
@@ -332,7 +348,7 @@ export const Navbar = () => {
                   </div>
                 )}
               </div>
-            ) : (
+            ) : loginStateUnknown ? null : (
               <>
                 <NavLink
                   to="register"
@@ -526,7 +542,7 @@ export const Navbar = () => {
                     <span>Logout</span>
                   </button>
                 </div>
-              ) : (
+              ) : loginStateUnknown ? null : (
                 <div
                   className={`mt-2 space-y-1 border-t pt-2 sm:hidden ${line}`}
                 >
