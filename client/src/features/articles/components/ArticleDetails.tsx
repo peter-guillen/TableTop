@@ -27,9 +27,7 @@ export const ArticleDetails = () => {
     isError,
   } = useGetArticleByIdQuery(id ?? "", { skip: !id });
   const { data: currentUser } = useGetCurrentUserQuery();
-  const canEdit = ["admin", "moderator", "editor"].includes(
-    currentUser?.role ?? "",
-  );
+  const canEdit = currentUser?.permissions.includes("content:edit") ?? false;
 
   if (isLoading) return <LoadingSpinner />;
   if (isError || !article) {
@@ -53,7 +51,7 @@ export const ArticleDetails = () => {
             Back to Articles
           </Link>
 
-          {/* Edit is only offered to roles the server lets edit */}
+          {/* Edit is only offered to users the server lets edit */}
           {canEdit && (
             <Link
               to={`/articles/${article._id}/edit`}

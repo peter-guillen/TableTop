@@ -1,5 +1,9 @@
 export type UserType = Omit<UserFormData, "password">;
 
+// GET /api/auth/me: the user plus what their role may do (the server owns the
+// role-to-permission map in shared/constants/permissions.js)
+export type CurrentUser = UserType & { permissions: string[] };
+
 // Optional details the user fills in on their profile page
 export interface UserProfile {
   name: string;

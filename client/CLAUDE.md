@@ -41,7 +41,7 @@ There are no client tests. Verify changes with `npm run lint` and `npm run build
 
 ## Auth
 
-- The current user comes from `authApi`'s `useGetCurrentUserQuery`. `features/auth/ProtectedRoute.tsx` gates routes and redirects to `/login` or `/forbidden` based on `roles`.
+- The current user comes from `authApi`'s `useGetCurrentUserQuery`. `features/auth/ProtectedRoute.tsx` gates routes and redirects to `/login` or `/forbidden` based on one `permission` (for example `"content:edit"`). Show or hide buttons with `currentUser.permissions.includes(...)`. Never check role names in the client: the server owns the role → permission map and sends the list from `/me`.
 - **Logout and expired sessions clear the whole cache** with `baseApi.util.resetApiState()`, public library data included. `app/layouts/Navbar.tsx` does it on logout. `baseApi`'s base query does it when any request gets a 401 while a current user is cached (the server sends 401 only when the session is gone, and 403 for a role that isn't allowed). Nothing per-API needs adding.
 - Keep requests relative (empty `VITE_API_URL`). See the cookie note in the root CLAUDE.md.
 

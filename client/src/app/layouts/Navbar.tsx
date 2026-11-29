@@ -50,9 +50,6 @@ import {
   LuPersonStanding,
 } from "react-icons/lu";
 
-const isAdminOrMod = (role?: string) =>
-  role === "admin" || role === "moderator";
-
 // Routes inside each dropdown, used to highlight the dropdown's trigger
 const PLAYER_TOOLS_ROUTES = ["/rules", "/characters", "/articles"];
 const GAME_RESOURCE_ROUTES = [
@@ -123,14 +120,12 @@ export const Navbar = () => {
     dispatch(baseApi.util.resetApiState());
   };
 
-  const canSeeAdmin = isAdminOrMod(currentUser?.role);
-  const canCreateContent = ["admin", "moderator", "editor"].includes(
-    currentUser?.role ?? "",
-  );
+  // What the server says this user may do (empty when logged out)
+  const permissions = currentUser?.permissions ?? [];
+  const canSeeAdmin = permissions.includes("content:delete");
+  const canCreateContent = permissions.includes("content:edit");
   // Guests and logged-out visitors can browse, but can't have characters
-  const canPlay = ["admin", "moderator", "editor", "user"].includes(
-    currentUser?.role ?? "",
-  );
+  const canPlay = permissions.includes("characters:play");
   // Users can opt to show their name instead of their username (Profile page)
   const displayName =
     currentUser?.profile?.showName && currentUser.profile.name

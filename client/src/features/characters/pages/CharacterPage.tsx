@@ -11,7 +11,7 @@ export const CharacterPage = () => {
         <Route
           path="/"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor", "user"]}>
+            <ProtectedRoute permission="characters:play">
               <CharacterList />
             </ProtectedRoute>
           }
@@ -19,7 +19,7 @@ export const CharacterPage = () => {
         <Route
           path=":id"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor", "user"]}>
+            <ProtectedRoute permission="characters:play">
               <CharacterDetails />
             </ProtectedRoute>
           }
@@ -27,7 +27,7 @@ export const CharacterPage = () => {
         <Route
           path="create"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor", "user"]}>
+            <ProtectedRoute permission="characters:play">
               <CharacterForm />
             </ProtectedRoute>
           }
@@ -35,7 +35,7 @@ export const CharacterPage = () => {
         <Route
           path=":id/edit"
           element={
-            <ProtectedRoute roles={["admin", "moderator", "editor", "user"]}>
+            <ProtectedRoute permission="characters:play">
               <CharacterForm />
             </ProtectedRoute>
           }

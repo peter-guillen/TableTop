@@ -50,7 +50,8 @@ export const AdminNav = () => {
 
   // Moderators can open the admin page, but only admins manage users
   const { data: currentUser } = useGetCurrentUserQuery();
-  const canManageUsers = currentUser?.role === "admin";
+  const canManageUsers =
+    currentUser?.permissions.includes("users:manage") ?? false;
 
   const {
     data: userList = [],

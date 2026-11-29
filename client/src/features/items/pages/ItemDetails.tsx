@@ -44,9 +44,7 @@ export function ItemDetails() {
 
   const navigate = useNavigate();
   const { data: currentUser } = useGetCurrentUserQuery();
-  const canEdit = ["admin", "moderator", "editor"].includes(
-    currentUser?.role ?? "",
-  );
+  const canEdit = currentUser?.permissions.includes("content:edit") ?? false;
   const handleReturn = () => navigate(-1);
 
   if (isLoading) return <LoadingSpinner />;
@@ -106,7 +104,7 @@ export function ItemDetails() {
             <span>Back to Item List</span>
           </button>
 
-          {/* Edit is only offered to roles the server lets edit */}
+          {/* Edit is only offered to users the server lets edit */}
           {canEdit && (
             <Link
               to={`/items/${id}/edit`}

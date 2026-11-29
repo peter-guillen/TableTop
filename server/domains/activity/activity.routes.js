@@ -8,7 +8,7 @@ import checkAuthorization from "../../shared/middlewares/checkAuthorization.js";
 router.get(
   "/",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator"]),
+  checkAuthorization("activity:view"),
   getActivityLogs,
 );
 

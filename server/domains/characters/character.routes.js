@@ -14,13 +14,13 @@ import {
 router.get(
   "/",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor", "user"]),
+  checkAuthorization("characters:play"),
   getAllCharacters,
 );
 router.get(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor", "user"]),
+  checkAuthorization("characters:play"),
   validateObjectId,
   getCharacterById,
 );
@@ -28,20 +28,20 @@ router.get(
 router.post(
   "/",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor", "user"]),
+  checkAuthorization("characters:play"),
   createCharacter,
 );
 router.delete(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor", "user"]),
+  checkAuthorization("characters:play"),
   validateObjectId,
   deleteCharacter,
 );
 router.patch(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor", "user"]),
+  checkAuthorization("characters:play"),
   validateObjectId,
   updateCharacter,
 );

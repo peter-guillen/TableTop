@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import * as authService from "./auth.service.js";
 import generateToken from "../../shared/middlewares/jwtoken.js";
+import ROLE_PERMISSIONS from "../../shared/constants/permissions.js";
 
 const userMe = async (req, res) => {
   try {
@@ -8,7 +9,12 @@ const userMe = async (req, res) => {
     if (!user) {
       return res.status(404).json({ error: "User not found" });
     }
-    res.json(user);
+    // The client gates pages and buttons with this list, so it never needs
+    // its own copy of which role can do what
+    res.json({
+      ...user.toObject(),
+      permissions: ROLE_PERMISSIONS[user.role] ?? [],
+    });
   } catch (error) {
     res.status(500).json({ error: "Failed to load the current user" });
   }

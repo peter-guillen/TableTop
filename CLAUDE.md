@@ -29,7 +29,7 @@ Install and run each package from its own directory (`npm install`, `npm run dev
 - **Game constants live on the server.** `server/shared/constants/constants.js` is the source of truth for game enums (stats, damage types, effect types, ...). The client gets them at runtime from `GET /api/constants`. Never copy them into the client.
 - **The auth cookie must stay first-party.** In production, `client/netlify.toml` proxies `/api/*` to the Railway backend, so the client and API share an origin and the `token` cookie can be `SameSite=Lax` (iOS Safari blocks third-party cookies). Keep client API calls relative, and don't switch the cookie to `SameSite=None` or call the Railway URL directly.
 - **Contract changes touch both sides.** Changing a Mongoose model or a response shape means updating the matching `client/src/features/<domain>/<x>Types.ts` and `<x>Defaults.ts` in the same change.
-- **Role names** (`admin`, `moderator`, `editor`, `user`, `guest`) are checked on both sides: server route middleware and the client `ProtectedRoute`. Keep them in sync. New accounts start as `user`. `guest` stays assignable by admins (for example, for an account being closed) but is never the default.
+- **Roles map to permissions on the server only.** `server/shared/constants/permissions.js` maps the roles (`admin`, `moderator`, `editor`, `user`, `guest`) to permissions. Routes check a permission with `checkAuthorization`, and the client gates pages and buttons with `currentUser.permissions` from `/me`, never with role names. New accounts start as `user`. `guest` stays assignable by admins (for example, for an account being closed) but is never the default.
 
 ## Roadmap
 

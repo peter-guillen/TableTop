@@ -18,20 +18,20 @@ router.get("/:id", validateObjectId, getItemById);
 router.post(
   "/",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor"]),
+  checkAuthorization("content:edit"),
   createItem,
 );
 router.patch(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor"]),
+  checkAuthorization("content:edit"),
   validateObjectId,
   updateItem,
 );
 router.delete(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator"]),
+  checkAuthorization("content:delete"),
   validateObjectId,
   deleteItem,
 );

@@ -23,7 +23,7 @@ import {
   surface,
 } from "../../shared/styles/theme.ts";
 
-// Everything an editor is allowed to create (see the role matrix on the server routes)
+// Everything content:edit allows creating (see server/shared/constants/permissions.js)
 const contentTypes = [
   {
     label: "Article",

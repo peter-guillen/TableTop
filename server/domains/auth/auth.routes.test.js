@@ -207,3 +207,48 @@ describe("auth routes: errors get a response instead of crashing", () => {
     expect(res.body).toEqual({ error: "Failed to load the current user" });
   });
 });
+
+describe("GET /api/auth/me returns the user's permissions", () => {
+  const meAs = async (role) => {
+    vi.stubEnv("JWT_SECRET", "test-secret");
+    vi.spyOn(RevokedToken, "exists").mockResolvedValue(null);
+    vi.spyOn(User, "findById")
+      // checkAuthenticated's lookup
+      .mockReturnValueOnce({
+        select: () => ({ lean: async () => ({ role, tokenVersion: 0 }) }),
+      })
+      // userMe's lookup returns a real (unsaved) User document
+      .mockReturnValueOnce({
+        select: async () =>
+          new User({
+            _id: "6a580c1ec136c681a00e62c5",
+            username: "demo",
+            email: "demo@rpg.com",
+            role,
+          }),
+      });
+    const token = jwt.sign({ _id: "6a580c1ec136c681a00e62c5", tv: 0 }, "test-secret", {
+      jwtid: "t1",
+    });
+    return request(app).get("/api/auth/me").set("Cookie", `token=${token}`);
+  };
+
+  it("an editor gets content:edit and characters:play", async () => {
+    const res = await meAs("editor");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({
+      _id: "6a580c1ec136c681a00e62c5",
+      username: "demo",
+      role: "editor",
+      permissions: ["content:edit", "characters:play"],
+    });
+  });
+
+  it("a guest gets an empty list", async () => {
+    const res = await meAs("guest");
+
+    expect(res.status).toBe(200);
+    expect(res.body.permissions).toEqual([]);
+  });
+});

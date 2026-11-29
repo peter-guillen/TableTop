@@ -17,20 +17,20 @@ router.get("/:id", validateObjectId, getSpeciesById);
 router.post(
   "/",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor"]),
+  checkAuthorization("content:edit"),
   createSpecies,
 );
 router.delete(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator"]),
+  checkAuthorization("content:delete"),
   validateObjectId,
   deleteSpecies,
 );
 router.patch(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor"]),
+  checkAuthorization("content:edit"),
   validateObjectId,
   updateSpecies,
 );

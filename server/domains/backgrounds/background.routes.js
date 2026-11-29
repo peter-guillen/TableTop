@@ -17,20 +17,20 @@ router.get("/:id", validateObjectId, getBackgroundById);
 router.post(
   "/",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor"]),
+  checkAuthorization("content:edit"),
   createBackground,
 );
 router.delete(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator"]),
+  checkAuthorization("content:delete"),
   validateObjectId,
   deleteBackground,
 );
 router.patch(
   "/:id",
   checkAuthenticated,
-  checkAuthorization(["admin", "moderator", "editor"]),
+  checkAuthorization("content:edit"),
   validateObjectId,
   updateBackground,
 );
