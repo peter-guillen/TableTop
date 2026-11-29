@@ -41,9 +41,9 @@ Check items off as they land; delete ones that become irrelevant.
   - Passwords are 8 to 128 characters (checked in `user.service.js`).
   - **Decided (2026-11-28):** bcrypt's 72-byte cutoff applied to `password + PEPPER`, so long passwords pushed the pepper out of the hash. New hashes are `bcrypt(HMAC-SHA256(PEPPER, password))` (`hashVersion: 2`, always 44 bytes). Old hashes still work, and a successful login re-saves them in the new form.
   - The login error says "email". All error bodies, including the auth middlewares, are now `{ error }`.
-- [ ] **6. Startup checks.** Do this together with item 23 in one PR.
-  - Refuse to start without `JWT_SECRET` and `PEPPER`.
-  - Load `.env` before `app.js` runs. Today `app.js` reads `CLIENT_URL` before `dotenv.config()`, because ESM imports load first.
+- [x] **6. Startup checks.** Done with item 23 on `feat/startup-and-ops` (2026-11-28).
+  - `server.js` refuses to start (exit 1, a `missing_env` log line) without `JWT_SECRET` and `PEPPER`, and in production without `MONGODB_URI`. A missing `NETLIFY_PROXY_SECRET` in production is a warning.
+  - `.env` loads first (`import "dotenv/config"` is the first import), so `CLIENT_URL` from `.env` now reaches CORS.
 - [x] **7. Dependency vulnerabilities.** Fixed in PR #17 (2026-11-21): `npm audit` went from 15 vulnerable packages to 2 moderate in both the server and the client, with every critical and high alert fixed. Raised floors: mongoose `^9.12.3`, vitest / `@vitest/ui` / `@vitest/coverage-v8` `^4.1.12`, vite `^7.3.8`, react-router-dom `^6.30.6`. The server has 0 production vulnerabilities.
   - Left open: react-router's open-redirect advisory covers all of 6.x and is fixed only in v7 (item 39). nodemon's minimatch advisory has no fix yet (see Housekeeping).
 - [x] **8. Client type check.** Fixed the 16 type errors, then made `npm run build` run `tsc --noEmit` first. Along the way, `/api/constants` now sends `DAMAGE_TYPES`, `RARITY`, `QUALITY`, `MATERIALS` and `PROPERTIES` as arrays (the client called `.map` on them as objects), and the duplicate game types were merged into `constantTypes.ts` (shared) or the one domain that uses them.
@@ -89,10 +89,11 @@ Check items off as they land; delete ones that become irrelevant.
 - [ ] **22. Database indexes and pagination.** Unique indexes already exist (content `name`, user `email`, the `RevokedToken` TTL).
   - [x] Add indexes on `Character.userId` and `ActivityLog.createdAt` (`chore/quick-wins`, 2026-11-27).
   - **Decided (2026-11-21):** paginate only the activity log (today a fixed `.limit(100)`) and possibly the user list. Content libraries stay unpaginated because the client filters them in memory.
-- [ ] **23. Operations.**
-  - Add a health endpoint and structured logging. **Decided (2026-11-21):** JSON lines through `console` for now, with no logging dependency.
-  - Shut down cleanly.
-  - Exit when the DB connection fails, instead of staying up without listening.
+- [x] **23. Operations.** Done with item 6 on `feat/startup-and-ops` (2026-11-28).
+  - `GET /api/health`: public; 200 when MongoDB is connected, 503 otherwise (**decided 2026-11-28**). Pointing Railway's healthcheck at it is a setting for you to change.
+  - JSON-lines logging through `console`, with no dependency: one line per request (method, path without query, status, ms; no IPs, bodies or cookies) plus startup, shutdown, DB and error events (**decided 2026-11-28**).
+  - SIGTERM/SIGINT: stop accepting connections, let requests in flight finish, close MongoDB, exit 0 (forced exit after 10 s).
+  - Exits with code 1 when the first DB connection fails.
 - [ ] **24. Client tests.** Vitest + React Testing Library, plus Playwright flows for signup, building a character and an admin edit.
   - Can start now (item 29 has merged). Add permission tests once item 30 lands. The throwaway browser scripts used to check items 29 and 31 are kept outside the repo as a reference.
 - [ ] **25. Client resilience.** Route error boundaries, plus code splitting to shrink the 648 KB bundle. Error states can use `ErrorMessage` from item 31.

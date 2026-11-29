@@ -132,6 +132,12 @@ npm test
 
 _(Items, species, backgrounds, professions, and conditions follow the same pattern.)_
 
+### Health
+
+| Method | Endpoint      | Description                                                    | Auth |
+| ------ | ------------- | -------------------------------------------------------------- | ---- |
+| GET    | `/api/health` | 200 when the server can reach MongoDB, 503 when it can't       | No   |
+
 ### Constants
 
 | Method | Endpoint         | Description                                                                                                     | Auth |
