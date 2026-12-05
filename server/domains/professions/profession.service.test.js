@@ -93,40 +93,63 @@ describe("createProfession", () => {
 });
 
 describe("updateProfession", () => {
-  it("updates with validators on, logs before and after, and returns the updated profession", async () => {
-    const updated = { ...mockProfession, name: "Warden" };
-    Profession.findById.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(mockProfession),
-    });
-    Profession.findByIdAndUpdate.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(updated),
-    });
+  // A stand-in for a loaded Mongoose document: set() applies the changes,
+  // save() runs validation (including pre("validate")) and writes
+  const fakeDocument = (data) => {
+    let current = { ...data };
+    return {
+      toObject: vi.fn(() => ({ ...current })),
+      set: vi.fn((changes) => {
+        current = { ...current, ...changes };
+      }),
+      save: vi.fn().mockResolvedValue(undefined),
+    };
+  };
 
+  it("loads the profession, applies the changes, saves, logs, and returns the result", async () => {
+    const document = fakeDocument(mockProfession);
+    Profession.findById.mockResolvedValue(document);
+
+    // The form sends the whole record back; only real changes reach set()
     const result = await updateProfession(
       "profession123",
-      { name: "Warden" },
+      { name: "Warden", _id: "profession123", __v: 0 },
       mockUserId,
     );
 
-    expect(Profession.findByIdAndUpdate).toHaveBeenCalledWith(
-      "profession123",
-      { $set: { name: "Warden" } },
-      { new: true, runValidators: true },
-    );
+    expect(Profession.findById).toHaveBeenCalledWith("profession123");
+    expect(document.set).toHaveBeenCalledWith({ name: "Warden" });
+    expect(document.save).toHaveBeenCalled();
+    expect(Profession.findByIdAndUpdate).not.toHaveBeenCalled();
     expect(logAction).toHaveBeenCalledWith({
       userId: mockUserId,
       action: "Updated Profession",
       target: "Profession",
-      targetId: updated._id,
-      metadata: { before: mockProfession, after: updated },
+      targetId: mockProfession._id,
+      metadata: {
+        before: mockProfession,
+        after: { ...mockProfession, name: "Warden" },
+      },
     });
-    expect(result).toEqual(updated);
+    expect(result).toEqual({ ...mockProfession, name: "Warden" });
   });
 
-  it("returns null without updating or logging when the profession does not exist", async () => {
-    Profession.findById.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(null),
+  it("passes a save() validation error on and logs nothing", async () => {
+    const document = fakeDocument(mockProfession);
+    const ruleError = Object.assign(new Error("a grant rule failed"), {
+      status: 400,
     });
+    document.save.mockRejectedValue(ruleError);
+    Profession.findById.mockResolvedValue(document);
+
+    await expect(
+      updateProfession("profession123", { name: "Warden" }, mockUserId),
+    ).rejects.toBe(ruleError);
+    expect(logAction).not.toHaveBeenCalled();
+  });
+
+  it("returns null without saving or logging when the profession does not exist", async () => {
+    Profession.findById.mockResolvedValue(null);
 
     const result = await updateProfession(
       "nonexistent",
@@ -135,7 +158,6 @@ describe("updateProfession", () => {
     );
 
     expect(result).toBeNull();
-    expect(Profession.findByIdAndUpdate).not.toHaveBeenCalled();
     expect(logAction).not.toHaveBeenCalled();
   });
 });

@@ -113,6 +113,22 @@ const updateMyProfile = async (userId, profileData) => {
   const { name, showName, pronouns, bio, location, timeZone } =
     profileData ?? {};
 
+  // The text fields are trimmed below, which throws on a non-string (say,
+  // name: 5) and would answer 500. Refuse those as bad input instead
+  for (const [field, value] of Object.entries({
+    name,
+    pronouns,
+    bio,
+    location,
+    timeZone,
+  })) {
+    if (value !== undefined && value !== null && typeof value !== "string") {
+      throw Object.assign(new Error(`Profile ${field} must be text`), {
+        status: 400,
+      });
+    }
+  }
+
   // runValidators rejects anything over the maxlength limits in user.model.js
   return await User.findByIdAndUpdate(
     userId,

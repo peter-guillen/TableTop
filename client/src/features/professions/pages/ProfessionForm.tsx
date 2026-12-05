@@ -95,8 +95,9 @@ export function ProfessionForm() {
 
   const maxLevel = constants?.MAX_LEVEL ?? 0;
 
-  // The server doesn't check grants yet (ROADMAP item 21), so the form does.
-  // Same rules as the inline messages in ProfessionLevelsSection.
+  // The server refuses these too (profession.model.js's pre("validate")).
+  // Blocking here keeps the editor on the form with the inline messages in
+  // ProfessionLevelsSection, which use the same rules.
   const hasInvalidGrant = formData.levelRewards.some((reward) =>
     reward.grants.some(
       (grant) =>

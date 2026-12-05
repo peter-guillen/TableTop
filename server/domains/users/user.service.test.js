@@ -237,4 +237,14 @@ describe("updateMyProfile", () => {
     expect(logAction).not.toHaveBeenCalled();
     expect(result).toEqual(updated);
   });
+
+  it("refuses a non-text field as a 400 instead of failing on trim()", async () => {
+    await expect(
+      updateMyProfile("user123", { name: 5 }),
+    ).rejects.toMatchObject({ status: 400, message: "Profile name must be text" });
+    await expect(
+      updateMyProfile("user123", { bio: { $gt: "" } }),
+    ).rejects.toMatchObject({ status: 400, message: "Profile bio must be text" });
+    expect(User.findByIdAndUpdate).not.toHaveBeenCalled();
+  });
 });

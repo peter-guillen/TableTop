@@ -13,6 +13,7 @@ import app from "../../app.js";
 import Article from "./article.model.js";
 import User from "../users/user.model.js";
 import RevokedToken from "../auth/revokedToken.model.js";
+import ActivityLog from "../activity/activity.model.js";
 
 // One server per file, bound to 127.0.0.1 explicitly. supertest(app) listens
 // on all interfaces but connects to 127.0.0.1, and on macOS another process
@@ -39,18 +40,20 @@ afterEach(() => {
 
 describe("Article routes: errors get a response instead of crashing", () => {
   it("GET /api/articles/:id with a malformed id returns 404 without querying", async () => {
-    const findById = vi.spyOn(Article, "findById");
+    const findOne = vi.spyOn(Article, "findOne");
 
     const res = await request(server).get("/api/articles/not-an-id");
 
     expect(res.status).toBe(404);
     expect(res.body).toEqual({ error: "Invalid ID" });
-    expect(findById).not.toHaveBeenCalled();
+    expect(findOne).not.toHaveBeenCalled();
   });
 
   it("GET /api/articles returns 500 when the database fails", async () => {
     vi.spyOn(Article, "find").mockReturnValue({
-      lean: () => Promise.reject(new Error("connection lost")),
+      populate: () => ({
+        lean: () => Promise.reject(new Error("connection lost")),
+      }),
     });
 
     const res = await request(server).get("/api/articles");
@@ -60,7 +63,9 @@ describe("Article routes: errors get a response instead of crashing", () => {
   });
 
   it("GET /api/articles/:id returns 404 when the record doesn't exist", async () => {
-    vi.spyOn(Article, "findById").mockReturnValue({ lean: async () => null });
+    vi.spyOn(Article, "findOne").mockReturnValue({
+      populate: () => ({ lean: async () => null }),
+    });
 
     const res = await request(server).get("/api/articles/6a580c1ec136c681a00e62c5");
 
@@ -69,13 +74,15 @@ describe("Article routes: errors get a response instead of crashing", () => {
   });
 
   it("GET /api/articles/:id returns 400 when the query rejects bad input", async () => {
-    vi.spyOn(Article, "findById").mockReturnValue({
-      lean: () =>
-        Promise.reject(
-          Object.assign(new Error("Cast to ObjectId failed"), {
-            name: "CastError",
-          }),
-        ),
+    vi.spyOn(Article, "findOne").mockReturnValue({
+      populate: () => ({
+        lean: () =>
+          Promise.reject(
+            Object.assign(new Error("Cast to ObjectId failed"), {
+              name: "CastError",
+            }),
+          ),
+      }),
     });
 
     const res = await request(server).get("/api/articles/6a580c1ec136c681a00e62c5");
@@ -127,5 +134,104 @@ describe("Article routes: errors get a response instead of crashing", () => {
     expect(res.status).toBe(404);
     expect(res.body).toEqual({ error: "Article Not Found!" });
     expect(findByIdAndDelete).not.toHaveBeenCalled();
+  });
+});
+
+// Logs in with the given role: signs a real token and fakes the two lookups
+// checkAuthenticated makes. Returns the cookie header value
+const loginAs = (role) => {
+  vi.stubEnv("JWT_SECRET", "test-secret");
+  vi.spyOn(RevokedToken, "exists").mockResolvedValue(null);
+  vi.spyOn(User, "findById").mockReturnValue({
+    select: () => ({ lean: async () => ({ role, tokenVersion: 0 }) }),
+  });
+  const token = jwt.sign({ _id: "6a580c1ec136c681a00e62c5", tv: 0 }, "test-secret", {
+    jwtid: "t1",
+  });
+  return `token=${token}`;
+};
+
+describe("Article routes: drafts", () => {
+  it("GET /api/articles asks for published articles only", async () => {
+    const find = vi.spyOn(Article, "find").mockReturnValue({
+      populate: () => ({ lean: async () => [] }),
+    });
+
+    const res = await request(server).get("/api/articles");
+
+    expect(res.status).toBe(200);
+    expect(find).toHaveBeenCalledWith({ status: "published" });
+  });
+
+  it("GET /api/articles/manage needs a login", async () => {
+    const res = await request(server).get("/api/articles/manage");
+
+    expect(res.status).toBe(401);
+  });
+
+  it("GET /api/articles/manage refuses a user without content:edit", async () => {
+    const cookie = loginAs("user");
+
+    const res = await request(server)
+      .get("/api/articles/manage")
+      .set("Cookie", cookie);
+
+    expect(res.status).toBe(403);
+  });
+
+  it("GET /api/articles/manage gives an editor every article, drafts included", async () => {
+    const cookie = loginAs("editor");
+    const articles = [
+      { _id: "6a580c1ec136c681a00e62d1", status: "published" },
+      { _id: "6a580c1ec136c681a00e62d2", status: "draft" },
+    ];
+    const find = vi.spyOn(Article, "find").mockReturnValue({
+      populate: () => ({ lean: async () => articles }),
+    });
+
+    const res = await request(server)
+      .get("/api/articles/manage")
+      .set("Cookie", cookie);
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual(articles);
+    expect(find).toHaveBeenCalledWith({});
+  });
+
+  it("GET /api/articles/manage/:id gives an editor a draft", async () => {
+    const cookie = loginAs("editor");
+    const draft = { _id: "6a580c1ec136c681a00e62d2", status: "draft" };
+    vi.spyOn(Article, "findById").mockReturnValue({
+      populate: () => ({ lean: async () => draft }),
+    });
+
+    const res = await request(server)
+      .get("/api/articles/manage/6a580c1ec136c681a00e62d2")
+      .set("Cookie", cookie);
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual(draft);
+  });
+
+  it("POST /api/articles saves the logged-in editor as the author, not the body's", async () => {
+    const cookie = loginAs("editor");
+    const create = vi.spyOn(Article, "create").mockResolvedValue({
+      _id: "6a580c1ec136c681a00e62d3",
+      toObject: () => ({}),
+    });
+    vi.spyOn(ActivityLog, "create").mockResolvedValue({});
+
+    const res = await request(server)
+      .post("/api/articles")
+      .set("Cookie", cookie)
+      .send({ title: "T", synopsis: "S", body: "B", author: "6a580c1ec136c681a00e62ff" });
+
+    expect(res.status).toBe(201);
+    expect(create).toHaveBeenCalledWith({
+      title: "T",
+      synopsis: "S",
+      body: "B",
+      author: "6a580c1ec136c681a00e62c5",
+    });
   });
 });

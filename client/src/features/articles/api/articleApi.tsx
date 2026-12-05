@@ -13,6 +13,18 @@ export const articleApi = baseApi.injectEndpoints({
       providesTags: (result, error, id) => [{ type: "Article", id }],
     }),
 
+    // Editor reads (content:edit): drafts included. Same tags as the public
+    // reads, so a save refreshes both
+    getAllArticlesForEditors: builder.query<ArticleFormData[], void>({
+      query: () => "/api/articles/manage",
+      providesTags: [{ type: "Article", id: "LIST" }],
+    }),
+
+    getArticleByIdForEditors: builder.query<ArticleFormData, string>({
+      query: (id) => `/api/articles/manage/${id}`,
+      providesTags: (result, error, id) => [{ type: "Article", id }],
+    }),
+
     createArticle: builder.mutation<ArticleFormData, ArticleFormData>({
       query: (newArticle) => ({
         url: "/api/articles",
@@ -53,6 +65,8 @@ export const articleApi = baseApi.injectEndpoints({
 export const {
   useGetAllArticlesQuery,
   useGetArticleByIdQuery,
+  useGetAllArticlesForEditorsQuery,
+  useGetArticleByIdForEditorsQuery,
   useCreateArticleMutation,
   useUpdateArticleMutation,
   useDeleteArticleMutation,

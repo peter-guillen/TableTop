@@ -147,7 +147,7 @@ export function AdminRoutes({
       return (
         <AdminTable
           title="Articles"
-          columns={["Title", "Author", "Created", "Updated"]}
+          columns={["Title", "Author", "Status", "Created", "Updated"]}
           data={sectionConfig.articles.data}
           activeSection="articles"
           onDelete={sectionConfig.articles.deleteFn}
@@ -155,7 +155,8 @@ export function AdminRoutes({
           onSearchChange={onSearchChange}
           renderRow={(article) => [
             article.title || "Untitled",
-            article.author || "-",
+            article.author?.username ?? "-",
+            article.status === "draft" ? "Draft" : "Published",
             new Date(article.createdAt).toLocaleDateString(),
             new Date(article.updatedAt).toLocaleDateString(),
           ]}
