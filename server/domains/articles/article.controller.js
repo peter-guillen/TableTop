@@ -28,6 +28,34 @@ const getArticleById = async (req, res) => {
   }
 };
 
+const getAllArticlesForEditors = async (req, res) => {
+  try {
+    const articles = await articleService.getAllArticlesForEditors();
+    res.status(200).json(articles);
+  } catch (error) {
+    if (error.name === "ValidationError" || error.name === "CastError") {
+      return res.status(400).json({ error: error.message });
+    }
+    res.status(500).json({ error: "Failed to load articles" });
+  }
+};
+
+const getArticleByIdForEditors = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const article = await articleService.getArticleByIdForEditors(id);
+    if (!article) {
+      return res.status(404).json({ error: "Article Not Found!" });
+    }
+    res.status(200).json(article);
+  } catch (error) {
+    if (error.name === "ValidationError" || error.name === "CastError") {
+      return res.status(400).json({ error: error.message });
+    }
+    res.status(500).json({ error: "Failed to load article" });
+  }
+};
+
 const createArticle = async (req, res, next) => {
   try {
     const article = await articleService.createArticle(req.body, req.user._id);
@@ -70,6 +98,8 @@ const deleteArticle = async (req, res, next) => {
 export {
   getAllArticles,
   getArticleById,
+  getAllArticlesForEditors,
+  getArticleByIdForEditors,
   createArticle,
   updateArticle,
   deleteArticle,

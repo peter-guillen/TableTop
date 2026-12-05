@@ -22,14 +22,20 @@ const createProfession = async (professionData, userId) => {
 };
 
 const updateProfession = async (id, updateData, userId) => {
-  const before = await Profession.findById(id).lean();
-  if (!before) return null;
+  // Load, apply, save() instead of findByIdAndUpdate: an update query only
+  // checks fields one at a time and skips the grant rules in
+  // profession.model.js's pre("validate"), so a PATCH could break them
+  const profession = await Profession.findById(id);
+  if (!profession) return null;
 
-  const after = await Profession.findByIdAndUpdate(
-    id,
-    { $set: updateData },
-    { new: true, runValidators: true },
-  ).lean();
+  // The form sends the whole fetched record back. Drop the fields the server
+  // owns: a stale __v would make save() fail with a VersionError (a 500)
+  const { _id, __v, createdAt, updatedAt, ...changes } = updateData ?? {};
+
+  const before = profession.toObject();
+  profession.set(changes);
+  await profession.save();
+  const after = profession.toObject();
 
   await logAction({
     userId,

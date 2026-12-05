@@ -4,7 +4,10 @@ import { useGetCurrentUserQuery } from "../../auth/api/authApi.tsx";
 
 import { NotFound } from "../../../app/pages/NotFound.tsx";
 
-import { useGetArticleByIdQuery } from "../api/articleApi.tsx";
+import {
+  useGetArticleByIdForEditorsQuery,
+  useGetArticleByIdQuery,
+} from "../api/articleApi.tsx";
 import {
   card,
   focusRing,
@@ -21,15 +24,24 @@ import { LoadingSpinner } from "../../../shared/components/LoadingSpinner.tsx";
 
 export const ArticleDetails = () => {
   const { id } = useParams();
-  const {
-    data: article,
-    isLoading,
-    isError,
-  } = useGetArticleByIdQuery(id ?? "", { skip: !id });
-  const { data: currentUser } = useGetCurrentUserQuery();
+  const { data: currentUser, isLoading: userLoading } =
+    useGetCurrentUserQuery();
   const canEdit = currentUser?.permissions.includes("content:edit") ?? false;
 
-  if (isLoading) return <LoadingSpinner />;
+  // Editors load through the editor-only route, so they can open drafts.
+  // Everyone else gets published articles only (a draft answers 404). Wait
+  // for the current user first, so an editor doesn't flash a 404 on a draft
+  const publicQuery = useGetArticleByIdQuery(id ?? "", {
+    skip: !id || userLoading || canEdit,
+  });
+  const editorQuery = useGetArticleByIdForEditorsQuery(id ?? "", {
+    skip: !id || !canEdit,
+  });
+  const { data: article, isLoading, isError } = canEdit
+    ? editorQuery
+    : publicQuery;
+
+  if (userLoading || isLoading) return <LoadingSpinner />;
   if (isError || !article) {
     return <NotFound />;
   }
@@ -71,10 +83,27 @@ export const ArticleDetails = () => {
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight break-words">
                 {article.title}
               </h1>
+              {article.status === "draft" && (
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-400 dark:text-stone-950">
+                  Draft
+                </span>
+              )}
             </div>
             <p className={`font-medium ${inkAccent}`}>
-              Written by {article.author}
+              Written by {article.author?.username ?? "Unknown"}
             </p>
+            {article.tags.length > 0 && (
+              <ul className="flex flex-wrap gap-1.5 mt-3" aria-label="Tags">
+                {article.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className={`rounded-full border px-2 py-0.5 text-xs ${line} ${inkSubtle}`}
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
           </header>
 
           {/* Synopsis */}

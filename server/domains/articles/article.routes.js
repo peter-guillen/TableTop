@@ -7,11 +7,30 @@ import validateObjectId from "../../shared/middlewares/validateObjectId.js";
 import {
   getAllArticles,
   getArticleById,
+  getAllArticlesForEditors,
+  getArticleByIdForEditors,
   createArticle,
   deleteArticle,
   updateArticle,
 } from "./article.controller.js";
 
+// Editor reads include drafts. Declared before "/:id", which would otherwise
+// take "manage" as an id
+router.get(
+  "/manage",
+  checkAuthenticated,
+  checkAuthorization("content:edit"),
+  getAllArticlesForEditors,
+);
+router.get(
+  "/manage/:id",
+  checkAuthenticated,
+  checkAuthorization("content:edit"),
+  validateObjectId,
+  getArticleByIdForEditors,
+);
+
+// Public reads: published articles only
 router.get("/", getAllArticles);
 router.get("/:id", validateObjectId, getArticleById);
 

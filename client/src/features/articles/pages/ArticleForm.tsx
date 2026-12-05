@@ -3,7 +3,7 @@ import { LuTarget, LuSparkles } from "react-icons/lu";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
-  useGetArticleByIdQuery,
+  useGetArticleByIdForEditorsQuery,
   useCreateArticleMutation,
   useUpdateArticleMutation,
 } from "../api/articleApi.tsx";
@@ -12,6 +12,7 @@ import { ArticleFormData } from "../articleTypes.ts";
 import {
   formCard,
   formHeading,
+  formHint,
   formInput,
   formLabel,
   formTitle,
@@ -25,13 +26,17 @@ import { LoadingSpinner } from "../../../shared/components/LoadingSpinner.tsx";
 export function ArticleForm() {
   const [formData, setFormData] = useState<ArticleFormData>({
     title: "",
-    body: "",
     synopsis: "",
-    author: "",
-    comments: [],
+    body: "",
+    // New articles start as drafts, like the server's default
+    status: "draft",
+    tags: [],
     createdAt: "",
     updatedAt: "",
   });
+  // The tags as typed ("lore, news"). Split into formData.tags on submit,
+  // so a trailing comma while typing isn't lost
+  const [tagsText, setTagsText] = useState("");
 
   // Grab the id from url: if there is an id set to Edit Mode
   const { id } = useParams();
@@ -44,7 +49,8 @@ export function ArticleForm() {
     data: article,
     isLoading,
     isError,
-  } = useGetArticleByIdQuery(id ?? "", { skip: !isEditing });
+    // The editor-only route, so drafts can be edited too
+  } = useGetArticleByIdForEditorsQuery(id ?? "", { skip: !isEditing });
   const [createArticle, { error: createError }] = useCreateArticleMutation();
   const [updateArticle, { error: updateError }] = useUpdateArticleMutation();
   const saveError = createError ?? updateError;
@@ -62,6 +68,7 @@ export function ArticleForm() {
   useEffect(() => {
     if (isEditing && article) {
       setFormData({ ...article });
+      setTagsText(article.tags.join(", "));
     }
   }, [isEditing, article]);
 
@@ -69,9 +76,19 @@ export function ArticleForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // The server lowercases and trims tags; drop empty entries and repeats here
+    const tags = [
+      ...new Set(
+        tagsText
+          .split(",")
+          .map((tag) => tag.trim().toLowerCase())
+          .filter(Boolean),
+      ),
+    ];
+    const data = { ...formData, tags };
     const result = isEditing
-      ? await updateArticle({ id: id ?? "", data: formData })
-      : await createArticle(formData);
+      ? await updateArticle({ id: id ?? "", data })
+      : await createArticle(data);
     // On failure stay on the form; saveError shows the server's message
     if (result.data) navigate("/articles");
   };
@@ -108,11 +125,16 @@ export function ArticleForm() {
                 </h2>
                 <div className="space-y-4">
                   <div>
-                    <label className={`${formLabel} mb-2`}>Title</label>
+                    <label htmlFor="article-title" className={`${formLabel} mb-2`}>
+                      Title
+                    </label>
                     <input
                       type="text"
+                      id="article-title"
                       name="title"
-                      placeholder="Name your spell..."
+                      required
+                      maxLength={150}
+                      placeholder="Name your article..."
                       value={formData.title}
                       onChange={handleInputChange}
                       className={formInput}
@@ -120,10 +142,18 @@ export function ArticleForm() {
                   </div>
 
                   <div>
-                    <label className={`${formLabel} mb-2`}>Synopsis</label>
+                    <label
+                      htmlFor="article-synopsis"
+                      className={`${formLabel} mb-2`}
+                    >
+                      Synopsis
+                    </label>
                     <textarea
                       rows={2}
+                      id="article-synopsis"
                       name="synopsis"
+                      required
+                      maxLength={300}
                       placeholder="A short teaser..."
                       value={formData.synopsis}
                       onChange={handleInputChange}
@@ -132,15 +162,63 @@ export function ArticleForm() {
                   </div>
 
                   <div>
-                    <label className={`${formLabel} mb-2`}>Description</label>
+                    <label htmlFor="article-body" className={`${formLabel} mb-2`}>
+                      Body
+                    </label>
                     <textarea
                       rows={6}
+                      id="article-body"
                       name="body"
-                      placeholder="Describe what the spell does..."
+                      required
+                      maxLength={50000}
+                      placeholder="Write the article..."
                       value={formData.body}
                       onChange={handleInputChange}
                       className={`${formInput} resize-none`}
                     />
+                  </div>
+
+                  <div>
+                    <label htmlFor="article-tags" className={`${formLabel} mb-2`}>
+                      Tags
+                    </label>
+                    <input
+                      type="text"
+                      id="article-tags"
+                      name="tags"
+                      placeholder="lore, rules, news"
+                      value={tagsText}
+                      onChange={(e) => setTagsText(e.target.value)}
+                      aria-describedby="article-tags-hint"
+                      className={formInput}
+                    />
+                    <p id="article-tags-hint" className={formHint}>
+                      Separate tags with commas. Up to 10, each at most 30
+                      characters.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="article-status"
+                      className={`${formLabel} mb-2`}
+                    >
+                      Status
+                    </label>
+                    <select
+                      id="article-status"
+                      name="status"
+                      value={formData.status}
+                      onChange={handleInputChange}
+                      aria-describedby="article-status-hint"
+                      className={formInput}
+                    >
+                      <option value="draft">Draft</option>
+                      <option value="published">Published</option>
+                    </select>
+                    <p id="article-status-hint" className={formHint}>
+                      Drafts are visible only to editors.
+                    </p>
                   </div>
                 </div>
               </section>

@@ -8,7 +8,7 @@ import {
   useUpdateUserRoleMutation,
 } from "../../users/api/userApi.tsx";
 import {
-  useGetAllArticlesQuery,
+  useGetAllArticlesForEditorsQuery,
   useDeleteArticleMutation,
 } from "../../articles/api/articleApi.tsx";
 import {
@@ -60,11 +60,13 @@ export const AdminNav = () => {
   } = useGetAllUsersQuery(undefined, { skip: !canManageUsers });
   const [deleteUser] = useDeleteUserMutation();
   const [updateUserRole] = useUpdateUserRoleMutation();
+  // Drafts included. The admin page needs content:delete, and every role
+  // with content:delete also has content:edit, which this route checks
   const {
     data: articleList = [],
     isLoading: articleLoading,
     isError: articleError,
-  } = useGetAllArticlesQuery();
+  } = useGetAllArticlesForEditorsQuery();
   const [deleteArticle] = useDeleteArticleMutation();
   const {
     data: professionList = [],

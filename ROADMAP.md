@@ -81,10 +81,12 @@ Check items off as they land; delete ones that become irrelevant.
   - Branch coverage is 56% (from 29%). Keep raising it.
   - Add tests against a real database, for example `mongodb-memory-server`.
 - [x] **19. helmet.** Security headers, which also removes the `x-powered-by: Express` header. Done on `chore/quick-wins` (2026-11-27), with a test in `app.test.js`.
-- [ ] **20. Schema validation for content bodies.** Editor input currently goes straight into the database.
-  - Profession grant rules are only a comment in `profession.model.js` (the planned `pre('validate')`); nothing enforces them. The client form blocks incomplete grants until then.
-  - Article fields aren't required in the schema.
-  - Validate the profile body too: a non-string field (for example `profile.name: 5`) makes `.trim()` throw in `updateMyProfile`, which answers 500 instead of 400. The client never sends one.
+- [x] **20. Schema validation for content bodies.** Done on `feat/content-validation` (2026-12-05).
+  - Professions: a `pre("validate")` hook enforces the grant rules (auto needs a trait and no options, professionChoice needs 2+ options and no trait, playerChoice has neither) and answers 400 with the level in the message. `updateProfession` loads, sets and `save()`s like powers and items (item 38), so a PATCH can't skip them. The client form still blocks bad grants first.
+  - Articles (**decided 2026-12-05**): `title` (150), `synopsis` (300) and `body` (50,000) are required and capped. `author` is a User reference that the server sets from the login on create and never takes from the body; pages show the username. `comments` (never used) is gone. New `status` (`draft`/`published`, default `draft`) and `tags` (up to 10, lowercased, 30 characters each).
+  - Drafts: public `GET /api/articles` and `/:id` return published articles only (a draft answers 404). New `GET /api/articles/manage` and `/manage/:id` (login + `content:edit`) include drafts. Editors see a Drafts section on `/articles`, the edit form and admin page load through `/manage`, and anyone with `content:edit` can publish. The list filters by one tag at a time.
+  - Profile: a non-string text field answers 400 "Profile <field> must be text" instead of a 500.
+  - Existing articles have no author reference or status, so they won't show anywhere public. They were mock data: delete them (decided 2026-12-05, no migration script).
 - [ ] **21. Server-side game rules.** `minLevel`, leveling rewards and slot limits are only checked in the client, and `requiredTraits` isn't checked anywhere.
   - **Decided (2026-11-21):** validate a character save against its stored level: each power's `minLevel`, its `requiredTraits`, and power counts no higher than `powerSlots`. `level` and `powerSlots` stay editable; the server doesn't own progression yet.
 - [ ] **22. Database indexes and pagination.** Unique indexes already exist (content `name`, user `email`, the `RevokedToken` TTL).
@@ -109,7 +111,7 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] **38. PATCH skips the `pre("validate")` rules.** `findByIdAndUpdate` with `runValidators` only checks single fields, so a PATCH can break the cross-field rules in `power.model.js` (spells need a school, techniques need weapon properties, ...) and `item.model.js`. Fix: load the document, apply the changes, and `save()` so the hook runs.
   - Done on `fix/patch-runs-validate-rules` (2026-11-28) for powers and items, the only models with cross-field rules. Their update services load the document, `set()` the changes and `save()`. A rule broken by a PATCH now answers 400 with the rule's message. `_id`, `__v`, `createdAt` and `updatedAt` are dropped from the body first: the forms send the whole fetched record back, and a stale `__v` would make `save()` fail with a `VersionError` (a 500).
   - `save()` validates the whole document, not just the changed fields. A stored record that already breaks the current schema (say, a missing `description`) answers 400 on every PATCH until the missing field is sent too.
-  - When professions get their planned `pre("validate")` (item 20), switch `updateProfession` the same way.
+  - Professions got their `pre("validate")` in item 20, and `updateProfession` switched the same way.
 
 ## 4. Architecture
 

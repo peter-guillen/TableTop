@@ -59,9 +59,56 @@ const ProfessionSchema = new mongoose.Schema({
   levelRewards: [LevelRewardSchema],
 });
 
-// pre('validate') on ProfessionSchema, walking each levelRewards[].grants[]:
-// auto      → requires trait, forbids options
-// profChoice → requires options.length >= 2, forbids trait
-// playerChoice → forbids both trait and options
+// Each level's grants must match their type:
+// auto             → a trait, no options
+// professionChoice → 2+ options, no trait
+// playerChoice     → neither (the player picks any power)
+// Rule errors carry status 400 so the error handler in app.js sends their
+// message (a plain Error would be a 500 "Something went wrong")
+ProfessionSchema.pre("validate", function () {
+  for (const reward of this.levelRewards ?? []) {
+    for (const grant of reward.grants ?? []) {
+      const where = `Level ${reward.level}`;
+      const optionCount = grant.options?.length ?? 0;
+
+      if (grant.type === "auto") {
+        if (!grant.trait) {
+          throw Object.assign(
+            new Error(`${where}: an automatic grant needs a trait`),
+            { status: 400 },
+          );
+        }
+        if (optionCount > 0) {
+          throw Object.assign(
+            new Error(`${where}: an automatic grant can't have options`),
+            { status: 400 },
+          );
+        }
+      }
+
+      if (grant.type === "professionChoice") {
+        if (optionCount < 2) {
+          throw Object.assign(
+            new Error(`${where}: a profession choice needs at least 2 options`),
+            { status: 400 },
+          );
+        }
+        if (grant.trait) {
+          throw Object.assign(
+            new Error(`${where}: a profession choice can't have a trait`),
+            { status: 400 },
+          );
+        }
+      }
+
+      if (grant.type === "playerChoice" && (grant.trait || optionCount > 0)) {
+        throw Object.assign(
+          new Error(`${where}: a free pick can't have a trait or options`),
+          { status: 400 },
+        );
+      }
+    }
+  }
+});
 
 export default mongoose.model("Profession", ProfessionSchema);
