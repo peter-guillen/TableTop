@@ -17,6 +17,18 @@ const KIND_TABS = ["all", ...KIND_OPTIONS] as const;
 
 const TRAIT_OPTIONS: string[] = []; // placeholder — swap in real values later
 
+// Spell-tab filters. Tier values match the catalog's tiers: at-will is a
+// level-1 power with no cost and no recharge, the rest follow minLevel
+const TIER_OPTIONS = [
+  "at_will",
+  "level_1",
+  "level_4",
+  "level_7",
+  "level_10",
+] as const;
+const ACTION_OPTIONS = ["major_action", "minor_action", "reaction"] as const;
+const FLAG_OPTIONS = ["ritual", "concentration", "area"] as const;
+
 export const PowerList = () => {
   const { data: powers, isLoading, isError } = useGetAllPowersQuery();
   const { data: constants } = useGetConstantsQuery();
@@ -32,6 +44,9 @@ export const PowerList = () => {
     useState<(typeof KIND_TABS)[number]>("all");
 
   const [selectedSchools, setSelectedSchools] = useState<string[]>([]);
+  const [selectedTiers, setSelectedTiers] = useState<string[]>([]);
+  const [selectedActions, setSelectedActions] = useState<string[]>([]);
+  const [selectedFlags, setSelectedFlags] = useState<string[]>([]);
   const [selectedWeaponTags, setSelectedWeaponTags] = useState<string[]>([]);
   const [selectedTraitOptions, setSelectedTraitOptions] = useState<string[]>(
     [],
@@ -47,10 +62,7 @@ export const PowerList = () => {
   const filteredPowers = (powers ?? []).filter((power) => {
     if (searchText.trim().length > 0) {
       const query = searchText.trim().toLowerCase();
-      const matchesText =
-        power.name.toLowerCase().includes(query) ||
-        power.description.toLowerCase().includes(query);
-      if (!matchesText) return false;
+      if (!power.name.toLowerCase().includes(query)) return false;
     }
 
     if (selectedKind !== "all" && power.kind !== selectedKind) {
@@ -63,6 +75,43 @@ export const PowerList = () => {
       (!power.school || !selectedSchools.includes(power.school))
     ) {
       return false;
+    }
+
+    if (selectedKind === "spell" && selectedTiers.length > 0) {
+      const minLevel = power.requirements?.minLevel;
+      const isAtWill =
+        minLevel != null &&
+        minLevel <= 1 &&
+        !power.activation?.cost &&
+        (!power.recharge || power.recharge === "unlimited");
+      const tier =
+        minLevel == null ? null : isAtWill ? "at_will" : `level_${minLevel}`;
+      if (!tier || !selectedTiers.includes(tier)) return false;
+    }
+
+    if (
+      selectedKind === "spell" &&
+      selectedActions.length > 0 &&
+      (!power.activation?.action ||
+        !selectedActions.includes(power.activation.action))
+    ) {
+      return false;
+    }
+
+    // Flags narrow: a spell must have every flag that's checked
+    if (selectedKind === "spell") {
+      if (selectedFlags.includes("ritual") && !power.activation?.ritual) {
+        return false;
+      }
+      if (
+        selectedFlags.includes("concentration") &&
+        !power.activation?.concentration
+      ) {
+        return false;
+      }
+      if (selectedFlags.includes("area") && !power.targeting?.shape) {
+        return false;
+      }
     }
 
     if (selectedKind === "technique" && selectedWeaponTags.length > 0) {
@@ -82,7 +131,10 @@ export const PowerList = () => {
 
   const activeFilterCount =
     selectedKind === "spell"
-      ? selectedSchools.length
+      ? selectedSchools.length +
+        selectedTiers.length +
+        selectedActions.length +
+        selectedFlags.length
       : selectedKind === "technique"
         ? selectedWeaponTags.length
         : selectedKind === "trait"
@@ -127,7 +179,7 @@ export const PowerList = () => {
               <SearchInput
                 value={searchText}
                 onChange={setSearchText}
-                placeholder="Search powers..."
+                placeholder="Search by name..."
               />
 
               {selectedKind !== "all" && (
@@ -135,17 +187,40 @@ export const PowerList = () => {
                   activeCount={activeFilterCount}
                   onClear={() => {
                     setSelectedSchools([]);
+                    setSelectedTiers([]);
+                    setSelectedActions([]);
+                    setSelectedFlags([]);
                     setSelectedWeaponTags([]);
                     setSelectedTraitOptions([]);
                   }}
                 >
                   {selectedKind === "spell" && (
-                    <FilterCheckboxGroup
-                      label="School"
-                      options={constants?.SPELL_SCHOOLS ?? []}
-                      selected={selectedSchools}
-                      onChange={setSelectedSchools}
-                    />
+                    <>
+                      <FilterCheckboxGroup
+                        label="School"
+                        options={constants?.SPELL_SCHOOLS ?? []}
+                        selected={selectedSchools}
+                        onChange={setSelectedSchools}
+                      />
+                      <FilterCheckboxGroup
+                        label="Tier"
+                        options={TIER_OPTIONS}
+                        selected={selectedTiers}
+                        onChange={setSelectedTiers}
+                      />
+                      <FilterCheckboxGroup
+                        label="Casting"
+                        options={ACTION_OPTIONS}
+                        selected={selectedActions}
+                        onChange={setSelectedActions}
+                      />
+                      <FilterCheckboxGroup
+                        label="Flags"
+                        options={FLAG_OPTIONS}
+                        selected={selectedFlags}
+                        onChange={setSelectedFlags}
+                      />
+                    </>
                   )}
 
                   {selectedKind === "technique" && (

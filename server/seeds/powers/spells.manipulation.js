@@ -82,6 +82,15 @@ export const spellsManipulation = [
       targetCategory: "creature",
       range: 60,
     },
+    effectType: EFFECT_TYPES.DAMAGE,
+    // No damageType: the type is rolled on each cast
+    healthEffects: [
+      {
+        direction: "damage",
+        diceCount: 2,
+        diceSize: 6,
+      },
+    ],
     activation: {
       action: "major_action",
       resource: "mp",
@@ -1586,6 +1595,15 @@ export const spellsManipulation = [
       shape: "sphere",
       size: 15,
     },
+    effectType: EFFECT_TYPES.DAMAGE,
+    // No damageType: the type is rolled on each cast
+    healthEffects: [
+      {
+        direction: "damage",
+        diceCount: 2,
+        diceSize: 8,
+      },
+    ],
     activation: {
       action: "major_action",
       resource: "mp",

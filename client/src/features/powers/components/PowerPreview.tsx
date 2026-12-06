@@ -1,11 +1,11 @@
 import { NavLink } from "react-router-dom";
 import {
-  GiIceBolt,
   GiFireball,
-  GiLightningHelix,
+  GiTransform,
+  GiHourglass,
+  GiThirdEye,
+  GiHeartBeats,
   GiSparkSpirit,
-  GiBlood,
-  GiWarlockEye,
   GiBroadsword,
   GiFamilyTree,
 } from "react-icons/gi";
@@ -18,22 +18,57 @@ interface PowerPreviewProps {
   conditionsById?: Record<string, Condition>;
 }
 
-// Icon fallback by kind — used when there's no school (technique/trait)
-const kindIconMap: Record<PowerKind, typeof GiIceBolt> = {
+// Icon by kind — used when there's no school (technique/trait), on the
+// default emerald tile
+const kindIconMap: Record<PowerKind, typeof GiFireball> = {
   spell: GiSparkSpirit,
   technique: GiBroadsword,
   trait: GiFamilyTree,
 };
 
-// Icon override by school — spells only. The icon carries the school's
-// identity, so the card itself stays in the stone/emerald palette.
-const schoolIconMap: Record<SpellSchool, typeof GiIceBolt> = {
-  manifestation: GiFireball,
-  transmutation: GiIceBolt,
-  manipulation: GiLightningHelix,
-  noetics: GiWarlockEye,
-  vitalism: GiBlood,
+// Each school has its own color and icon, so a long list can be scanned by
+// school. Emerald and amber are left out: they're the app's link and heading
+// colors. The icon differs too, so color is never the only cue
+const schoolStyleMap: Record<
+  SpellSchool,
+  { icon: typeof GiFireball; tile: string; badge: string }
+> = {
+  manifestation: {
+    icon: GiFireball,
+    tile: "bg-orange-600 text-white dark:bg-orange-500 dark:text-stone-950",
+    badge:
+      "border-orange-300 bg-orange-50 text-orange-800 dark:border-orange-800 dark:bg-orange-950/40 dark:text-orange-300",
+  },
+  transmutation: {
+    icon: GiTransform,
+    tile: "bg-lime-700 text-white dark:bg-lime-500 dark:text-stone-950",
+    badge:
+      "border-lime-300 bg-lime-50 text-lime-800 dark:border-lime-800 dark:bg-lime-950/40 dark:text-lime-300",
+  },
+  manipulation: {
+    icon: GiHourglass,
+    tile: "bg-violet-600 text-white dark:bg-violet-500 dark:text-stone-950",
+    badge:
+      "border-violet-300 bg-violet-50 text-violet-800 dark:border-violet-800 dark:bg-violet-950/40 dark:text-violet-300",
+  },
+  noetics: {
+    icon: GiThirdEye,
+    tile: "bg-sky-600 text-white dark:bg-sky-500 dark:text-stone-950",
+    badge:
+      "border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300",
+  },
+  vitalism: {
+    icon: GiHeartBeats,
+    tile: "bg-rose-600 text-white dark:bg-rose-500 dark:text-stone-950",
+    badge:
+      "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300",
+  },
 };
+
+const DEFAULT_TILE =
+  "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-stone-950";
+const DEFAULT_SCHOOL_BADGE =
+  "border-stone-200 text-stone-500 dark:border-stone-700 dark:text-stone-400";
 
 export const PowerPreview = ({
   powers,
@@ -44,10 +79,12 @@ export const PowerPreview = ({
       {powers.map((power) => {
         const isSpell = power.kind === "spell" && power.school;
 
-        const IconComponent = isSpell
-          ? (schoolIconMap[power.school as SpellSchool] ??
-            kindIconMap[power.kind])
-          : kindIconMap[power.kind];
+        const schoolStyle = isSpell
+          ? schoolStyleMap[power.school as SpellSchool]
+          : undefined;
+        const IconComponent = schoolStyle?.icon ?? kindIconMap[power.kind];
+        const tileClass = schoolStyle?.tile ?? DEFAULT_TILE;
+        const schoolBadgeClass = schoolStyle?.badge ?? DEFAULT_SCHOOL_BADGE;
 
         const damageEffect = power.healthEffects.find(
           (e) => e.direction === "damage",
@@ -56,27 +93,73 @@ export const PowerPreview = ({
           (e) => e.direction === "healing",
         );
 
-        // Damage display: flat value takes priority, then dice notation
-        let damageDisplay: string | null = null;
-        if (damageEffect?.flat != null) {
-          damageDisplay = `${damageEffect.flat}`;
-        } else if (
-          damageEffect?.diceCount != null &&
-          damageEffect?.diceSize != null
-        ) {
-          damageDisplay = `${damageEffect.diceCount}d${damageEffect.diceSize}`;
+        // Effect slot: damage first (amount + type), then healing, else "—".
+        // A flat value takes priority over dice. Damage with no type rolls
+        // its type at cast time (Gambler's Bolt, Wild Surge)
+        let effectDisplay: string | null = null;
+        if (damageEffect) {
+          const amount =
+            damageEffect.flat != null
+              ? `${damageEffect.flat}`
+              : damageEffect.diceCount != null && damageEffect.diceSize != null
+                ? `${damageEffect.diceCount}d${damageEffect.diceSize}`
+                : "";
+          const type = damageEffect.damageType
+            ? damageEffect.damageType[0].toUpperCase() +
+              damageEffect.damageType.slice(1)
+            : "Random";
+          effectDisplay = `${amount} ${type}`.trim();
+        } else if (healingEffect) {
+          const amount =
+            healingEffect.flat != null
+              ? `${healingEffect.flat}`
+              : healingEffect.diceCount != null &&
+                  healingEffect.diceSize != null
+                ? `${healingEffect.diceCount}d${healingEffect.diceSize}`
+                : "";
+          effectDisplay = `${amount} Heal`.trim();
         }
 
-        // Healing display: same priority as damage
-        let healingDisplay: string | null = null;
-        if (healingEffect?.flat != null) {
-          healingDisplay = `${healingEffect.flat}`;
-        } else if (
-          healingEffect?.diceCount != null &&
-          healingEffect?.diceSize != null
-        ) {
-          healingDisplay = `${healingEffect.diceCount}d${healingEffect.diceSize}`;
-        }
+        // Tier slot: at-will is a level-1 spell or technique with no cost
+        // and no recharge (catalog T0); otherwise the level it unlocks at.
+        // Traits have no tiers, so they always show their level
+        const minLevel = power.requirements?.minLevel;
+        const isAtWill =
+          power.kind !== "trait" &&
+          minLevel != null &&
+          minLevel <= 1 &&
+          !power.activation?.cost &&
+          (!power.recharge || power.recharge === "unlimited");
+        const tierDisplay =
+          minLevel == null ? null : isAtWill ? "At-will" : `L${minLevel}`;
+
+        const rangeDisplay =
+          power.targeting?.range == null
+            ? null
+            : power.targeting.range === 0
+              ? "Self"
+              : `${power.targeting.range} ft`;
+
+        const castingDisplay = power.activation?.action
+          ? power.activation.action
+              .split("_")
+              .map((word) => word[0].toUpperCase() + word.slice(1))
+              .join(" ")
+          : null;
+
+        const costDisplay =
+          power.activation?.cost && power.activation?.resource
+            ? `${power.activation.cost} ${power.activation.resource.toUpperCase()}`
+            : null;
+
+        // Fixed slots in a fixed order, so every row lines up
+        const slots = [
+          { label: "Tier", value: tierDisplay, accent: false },
+          { label: "Effect", value: effectDisplay, accent: true },
+          { label: "Range", value: rangeDisplay, accent: false },
+          { label: "Casting", value: castingDisplay, accent: false },
+          { label: "Cost", value: costDisplay, accent: false },
+        ];
 
         return (
           <NavLink
@@ -88,7 +171,7 @@ export const PowerPreview = ({
               <div className="flex items-start justify-between">
                 {/* Left Section - Icon and Main Info */}
                 <div className="flex flex-1 min-w-0 items-start space-x-3">
-                  <div className="shrink-0 rounded-lg bg-emerald-700 p-2 text-white dark:bg-emerald-500 dark:text-stone-950">
+                  <div className={`shrink-0 rounded-lg p-2 ${tileClass}`}>
                     <IconComponent className="w-5 h-5" />
                   </div>
 
@@ -104,7 +187,9 @@ export const PowerPreview = ({
                           {power.kind}
                         </span>
                         {isSpell && (
-                          <span className="px-2 py-0.5 rounded-full border border-stone-200 dark:border-stone-700 text-xs font-medium capitalize whitespace-nowrap text-stone-500 dark:text-stone-400">
+                          <span
+                            className={`px-2 py-0.5 rounded-full border text-xs font-medium capitalize whitespace-nowrap ${schoolBadgeClass}`}
+                          >
                             {power.school}
                           </span>
                         )}
@@ -116,55 +201,34 @@ export const PowerPreview = ({
                       {power.description}
                     </p>
 
-                    {/* Stats Row */}
-                    <div className="flex flex-wrap gap-x-5 gap-y-2">
-                      {damageDisplay && (
-                        <div>
+                    {/* Fixed slots: same order and place on every row */}
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-2">
+                      {slots.map((slot) => (
+                        <div key={slot.label}>
                           <p className="text-[10px] uppercase tracking-widest text-stone-400 dark:text-stone-500">
-                            Damage
+                            {slot.label}
                           </p>
-                          <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">
-                            {damageDisplay}
-                          </p>
+                          {slot.value ? (
+                            <p
+                              className={`text-sm font-semibold ${
+                                slot.accent
+                                  ? "text-amber-700 dark:text-amber-400"
+                                  : "text-stone-800 dark:text-stone-200"
+                              }`}
+                            >
+                              {slot.value}
+                            </p>
+                          ) : (
+                            <p className="text-sm font-semibold text-stone-400 dark:text-stone-600">
+                              —
+                            </p>
+                          )}
                         </div>
-                      )}
-                      {healingDisplay && (
-                        <div>
-                          <p className="text-[10px] uppercase tracking-widest text-stone-400 dark:text-stone-500">
-                            Healing
-                          </p>
-                          <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">
-                            {healingDisplay}
-                          </p>
-                        </div>
-                      )}
-                      {power.targeting?.range != null && (
-                        <div>
-                          <p className="text-[10px] uppercase tracking-widest text-stone-400 dark:text-stone-500">
-                            Range
-                          </p>
-                          <p className="text-sm font-semibold text-stone-800 dark:text-stone-200">
-                            {power.targeting.range === 0
-                              ? "Self"
-                              : `${power.targeting.range} ft`}
-                          </p>
-                        </div>
-                      )}
-                      {power.activation?.action && (
-                        <div>
-                          <p className="text-[10px] uppercase tracking-widest text-stone-400 dark:text-stone-500">
-                            Casting
-                          </p>
-                          <p className="text-sm font-semibold text-stone-800 dark:text-stone-200">
-                            {power.activation.action
-                              .split("_")
-                              .map(
-                                (word) => word[0].toUpperCase() + word.slice(1),
-                              )
-                              .join(" ")}
-                          </p>
-                        </div>
-                      )}
+                      ))}
+                    </div>
+
+                    {/* Extras: only when a power has them */}
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 empty:hidden mt-3">
                       {!!power.activation?.duration && (
                         <div>
                           <p className="text-[10px] uppercase tracking-widest text-stone-400 dark:text-stone-500">
@@ -258,12 +322,14 @@ export const PowerPreview = ({
                 </div>
 
                 {/* Right Section - Kind / School Badges */}
-                <div className="hidden sm:flex shrink-0 ml-3 flex-col items-end space-y-2">
+                <div className="hidden sm:flex shrink-0 w-32 ml-3 flex-col items-end space-y-2">
                   <div className="px-3 py-1 rounded-full border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 text-xs font-medium capitalize whitespace-nowrap text-stone-700 dark:text-stone-300">
                     {power.kind}
                   </div>
                   {isSpell && (
-                    <div className="px-3 py-1 rounded-full border border-stone-200 dark:border-stone-700 text-xs font-medium capitalize whitespace-nowrap text-stone-500 dark:text-stone-400">
+                    <div
+                      className={`px-3 py-1 rounded-full border text-xs font-medium capitalize whitespace-nowrap ${schoolBadgeClass}`}
+                    >
                       {power.school}
                     </div>
                   )}
