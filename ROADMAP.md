@@ -45,7 +45,7 @@ Check items off as they land; delete ones that become irrelevant.
   - `server.js` refuses to start (exit 1, a `missing_env` log line) without `JWT_SECRET` and `PEPPER`, and in production without `MONGODB_URI`. A missing `NETLIFY_PROXY_SECRET` in production is a warning.
   - `.env` loads first (`import "dotenv/config"` is the first import), so `CLIENT_URL` from `.env` now reaches CORS.
 - [x] **7. Dependency vulnerabilities.** Fixed in PR #17 (2026-11-21): `npm audit` went from 15 vulnerable packages to 2 moderate in both the server and the client, with every critical and high alert fixed. Raised floors: mongoose `^9.12.3`, vitest / `@vitest/ui` / `@vitest/coverage-v8` `^4.1.12`, vite `^7.3.8`, react-router-dom `^6.30.6`. The server has 0 production vulnerabilities.
-  - Left open: react-router's open-redirect advisory covers all of 6.x and is fixed only in v7 (item 39). nodemon's minimatch advisory has no fix yet (see Housekeeping).
+  - Left open: react-router's open-redirect advisory covers all of 6.x and is fixed only in v7 (item 39). Fixed by item 39 (2026-12-09). nodemon's minimatch advisory has no fix yet (see Housekeeping).
   - 2026-12-09: new advisories. `npm audit fix` moved the client's cross-spawn to 7.1.2 and minimatch to 11.0.12 (both dev-only, through ESLint; lockfile only). Left: react-router in the client (item 39) and nodemon's minimatch in the server.
 - [x] **8. Client type check.** Fixed the 16 type errors, then made `npm run build` run `tsc --noEmit` first. Along the way, `/api/constants` now sends `DAMAGE_TYPES`, `RARITY`, `QUALITY`, `MATERIALS` and `PROPERTIES` as arrays (the client called `.map` on them as objects), and the duplicate game types were merged into `constantTypes.ts` (shared) or the one domain that uses them.
 - [x] **9. Lint.** `eslint.config.js` (flat config, `typescript-eslint`) lints `.js`, `.jsx`, `.ts` and `.tsx` with 0 errors and 0 warnings. `react/prop-types` is off (TypeScript checks props), and `react/no-unescaped-entities` only forbids `>` and `}`.
@@ -138,8 +138,11 @@ Check items off as they land; delete ones that become irrelevant.
   - Turned off `allowJs` in `client/tsconfig.json` and dropped `.js`/`.jsx` from `include`.
   - Raised `lib` to ES2022, so `UserPage.tsx` calls `Intl.supportedValuesOf` without a cast.
   - [x] **Client: all 16 JS files converted** (no `.js`/`.jsx` left in `client/src`). The profession form, its sections and the profession card were rebuilt against the model: `name`, stat modifiers, armor/weapon/skill proficiencies from `/api/constants` (which now sends `ARMOR`), starting items, and a level 1 to `MAX_LEVEL` `levelRewards` editor. The form blocks saving incomplete grants until item 21 checks them on the server. Details and edit fetch one profession by id.
-- [ ] **39. Upgrade to React Router 7** (added 2026-11-21). It fixes the open-redirect advisory left from item 7. Do it after item 30, because both change the route guards. The real risk today is low: it needs navigation to a user-controlled URL.
-  - 2026-12-09: now rated high. A new advisory (GHSA-x8j4-g9rr-8j87) covers slow route matching on crafted URLs. 6.x has no patched release, so upgrade to 7.18.3 or newer.
+- [x] **39. Upgrade to React Router 7.** Done on `feat/react-router-7` (2026-12-09): `react-router-dom` 6.30.6 became `react-router` 7.18.7, which fixes every open client advisory (open redirects, slow route matching on crafted URLs). `npm audit` in the client is at 0.
+  - **Decided (2026-12-09):** import from `react-router`, not `react-router-dom`, which is only a wrapper in v7 and isn't published for v8. `RouterProvider` comes from `react-router/dom`.
+  - The two `v7_*` future flags are gone, since they're the default now.
+  - Checked in a browser before and after with the same results: route guards for all five roles, `/me` failures, login and signup, and in-app navigation.
+  - v8 needs React 19.
 
 ## 5. Polish
 

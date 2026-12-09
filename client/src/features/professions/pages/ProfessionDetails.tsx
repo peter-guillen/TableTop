@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import { useGetCurrentUserQuery } from "../../auth/api/authApi.tsx";
 import { ghostButton } from "../../../shared/styles/theme.ts";
 import { useGetProfessionByIdQuery } from "../api/professionApi";

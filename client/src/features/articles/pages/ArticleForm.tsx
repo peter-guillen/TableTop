@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { LuTarget, LuSparkles } from "react-icons/lu";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 
 import {
   useGetArticleByIdForEditorsQuery,

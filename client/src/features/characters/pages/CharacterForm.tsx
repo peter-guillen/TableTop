@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import type { FormEvent } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 
 import { CharacterIdentity } from "../components/CharacterIdentity.tsx";
 import { CharacterArchetype } from "../components/CharacterArchetype.tsx";

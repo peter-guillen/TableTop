@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { LuSparkles } from "react-icons/lu";
 import type { ArticleFormData } from "../articleTypes.ts";
 import {

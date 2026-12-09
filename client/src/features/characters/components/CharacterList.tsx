@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router";
 import { LuArrowRight, LuPlus } from "react-icons/lu";
 
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner";

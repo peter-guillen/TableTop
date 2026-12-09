@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { LuInfo, LuMapPin, LuUser, LuUserPen } from "react-icons/lu";
 
 import { useGetCurrentUserQuery } from "../../auth/api/authApi.tsx";

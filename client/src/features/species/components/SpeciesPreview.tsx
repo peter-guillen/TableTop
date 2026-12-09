@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { GiDna1 } from "react-icons/gi";
 import { LuArrowRight } from "react-icons/lu";
 
