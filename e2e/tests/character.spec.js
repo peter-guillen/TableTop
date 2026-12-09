@@ -1,0 +1,67 @@
+import { expect, test } from "@playwright/test";
+
+test("a player builds a character and levels it up", async ({ page }) => {
+  // signup.spec.js covers the login page. This request shares its cookie with
+  // the page
+  const login = await page.request.post("/api/auth/login", {
+    data: { email: "player@e2e.test", password: "player-password" },
+  });
+  expect(login.ok()).toBe(true);
+
+  await page.goto("/characters/create");
+  await page.getByPlaceholder("Character Name").fill("Maren");
+  await page
+    .locator("select", { hasText: "Select species" })
+    .selectOption("Riverfolk");
+  await page
+    .locator("select", { hasText: "Select background" })
+    .selectOption("Sailor");
+  await page
+    .locator("select", { hasText: "Select class" })
+    .selectOption("Warden");
+
+  // Level 1: the class grants Tough, and the player picks Swift over Calm
+  await page.getByRole("button", { name: /^Swift/ }).click();
+  await page.getByRole("button", { name: "Claim Rewards" }).click();
+
+  await page.getByRole("button", { name: "Powers", exact: true }).click();
+  await expect(page.getByText("Traits (0/3, +2 from class)")).toBeVisible();
+  await page.getByText("Meteor", { exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Requires level 5" }),
+  ).toBeDisabled();
+  await page.getByText("Spark", { exact: true }).click();
+  await page.getByRole("button", { name: "Select", exact: true }).click();
+  await expect(page.getByText("Spells (1/3)")).toBeVisible();
+
+  await page.getByRole("button", { name: "Create Character" }).click();
+
+  // The sheet shows what the server saved
+  await expect(page).toHaveURL(/\/characters\/[0-9a-f]{24}$/);
+  await expect(page.getByRole("heading", { name: "Maren" })).toBeVisible();
+  await expect(
+    page.getByText(/^Level 1 Riverfolk Warden · Sailor/),
+  ).toBeVisible();
+  await expect(page.getByText("Spells (1/3)")).toBeVisible();
+  await expect(page.getByText("Traits (0/3, +2 from class)")).toBeVisible();
+  for (const name of [/^Spark/, /^Tough/, /^Swift/]) {
+    await expect(page.getByRole("link", { name })).toBeVisible();
+  }
+
+  // Level 2 opens one more spell slot
+  await page.getByRole("link", { name: "Edit" }).click();
+  await page.getByRole("button", { name: "Level Up" }).click();
+  await page.getByRole("button", { name: "Claim Rewards" }).click();
+  await page.getByRole("button", { name: "Save Changes" }).click();
+  // Wait for the sheet: the editor shows the same "Level 2" line before saving
+  await expect(page).toHaveURL(/\/characters\/[0-9a-f]{24}$/);
+  await expect(
+    page.getByText(/^Level 2 Riverfolk Warden · Sailor/),
+  ).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText("Spells (1/4)")).toBeVisible();
+
+  await page.getByRole("link", { name: "Back to Characters" }).click();
+  await expect(page.getByText("Maren")).toBeVisible();
+});

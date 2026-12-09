@@ -18,7 +18,7 @@ Verify changes with `npm test`, `npm run lint` and `npm run build` (which type-c
 
 ## Tests
 
-- Test files sit next to the code they test (`PowersTab.test.tsx`). So far they cover `ProtectedRoute`, `Login`, and the character builder's `PowersTab` and `CharacterProgression`. Other UI changes still need a check in the browser.
+- Test files sit next to the code they test (`PowersTab.test.tsx`). So far they cover `ProtectedRoute`, `Login`, and the character builder's `PowersTab` and `CharacterProgression`. The browser flows (signup, building a character, an admin edit) are in [`e2e/`](../e2e/README.md): run them when you change one of those pages, and update them when a label they click changes. Other UI changes still need a check in the browser.
 - Each file stubs `fetch` itself with `vi.stubGlobal` and renders with the real `store`, so RTK Query and the 401 handling in `baseApi.ts` run for real. After each test: `cleanup()`, reset the API state, `vi.unstubAllGlobals()`.
 - Import `RouterProvider` from `react-router` in tests, not `react-router/dom`: under Node the second one loads another copy of the router.
 

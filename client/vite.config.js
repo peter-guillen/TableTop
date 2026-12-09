@@ -9,7 +9,8 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://localhost:1234",
+        // The browser tests in e2e/ set API_PORT to reach their own server
+        target: `http://localhost:${process.env.API_PORT || 1234}`,
         changeOrigin: true,
         secure: false,
       },

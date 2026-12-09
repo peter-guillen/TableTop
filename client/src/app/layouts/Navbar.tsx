@@ -308,6 +308,8 @@ export const Navbar = () => {
               <div className="relative hidden sm:block" ref={dropdownRef}>
                 <button
                   onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
+                  aria-label="Account menu"
+                  aria-expanded={isUserDropdownOpen}
                   className={`flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors ${inkMuted} ${hoverRow} ${focusRing}`}
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-white dark:bg-emerald-500 dark:text-stone-950">

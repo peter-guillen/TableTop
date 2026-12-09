@@ -22,6 +22,8 @@ RPGHub: a full-stack companion app for a custom TTRPG system (powers, items, spe
 - `server/`: Node + Express + Mongoose, ESM JavaScript, deployed on Railway. See [server/CLAUDE.md](server/CLAUDE.md).
 - `client/`: React 18 + Vite + Redux Toolkit / RTK Query + Tailwind, deployed on Netlify. See [client/CLAUDE.md](client/CLAUDE.md).
 
+A third folder, `e2e/`, holds the Playwright browser tests that drive both together (it isn't deployed). See [e2e/README.md](e2e/README.md).
+
 Install and run each package from its own directory (`npm install`, `npm run dev`). In development, the client proxies `/api` to the server on port 1234.
 
 ## Things that span both packages
