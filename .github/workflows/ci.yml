@@ -35,7 +35,7 @@ jobs:
         run: npm test
 
   client:
-    name: Client type check, lint and build
+    name: Client type check, lint, tests and build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -52,6 +52,9 @@ jobs:
         run: npx tsc --noEmit
       - name: Lint
         run: npm run lint
+      # Tests stub fetch, so no server is needed
+      - name: Test
+        run: npm test
       # npm run build is "tsc --noEmit && vite build"; the type check already ran above
       - name: Build
         run: npx vite build
