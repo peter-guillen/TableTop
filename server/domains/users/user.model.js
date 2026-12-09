@@ -29,7 +29,7 @@ const UserSchema = new mongoose.Schema({
     default: "user",
   },
   // Copied into every token. Increasing it ends all of this user's sessions
-  // at once (for a future password change). Missing on older accounts = 0
+  // at once (a password change does this). Missing on older accounts = 0
   tokenVersion: { type: Number, default: 0 },
   // Everything in here is optional and edited by the user on their profile page
   profile: {

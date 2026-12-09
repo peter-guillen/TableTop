@@ -4,6 +4,7 @@ import { LuInfo, LuMapPin, LuUser, LuUserPen } from "react-icons/lu";
 
 import { useGetCurrentUserQuery } from "../../auth/api/authApi.tsx";
 import { useUpdateMyProfileMutation } from "../api/userApi.tsx";
+import { ChangePasswordCard } from "../components/ChangePasswordCard.tsx";
 import { UserProfile } from "../userTypes.ts";
 import {
   formCard,
@@ -280,6 +281,8 @@ export const UserPage = () => {
             </button>
           </div>
         </form>
+
+        <ChangePasswordCard email={currentUser.email} />
       </div>
     </div>
   );

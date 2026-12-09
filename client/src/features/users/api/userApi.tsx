@@ -43,6 +43,19 @@ export const userApi = baseApi.injectEndpoints({
       invalidatesTags: [{ type: "User", id: "LIST" }, "Auth"],
     }),
 
+    // No tags: nothing the client shows changes. The server replaces this
+    // browser's cookie and logs out every other device
+    changeMyPassword: builder.mutation<
+      { success: boolean },
+      { currentPassword: string; newPassword: string }
+    >({
+      query: (passwords) => ({
+        url: "/api/users/me/password",
+        method: "PATCH",
+        body: passwords,
+      }),
+    }),
+
     // "Auth" refreshes the current user in case an admin deleted themselves.
     // Their next /me gets a 401, and baseApi then clears every cache
     deleteUser: builder.mutation<UserType, string>({
@@ -64,5 +77,6 @@ export const {
   useCreateUserMutation,
   useUpdateUserRoleMutation,
   useUpdateMyProfileMutation,
+  useChangeMyPasswordMutation,
   useDeleteUserMutation,
 } = userApi;
