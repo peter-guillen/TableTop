@@ -54,7 +54,7 @@ describe("error handler", () => {
 
     const res = await request(server)
       .post("/api/auth/login")
-      .send({ email: "demo@rpg.com", password: "demo" });
+      .send({ email: "demo@rpghub.example", password: "demo" });
 
     expect(res.status).toBe(409);
     expect(res.body).toEqual({
@@ -73,7 +73,7 @@ describe("error handler", () => {
 
     const res = await request(server)
       .post("/api/auth/login")
-      .send({ email: "demo@rpg.com", password: "demo" });
+      .send({ email: "demo@rpghub.example", password: "demo" });
 
     expect(res.status).toBe(400);
     expect(res.body).toEqual({ error: "Spell documents require a school" });
@@ -87,7 +87,7 @@ describe("error handler", () => {
 
     const res = await request(server)
       .post("/api/auth/login")
-      .send({ email: "demo@rpg.com", password: "demo" });
+      .send({ email: "demo@rpghub.example", password: "demo" });
 
     expect(res.status).toBe(500);
     expect(res.body).toEqual({ error: "Something went wrong" });

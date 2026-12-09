@@ -178,7 +178,7 @@ const changeMyPassword = async (userId, passwordData) => {
 
   // The demo password is public, so anyone could change it and lock every
   // other visitor out of "Try the demo"
-  if (user.email === "demo@rpg.com") {
+  if (user.email === "demo@rpghub.example") {
     throw Object.assign(
       new Error("The demo account's password can't be changed"),
       { status: 403 },

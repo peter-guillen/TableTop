@@ -42,14 +42,14 @@ describe("auth cookie in production", () => {
     vi.spyOn(User, "findOne").mockResolvedValue({
       _id: "6a580c1ec136c681a00e62c5",
       username: "demo",
-      email: "demo@rpg.com",
+      email: "demo@rpghub.example",
       role: "user",
       comparePassword: async () => true,
     });
 
     const res = await request(server)
       .post("/api/auth/login")
-      .send({ email: "demo@rpg.com", password: "demo" });
+      .send({ email: "demo@rpghub.example", password: "demo" });
 
     expect(res.status).toBe(200);
     const cookie = res.headers["set-cookie"]?.[0] ?? "";
@@ -144,7 +144,7 @@ describe("logout revokes the session", () => {
     vi.spyOn(User, "findOne").mockResolvedValue({
       _id: "6a580c1ec136c681a00e62c5",
       username: "demo",
-      email: "demo@rpg.com",
+      email: "demo@rpghub.example",
       role: "user",
       tokenVersion: 0,
       comparePassword: async () => true,
@@ -161,7 +161,7 @@ describe("logout revokes the session", () => {
 
     const login = await request(server)
       .post("/api/auth/login")
-      .send({ email: "demo@rpg.com", password: "demo" });
+      .send({ email: "demo@rpghub.example", password: "demo" });
     const copiedToken = login.headers["set-cookie"][0]
       .split(";")[0]
       .replace("token=", "");
@@ -223,7 +223,7 @@ describe("GET /api/auth/me returns the user's permissions", () => {
           new User({
             _id: "6a580c1ec136c681a00e62c5",
             username: "demo",
-            email: "demo@rpg.com",
+            email: "demo@rpghub.example",
             role,
           }),
       });

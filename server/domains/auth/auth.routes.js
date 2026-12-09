@@ -55,7 +55,7 @@ const loginEmailLimiter = rateLimit({
   skip: (req) =>
     String(req.body?.email ?? "")
       .trim()
-      .toLowerCase() === "demo@rpg.com",
+      .toLowerCase() === "demo@rpghub.example",
   message: (req) => {
     const minutes = Math.max(
       1,

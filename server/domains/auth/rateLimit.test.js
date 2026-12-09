@@ -92,7 +92,7 @@ describe("login rate limits", () => {
     vi.spyOn(User, "findOne").mockResolvedValue(null);
 
     for (let i = 0; i < 8; i++) {
-      const res = await failLogin("demo@rpg.com");
+      const res = await failLogin("demo@rpghub.example");
       expect(res.status).toBe(401);
     }
     // per-IP budget used: 14
@@ -111,7 +111,7 @@ describe("login rate limits", () => {
     expect(res.status).toBe(429);
     expect(res.body.error).toMatch(/^Too many failed logins\. Try again in/);
     // The demo account is exempt from the per-email limit, not the IP limit
-    const demo = await failLogin("demo@rpg.com");
+    const demo = await failLogin("demo@rpghub.example");
     expect(demo.status).toBe(429);
   });
 });

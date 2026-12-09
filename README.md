@@ -53,11 +53,11 @@ client/
 
 ## Getting Started
 
-**Try the live demo:** click **Try the demo** on the login page, or log in with email `demo@rpg.com` and password `demo`. The demo account is a regular user: it can browse the library and build characters.
+**Try the live demo:** click **Try the demo** on the login page, or log in with email `demo@rpghub.example` and password `demo`. The demo account is a regular user: it can browse the library and build characters.
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
+- Node.js 20.19 or newer
 - MongoDB (local or Atlas account)
 - npm or yarn
 

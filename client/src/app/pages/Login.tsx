@@ -94,7 +94,7 @@ export const Login = () => {
     setIsSubmitting(true);
     setErrorMessage("");
     try {
-      await login({ email: "demo@rpg.com", password: "demo" }).unwrap();
+      await login({ email: "demo@rpghub.example", password: "demo" }).unwrap();
       navigate(destination, { replace: true });
     } catch (error) {
       setIsSubmitting(false);

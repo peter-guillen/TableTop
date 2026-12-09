@@ -24,7 +24,7 @@ export const ChangePasswordCard = ({ email }: { email: string }) => {
     useChangeMyPasswordMutation();
 
   // The server refuses this too (user.service.js): the demo password is public
-  const isDemo = email === "demo@rpg.com";
+  const isDemo = email === "demo@rpghub.example";
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
