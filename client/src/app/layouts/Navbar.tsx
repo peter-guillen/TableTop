@@ -1,5 +1,11 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import {
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+  useNavigation,
+} from "react-router";
 import { useDispatch } from "react-redux";
 import {
   useGetCurrentUserQuery,
@@ -100,6 +106,7 @@ export const Navbar = () => {
   const { darkMode, toggleTheme } = themeContext;
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
+  const isPageLoading = useNavigation().state === "loading";
   const { pathname } = useLocation();
   const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -570,7 +577,15 @@ export const Navbar = () => {
           </div>
         )}
       </nav>
-      <main>
+      {/* The old page stays up while the next one's code loads. The bar only
+          appears when that takes a moment, so quick loads don't flicker */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-x-0 top-0 z-50 h-1 bg-amber-500 transition-opacity ${
+          isPageLoading ? "opacity-100 delay-200" : "opacity-0"
+        }`}
+      />
+      <main aria-busy={isPageLoading}>
         <Outlet />
       </main>
     </>

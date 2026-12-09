@@ -20,6 +20,7 @@ import {
   line,
   surface,
 } from "../../../shared/styles/theme.ts";
+import { ErrorMessage } from "../../../shared/components/ErrorMessage.tsx";
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner.tsx";
 
 export const ArticleDetails = () => {
@@ -37,14 +38,19 @@ export const ArticleDetails = () => {
   const editorQuery = useGetArticleByIdForEditorsQuery(id ?? "", {
     skip: !id || !canEdit,
   });
-  const { data: article, isLoading, isError } = canEdit
-    ? editorQuery
-    : publicQuery;
+  const {
+    data: article,
+    isLoading,
+    isError,
+    error,
+  } = canEdit ? editorQuery : publicQuery;
 
   if (userLoading || isLoading) return <LoadingSpinner />;
-  if (isError || !article) {
-    return <NotFound />;
-  }
+  // The server answers 404 for an article that doesn't exist, a draft, or a
+  // malformed id. Anything else (server down, network) is a real failure.
+  const isNotFound = error && "status" in error && error.status === 404;
+  if (isNotFound || (!isError && !article)) return <NotFound />;
+  if (isError || !article) return <ErrorMessage />;
 
   return (
     <div className={`min-h-screen p-6 md:p-8 ${surface} ${ink}`}>

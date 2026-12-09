@@ -24,4 +24,5 @@ When a test fails, the output names a `trace.zip`. Open it with `npx playwright 
 
 - Tests run at the same time against one database. A test that changes a record needs a record of its own (`Dim Lantern` belongs to `admin-edit.spec.js`).
 - Signups are limited to 5 per hour per server run. Setup uses 2 and `signup.spec.js` uses 1, so log in with the accounts from setup where you can.
+- `errors.spec.js` fakes broken and failed answers with `page.route`, so the server itself is never broken for the other tests.
 - Find things the way a user does: by label, role or text, not by CSS class.
