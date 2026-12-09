@@ -33,6 +33,7 @@ import {
 } from "../../backgrounds/api/backgroundApi.tsx";
 
 import {
+  LuActivity,
   LuUsers,
   LuSparkles,
   LuFileText,
@@ -159,6 +160,9 @@ export const AdminNav = () => {
   const navigationItems = [
     { id: "dashboard", label: "Dashboard", icon: LuHouse },
     ...(canManageUsers ? [{ id: "users", label: "Users", icon: LuUsers }] : []),
+    ...(currentUser?.permissions.includes("activity:view")
+      ? [{ id: "activity", label: "Activity", icon: LuActivity }]
+      : []),
     { id: "articles", label: "Articles", icon: LuFileText },
     { id: "professions", label: "Professions", icon: LuDrama },
     { id: "powers", label: "Powers", icon: LuSparkles },

@@ -1,5 +1,6 @@
 // components/AdminRouter.jsx
 import { AdminTable } from "./AdminTable.tsx";
+import { AdminActivity } from "./AdminActivity.tsx";
 import { AdminDashboard } from "./AdminDashboard.tsx";
 import type { AdminSectionConfig } from "./AdminDashboard.tsx";
 import React from "react";
@@ -32,6 +33,10 @@ export function AdminRoutes({
           canManageUsers={canManageUsers}
         />
       );
+
+    // ACTIVITY (the tab needs activity:view, and so does the server)
+    case "activity":
+      return <AdminActivity />;
 
     // USERS (admin only; the tab is hidden for moderators)
     case "users":

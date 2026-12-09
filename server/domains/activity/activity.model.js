@@ -27,7 +27,8 @@ const ActivityLogSchema = new mongoose.Schema(
   { timestamps: true }, // adds createdAt and updatedAt
 );
 
-// The activity page lists the newest entries first
-ActivityLogSchema.index({ createdAt: -1 });
+// The activity page lists the newest entries first. _id breaks ties between
+// entries saved at the same moment, so paging never repeats or skips one
+ActivityLogSchema.index({ createdAt: -1, _id: -1 });
 
 export default mongoose.model("ActivityLog", ActivityLogSchema);
