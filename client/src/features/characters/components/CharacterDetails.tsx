@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import { LuArrowLeft, LuPen, LuTrash2, LuSparkles } from "react-icons/lu";
 
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner";

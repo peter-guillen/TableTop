@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useLocation, Link, Navigate } from "react-router-dom";
+import { useNavigate, useLocation, Link, Navigate } from "react-router";
 import { LuArrowRight } from "react-icons/lu";
 import { FaDiceD20 } from "react-icons/fa6";
 import {

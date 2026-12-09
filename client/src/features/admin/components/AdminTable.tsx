@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import { LuPlus, LuSearch, LuEye, LuPen, LuTrash2 } from "react-icons/lu";
 
 interface AdminTableProps<T> {

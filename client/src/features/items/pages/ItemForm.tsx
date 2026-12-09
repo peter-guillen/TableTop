@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router";
 import { LuSparkles } from "react-icons/lu";
 
 import { useGetConstantsQuery } from "../../../shared/constants/api/constantsApi.ts";

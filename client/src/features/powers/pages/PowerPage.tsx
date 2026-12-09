@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 import { ProtectedRoute } from "../../auth/ProtectedRoute";
 import { PowerList } from "../components/PowerList";
 import { PowerDetails } from "./PowerDetails";

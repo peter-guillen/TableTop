@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router";
 import { useGetCurrentUserQuery } from "../auth/api/authApi.tsx";
 import { LoadingSpinner } from "../../shared/components/LoadingSpinner";
 import { ErrorMessage } from "../../shared/components/ErrorMessage.tsx";

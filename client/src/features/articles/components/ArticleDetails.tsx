@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { LuArrowLeft, LuBookOpen, LuPen } from "react-icons/lu";
 import { useGetCurrentUserQuery } from "../../auth/api/authApi.tsx";
 

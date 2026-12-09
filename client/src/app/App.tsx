@@ -2,8 +2,8 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
   Route,
-  RouterProvider,
-} from "react-router-dom";
+} from "react-router";
+import { RouterProvider } from "react-router/dom";
 
 import { ThemeContextProvider } from "./contexts/ThemeContext.tsx";
 
@@ -74,7 +74,6 @@ const router = createBrowserRouter(
       <Route path="*" element={<NotFound />} />
     </Route>,
   ),
-  { future: { v7_fetcherPersist: true } },
 );
 
 function App() {
@@ -82,7 +81,7 @@ function App() {
   return (
     <>
       <ThemeContextProvider>
-        <RouterProvider router={router} future={{ v7_startTransition: true }} />
+        <RouterProvider router={router} />
       </ThemeContextProvider>
     </>
   );
