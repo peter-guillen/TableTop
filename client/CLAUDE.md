@@ -9,11 +9,18 @@ npm run dev                 # vite on :5173, proxies /api to http://localhost:12
 npm run build               # runs tsc --noEmit, then vite build
 npx tsc --noEmit            # type-check on its own
 npm run lint                # ESLint 9 flat config (eslint.config.js), .js/.jsx/.ts/.tsx, max 0 warnings
+npm test                    # vitest run (jsdom + React Testing Library)
 ```
 
-There are no client tests. Verify changes with `npm run lint` and `npm run build` (which type-checks), and show their output.
+Verify changes with `npm test`, `npm run lint` and `npm run build` (which type-checks), and show their output.
 
 - `tsc` and lint are both at 0 errors. Keep them there: a type error now fails the Netlify build.
+
+## Tests
+
+- Test files sit next to the code they test (`PowersTab.test.tsx`). So far they cover `ProtectedRoute`, `Login`, and the character builder's `PowersTab` and `CharacterProgression`. Other UI changes still need a check in the browser.
+- Each file stubs `fetch` itself with `vi.stubGlobal` and renders with the real `store`, so RTK Query and the 401 handling in `baseApi.ts` run for real. After each test: `cleanup()`, reset the API state, `vi.unstubAllGlobals()`.
+- Import `RouterProvider` from `react-router` in tests, not `react-router/dom`: under Node the second one loads another copy of the router.
 
 ## Language
 

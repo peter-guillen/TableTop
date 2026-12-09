@@ -49,7 +49,7 @@ Check items off as they land; delete ones that become irrelevant.
   - 2026-12-09: new advisories. `npm audit fix` moved the client's cross-spawn to 7.1.2 and minimatch to 11.0.12 (both dev-only, through ESLint; lockfile only). Left: react-router in the client (item 39) and nodemon's minimatch in the server.
 - [x] **8. Client type check.** Fixed the 16 type errors, then made `npm run build` run `tsc --noEmit` first. Along the way, `/api/constants` now sends `DAMAGE_TYPES`, `RARITY`, `QUALITY`, `MATERIALS` and `PROPERTIES` as arrays (the client called `.map` on them as objects), and the duplicate game types were merged into `constantTypes.ts` (shared) or the one domain that uses them.
 - [x] **9. Lint.** `eslint.config.js` (flat config, `typescript-eslint`) lints `.js`, `.jsx`, `.ts` and `.tsx` with 0 errors and 0 warnings. `react/prop-types` is off (TypeScript checks props), and `react/no-unescaped-entities` only forbids `>` and `}`.
-- [x] **10. CI.** `.github/workflows/ci.yml` (2026-11-28): on every PR and push to `main`, one job runs the server tests and another runs the client type check, lint and build (Node 22, `npm ci`). Status badge in the README. Add client tests to CI once item 24 exists.
+- [x] **10. CI.** `.github/workflows/ci.yml` (2026-11-28): on every PR and push to `main`, one job runs the server tests and another runs the client type check, lint and build (Node 22, `npm ci`). Status badge in the README. The client tests joined the client job with item 24 (2026-12-09).
   - Fixed the flaky route tests along the way: each test file now binds its supertest server to `127.0.0.1`, because on macOS another process could answer on the same port (a stray 404).
   - **Decided (2026-11-28):** no required status checks or branch protection yet. CI is informational; revisit after a few PRs have run.
 - [x] **11. README accuracy.** Done on `chore/quick-wins` (2026-11-27).
@@ -114,7 +114,8 @@ Check items off as they land; delete ones that become irrelevant.
   - SIGTERM/SIGINT: stop accepting connections, let requests in flight finish, close MongoDB, exit 0 (forced exit after 10 s).
   - Exits with code 1 when the first DB connection fails.
 - [ ] **24. Client tests.** Vitest + React Testing Library, plus Playwright flows for signup, building a character and an admin edit.
-  - Can start now (item 29 has merged). Add permission tests once item 30 lands. The throwaway browser scripts used to check items 29 and 31 are kept outside the repo as a reference.
+  - [x] Vitest + React Testing Library, and a CI step (2026-12-09). 27 tests: `ProtectedRoute` (login, permission, outage and ended-session cases), `Login` (return page, error messages, demo account), and the builder's slot, level, trait and class-grant rules (`PowersTab`, `CharacterProgression`).
+  - [ ] Playwright flows for signup, building a character and an admin edit. The throwaway browser scripts used to check earlier items are kept outside the repo as a reference.
 - [ ] **25. Client resilience.** Route error boundaries, plus code splitting to shrink the 648 KB bundle. Error states can use `ErrorMessage` from item 31.
 - [ ] **26. Local setup.** Docker Compose, an `npm run seed` script, and a guard that stops seeds from running against production.
 - [ ] **27. Rename the `test` database.** (You're handling this.)

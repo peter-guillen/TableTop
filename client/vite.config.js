@@ -15,4 +15,12 @@ export default defineConfig({
       },
     },
   },
+  // Vitest (npm test)
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
+    // Requests are relative in the app, but Node's fetch needs a full URL.
+    // Tests stub fetch, so nothing is ever sent to this address
+    env: { VITE_API_URL: "http://localhost" },
+  },
 });

@@ -1,0 +1,262 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Provider } from "react-redux";
+
+import { store } from "../../../app/store";
+import { baseApi } from "../../../shared/api/baseApi";
+import type { Constants } from "../../../shared/constants/constantTypes";
+import { defaultPowerFormData } from "../../powers/powerDefaults";
+import { defaultProfessionFormData } from "../../professions/professionDefaults";
+import { defaultCharacterFormData } from "../characterDefaults";
+import type { CharacterInput } from "../charactersTypes";
+import { PowersTab } from "./PowersTab";
+
+// The tab doesn't read the constants
+const constants = {} as Constants;
+
+const powers = [
+  { ...defaultPowerFormData, _id: "spark", name: "Spark" },
+  { ...defaultPowerFormData, _id: "frost", name: "Frost" },
+  {
+    ...defaultPowerFormData,
+    _id: "meteor",
+    name: "Meteor",
+    requirements: { minLevel: 5 },
+  },
+  {
+    ...defaultPowerFormData,
+    _id: "smite",
+    name: "Smite",
+    requirements: { requiredTraits: ["oath"] },
+  },
+  { ...defaultPowerFormData, _id: "oath", name: "Oath", kind: "trait" },
+  { ...defaultPowerFormData, _id: "tough", name: "Tough", kind: "trait" },
+  { ...defaultPowerFormData, _id: "swift", name: "Swift", kind: "trait" },
+  { ...defaultPowerFormData, _id: "calm", name: "Calm", kind: "trait" },
+];
+
+// Level 1 grants Tough, and a choice between Swift and Calm
+const professions = [
+  {
+    ...defaultProfessionFormData,
+    _id: "warden",
+    name: "Warden",
+    levelRewards: [
+      {
+        level: 1,
+        grants: [
+          { type: "auto", trait: "tough" },
+          { type: "professionChoice", options: ["swift", "calm"] },
+        ],
+      },
+    ],
+  },
+];
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", async (request: Request) =>
+    Response.json(request.url.endsWith("/api/powers") ? powers : professions),
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  store.dispatch(baseApi.util.resetApiState());
+  vi.unstubAllGlobals();
+});
+
+describe("PowersTab", () => {
+  it("adds a power when a slot is open", async () => {
+    const patchForm = vi.fn();
+    const formData: CharacterInput = {
+      ...defaultCharacterFormData,
+      powers: { spells: ["spark"], traits: [] },
+    };
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={formData}
+          patchForm={patchForm}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await userEvent.click(await screen.findByText("Frost"));
+    await userEvent.click(screen.getByRole("button", { name: "Select" }));
+
+    expect(patchForm).toHaveBeenCalledWith({
+      powers: { spells: ["spark", "frost"], traits: [] },
+    });
+  });
+
+  it("blocks another power when the slots are full, but allows deselecting", async () => {
+    const patchForm = vi.fn();
+    const formData: CharacterInput = {
+      ...defaultCharacterFormData,
+      progression: {
+        level: 1,
+        claimedLevel: 0,
+        powerSlots: { spells: 1, traits: 1 },
+      },
+      powers: { spells: ["spark"], traits: [] },
+    };
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={formData}
+          patchForm={patchForm}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await screen.findByText("Spells (1/1)");
+    await userEvent.click(screen.getByText("Frost"));
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", { name: "No open slots" })
+        .disabled,
+    ).toBe(true);
+
+    await userEvent.click(screen.getByText("Spark"));
+    await userEvent.click(screen.getByRole("button", { name: "Deselect" }));
+    expect(patchForm).toHaveBeenCalledWith({
+      powers: { spells: [], traits: [] },
+    });
+  });
+
+  it("locks a power above the character's level", async () => {
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={defaultCharacterFormData}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await userEvent.click(await screen.findByText("Meteor"));
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", {
+        name: "Requires level 5",
+      }).disabled,
+    ).toBe(true);
+  });
+
+  it("locks a power until its required trait is taken", async () => {
+    const { rerender } = render(
+      <Provider store={store}>
+        <PowersTab
+          formData={defaultCharacterFormData}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await userEvent.click(await screen.findByText("Smite"));
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", { name: "Requires Oath" })
+        .disabled,
+    ).toBe(true);
+
+    rerender(
+      <Provider store={store}>
+        <PowersTab
+          formData={{
+            ...defaultCharacterFormData,
+            powers: { spells: [], traits: ["oath"] },
+          }}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", { name: "Select" })
+        .disabled,
+    ).toBe(false);
+  });
+
+  it("keeps a trait that a selected power needs", async () => {
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={{
+            ...defaultCharacterFormData,
+            powers: { spells: ["smite"], traits: ["oath"] },
+          }}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await userEvent.click(await screen.findByText("Oath"));
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", { name: "Needed by Smite" })
+        .disabled,
+    ).toBe(true);
+  });
+
+  it("doesn't count claimed class grants against the slots", async () => {
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={{
+            ...defaultCharacterFormData,
+            archetype: { profession: "warden" },
+            progression: {
+              level: 1,
+              claimedLevel: 1,
+              powerSlots: { spells: 1, traits: 1 },
+            },
+            powers: { spells: [], traits: ["tough", "swift", "oath"] },
+          }}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    // Tough and Swift came from the class; only Oath uses a slot
+    expect(await screen.findByText("Traits (1/1, +2 from class)")).toBeTruthy();
+
+    // The other option of the same choice isn't free as well
+    await userEvent.click(screen.getByText("Calm"));
+    expect(
+      screen.getByRole("button", { name: "No open slots" }),
+    ).toBeTruthy();
+  });
+
+  it("lets a deselected class choice be taken back with no slot open", async () => {
+    const patchForm = vi.fn();
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={{
+            ...defaultCharacterFormData,
+            archetype: { profession: "warden" },
+            progression: {
+              level: 1,
+              claimedLevel: 1,
+              powerSlots: { spells: 1, traits: 1 },
+            },
+            powers: { spells: [], traits: ["tough", "oath"] },
+          }}
+          patchForm={patchForm}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await screen.findByText("Traits (1/1, +1 from class)");
+    await userEvent.click(screen.getByText("Calm"));
+    await userEvent.click(screen.getByRole("button", { name: "Select" }));
+    expect(patchForm).toHaveBeenCalledWith({
+      powers: { spells: [], traits: ["tough", "oath", "calm"] },
+    });
+  });
+});
