@@ -12,7 +12,7 @@ import {
 export const spellsManifestation = [
   // MAN-01
   {
-    name: "Ember Bolt",
+    name: "Ember Bolt", // Change to flame bolt and add something otherwise frost shard is better
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
     description: "1d8 fire",
@@ -42,7 +42,8 @@ export const spellsManifestation = [
     name: "Frost Shard",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "1d8 ice. On a hit, the target's movement is −5 ft until the start of your next turn.",
+    description:
+      "1d8 ice. On a hit, the target's movement is −5 ft until the start of your next turn.",
     targeting: {
       targetCategory: "creature",
       range: 60,
@@ -93,7 +94,7 @@ export const spellsManifestation = [
   },
   // MAN-04
   {
-    name: "Shadow Dart",
+    name: "Shadow Dart", // Night dart and Add an effect like +2 if used in the dark
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
     description: "1d8 dark",
@@ -120,10 +121,11 @@ export const spellsManifestation = [
   },
   // MAN-05
   {
-    name: "Glimmer Mote",
+    name: "Glimmer Mote", // Glimmering Mote
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. A floating light lights 20 ft for 10 minutes and follows your direction.",
+    description:
+      "Utility. A floating light lights 20 ft for 10 minutes and follows your direction.",
     targeting: {
       range: 30,
     },
@@ -166,7 +168,7 @@ export const spellsManifestation = [
   },
   // MAN-07
   {
-    name: "Lightning Line",
+    name: "Lightning Line", // Lightning bolt
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
     description: "1d8 lightning",
@@ -263,7 +265,7 @@ export const spellsManifestation = [
   },
   // MAN-10
   {
-    name: "Chill Grip",
+    name: "Chill Grip", // Icy Grip
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
     description: "1d6 ice and restrained, save-ends (max 3 turns)",
@@ -300,7 +302,7 @@ export const spellsManifestation = [
   },
   // MAN-11
   {
-    name: "Shadow Grasp",
+    name: "Shadow Grasp", // Grasping Shadows
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
     description: "1d6 dark and frightened of you, save-ends (max 3 turns)",
@@ -504,7 +506,8 @@ export const spellsManifestation = [
     name: "Umbral Veil",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. Magical darkness for 3 turns. Attacks into, out of or inside it take −5 unless the attacker can see in darkness.",
+    description:
+      "Utility. Magical darkness for 3 turns. Attacks into, out of or inside it take −5 unless the attacker can see in darkness.",
     targeting: {
       targetCategory: "point",
       range: 60,
@@ -527,7 +530,8 @@ export const spellsManifestation = [
     name: "Searing Brand",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "3d8 fire. On a hit, the target sheds light and can't benefit from invisible until the end of your next turn.",
+    description:
+      "3d8 fire. On a hit, the target sheds light and can't benefit from invisible until the end of your next turn.",
     targeting: {
       targetCategory: "creature",
       range: 60,
@@ -556,7 +560,8 @@ export const spellsManifestation = [
     name: "Forked Sky",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "4d8 lightning to the first target (Atk). Up to 2 others within 15 ft of it save or take 2d8 lightning.",
+    description:
+      "4d8 lightning to the first target (Atk). Up to 2 others within 15 ft of it save or take 2d8 lightning.",
     targeting: {
       targetCategory: "creature",
       range: 90,
@@ -582,10 +587,11 @@ export const spellsManifestation = [
   },
   // MAN-20
   {
-    name: "Pyre Wall",
+    name: "Pyre Wall", // Burning Wall
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "A creature that enters the wall or starts its turn in it takes 3d8 fire (one save per turn). Lasts 3 turns.",
+    description:
+      "A creature that enters the wall or starts its turn in it takes 3d8 fire (one save per turn). Lasts 3 turns.",
     targeting: {
       targetCategory: "point",
       range: 90,
@@ -647,7 +653,8 @@ export const spellsManifestation = [
     name: "Frozen Tomb",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Temporary petrified (encased in ice), save-ends (max 2 turns). Single target.",
+    description:
+      "Temporary petrified (encased in ice), save-ends (max 2 turns). Single target.",
     targeting: {
       targetCategory: "creature",
       range: 60,
@@ -834,7 +841,8 @@ export const spellsManifestation = [
     name: "Lantern Eye",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. Your eyes shed bright light in a 30 ft cone for 10 minutes. A creature in the light can't hide from you.",
+    description:
+      "Utility. Your eyes shed bright light in a 30 ft cone for 10 minutes. A creature in the light can't hide from you.",
     targeting: {
       targetCategory: "point",
       range: 0,
@@ -854,7 +862,8 @@ export const spellsManifestation = [
     name: "Glint",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "1d4 light, and the target takes −2 Accuracy until the end of its next turn (at-will control rule).",
+    description:
+      "1d4 light, and the target takes −2 Accuracy until the end of its next turn (at-will control rule).",
     targeting: {
       targetCategory: "creature",
       range: 30,
@@ -881,7 +890,8 @@ export const spellsManifestation = [
     name: "Exposing Light",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. For 3 turns, invisible creatures in the area are outlined in light and can be targeted, and illusions in it flicker so anyone can tell they're false.",
+    description:
+      "Utility. For 3 turns, invisible creatures in the area are outlined in light and can be targeted, and illusions in it flicker so anyone can tell they're false.",
     targeting: {
       targetCategory: "point",
       range: 60,
@@ -904,7 +914,8 @@ export const spellsManifestation = [
     name: "Hard Light",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. Shape light into a solid object up to a 5 ft cube for 10 minutes: a step, a plank, or a pane that gives half cover.",
+    description:
+      "Utility. Shape light into a solid object up to a 5 ft cube for 10 minutes: a step, a plank, or a pane that gives half cover.",
     targeting: {
       range: 60,
     },
@@ -924,7 +935,8 @@ export const spellsManifestation = [
     name: "Halo of Glare",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Buff. For 3 turns, the first creature each round that attacks you from within 10 ft takes −2 on that attack.",
+    description:
+      "Buff. For 3 turns, the first creature each round that attacks you from within 10 ft takes −2 on that attack.",
     targeting: {
       range: 0,
     },
@@ -944,7 +956,8 @@ export const spellsManifestation = [
     name: "Night Eyes",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. The target sees in darkness out to 60 ft for 1 hour.",
+    description:
+      "Utility. The target sees in darkness out to 60 ft for 1 hour.",
     targeting: {
       range: 5,
     },
@@ -964,7 +977,8 @@ export const spellsManifestation = [
     name: "Hungering Dark",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "1d8 dark. The area stays dim for 3 turns, and a creature that starts its turn in it takes 1d4 dark (no save).",
+    description:
+      "1d8 dark. The area stays dim for 3 turns, and a creature that starts its turn in it takes 1d4 dark (no save).",
     targeting: {
       targetCategory: "point",
       range: 60,
@@ -996,7 +1010,8 @@ export const spellsManifestation = [
     name: "Swallow the Light",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. Every nonmagical light in the area goes out, and the area stays dim for 10 minutes.",
+    description:
+      "Utility. Every nonmagical light in the area goes out, and the area stays dim for 10 minutes.",
     targeting: {
       targetCategory: "point",
       range: 60,
@@ -1018,7 +1033,8 @@ export const spellsManifestation = [
     name: "Cloak of Dusk",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. In dim light or darkness, shadows cling to you for 1 minute: +2 on stealth checks.",
+    description:
+      "Utility. In dim light or darkness, shadows cling to you for 1 minute: +2 on stealth checks.",
     targeting: {
       range: 0,
     },
@@ -1035,7 +1051,8 @@ export const spellsManifestation = [
     name: "Hearthfire",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. Light or snuff a small flame, warm a room, dry clothes or heat a meal.",
+    description:
+      "Utility. Light or snuff a small flame, warm a room, dry clothes or heat a meal.",
     targeting: {
       range: 30,
     },
@@ -1052,7 +1069,8 @@ export const spellsManifestation = [
     name: "Frost Bridge",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. Freeze a path of water 5 ft wide and up to 60 ft long, solid enough to walk on, for 10 minutes. Or ice a 10 ft square of ground into difficult terrain.",
+    description:
+      "Utility. Freeze a path of water 5 ft wide and up to 60 ft long, solid enough to walk on, for 10 minutes. Or ice a 10 ft square of ground into difficult terrain.",
     targeting: {
       range: 60,
     },
@@ -1072,7 +1090,8 @@ export const spellsManifestation = [
     name: "Bolt Step",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Move up to 30 ft in a straight line as a streak of lightning. This movement doesn't trigger Reactions. Each creature you pass through saves or takes 1d6 lightning.",
+    description:
+      "Move up to 30 ft in a straight line as a streak of lightning. This movement doesn't trigger Reactions. Each creature you pass through saves or takes 1d6 lightning.",
     targeting: {
       targetCategory: "point",
       range: 0,
@@ -1103,7 +1122,8 @@ export const spellsManifestation = [
     name: "Charge the Steel",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Buff. For 3 turns, techniques made with the touched weapon deal +1d4 fire, ice or lightning (pick one).",
+    description:
+      "Buff. For 3 turns, techniques made with the touched weapon deal +1d4 fire, ice or lightning (pick one).",
     targeting: {
       range: 5,
     },
@@ -1131,7 +1151,8 @@ export const spellsManifestation = [
     name: "Prism Lance",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "3d8 light. On a hit, the beam splits: one other creature within 15 ft of the target saves or takes 1d8 light.",
+    description:
+      "3d8 light. On a hit, the beam splits: one other creature within 15 ft of the target saves or takes 1d8 light.",
     targeting: {
       targetCategory: "creature",
       range: 90,
@@ -1160,7 +1181,8 @@ export const spellsManifestation = [
     name: "Burning Truth",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "2d6 light. Until the end of its next turn, the target takes 1d6 light each time it says something it believes is false.",
+    description:
+      "2d6 light. Until the end of its next turn, the target takes 1d6 light each time it says something it believes is false.",
     targeting: {
       targetCategory: "creature",
       range: 30,
@@ -1189,7 +1211,8 @@ export const spellsManifestation = [
     name: "Shadow Passage",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Teleport from dim light or darkness to another patch of dim light or darkness you can see within 60 ft.",
+    description:
+      "Teleport from dim light or darkness to another patch of dim light or darkness you can see within 60 ft.",
     targeting: {
       range: 0,
     },
@@ -1207,7 +1230,8 @@ export const spellsManifestation = [
     name: "Dread Shade",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "2d6 dark and frightened of you, save-ends (max 3 turns). While frightened, its own shadow drags at it: movement −10 ft.",
+    description:
+      "2d6 dark and frightened of you, save-ends (max 3 turns). While frightened, its own shadow drags at it: movement −10 ft.",
     targeting: {
       targetCategory: "creature",
       range: 60,
@@ -1244,7 +1268,8 @@ export const spellsManifestation = [
     name: "Peeled Shadow",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Summon (no HP; it can't be targeted; it ends in bright light) for up to 3 turns: your shadow peels away and fights. Command: 1d8 dark (Atk), or hold (Save, grappled, max 3 turns).",
+    description:
+      "Summon (no HP; it can't be targeted; it ends in bright light) for up to 3 turns: your shadow peels away and fights. Command: 1d8 dark (Atk), or hold (Save, grappled, max 3 turns).",
     targeting: {
       range: 30,
     },
@@ -1279,7 +1304,8 @@ export const spellsManifestation = [
     name: "Heat the Metal",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "2d6 fire to a creature wearing or holding metal. On a failed save it also drops one held metal item. While you concentrate, spend a Minor Action to deal 1d6 fire to it again (no save).",
+    description:
+      "2d6 fire to a creature wearing or holding metal. On a failed save it also drops one held metal item. While you concentrate, spend a Minor Action to deal 1d6 fire to it again (no save).",
     targeting: {
       targetCategory: "creature",
       range: 60,
@@ -1309,7 +1335,8 @@ export const spellsManifestation = [
     name: "Stored Lightning",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "For up to 1 minute, the next creature that hits you with a melee attack takes 2d6 lightning.",
+    description:
+      "For up to 1 minute, the next creature that hits you with a melee attack takes 2d6 lightning.",
     targeting: {
       range: 0,
     },
@@ -1336,7 +1363,8 @@ export const spellsManifestation = [
     name: "Rime Wall",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. A wall of ice for 10 minutes. Each 10 ft section breaks after 20 damage; fire deals double to it.",
+    description:
+      "Utility. A wall of ice for 10 minutes. Each 10 ft section breaks after 20 damage; fire deals double to it.",
     targeting: {
       targetCategory: "point",
       range: 90,
@@ -1359,7 +1387,8 @@ export const spellsManifestation = [
     name: "Daybreak",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "3d8 light to enemies. Magical darkness in the area ends, and invisible creatures in it become visible until the end of your next turn.",
+    description:
+      "3d8 light to enemies. Magical darkness in the area ends, and invisible creatures in it become visible until the end of your next turn.",
     targeting: {
       targetCategory: "point",
       range: 0,
@@ -1390,7 +1419,8 @@ export const spellsManifestation = [
     name: "Lightbridge",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Utility. A bridge or stair of solid light, 5 ft wide and up to 120 ft long, for 10 minutes.",
+    description:
+      "Utility. A bridge or stair of solid light, 5 ft wide and up to 120 ft long, for 10 minutes.",
     targeting: {
       range: 120,
     },
@@ -1410,7 +1440,8 @@ export const spellsManifestation = [
     name: "Devouring Dark",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "3d8 dark and blinded 1 turn. Magical light in the area goes out.",
+    description:
+      "3d8 dark and blinded 1 turn. Magical light in the area goes out.",
     targeting: {
       targetCategory: "point",
       range: 90,
@@ -1448,7 +1479,8 @@ export const spellsManifestation = [
     name: "Nail the Shadow",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "2d8 dark. The target's shadow is nailed to the ground: restrained, save-ends (max 3 turns). Bright light on the shadow ends it.",
+    description:
+      "2d8 dark. The target's shadow is nailed to the ground: restrained, save-ends (max 3 turns). Bright light on the shadow ends it.",
     targeting: {
       targetCategory: "creature",
       range: 60,
@@ -1485,7 +1517,8 @@ export const spellsManifestation = [
     name: "Whiteout",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "A blizzard for 3 turns. The area is difficult terrain, and attacks into, out of or inside it take −5. A creature that starts its turn inside saves or takes 2d6 ice.",
+    description:
+      "A blizzard for 3 turns. The area is difficult terrain, and attacks into, out of or inside it take −5. A creature that starts its turn inside saves or takes 2d6 ice.",
     targeting: {
       targetCategory: "point",
       range: 120,
@@ -1517,7 +1550,8 @@ export const spellsManifestation = [
     name: "Pillar of Dawn",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "3d10 light. For 3 turns the pillar stays, and no magical darkness or invisible works within 30 ft of it.",
+    description:
+      "3d10 light. For 3 turns the pillar stays, and no magical darkness or invisible works within 30 ft of it.",
     targeting: {
       targetCategory: "point",
       range: 120,
@@ -1549,7 +1583,8 @@ export const spellsManifestation = [
     name: "Endless Night",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Magical darkness for 3 turns that only you see through. An enemy that starts its turn inside saves or takes 2d8 dark and is frightened 1 turn.",
+    description:
+      "Magical darkness for 3 turns that only you see through. An enemy that starts its turn inside saves or takes 2d8 dark and is frightened 1 turn.",
     targeting: {
       targetCategory: "point",
       range: 0,
@@ -1615,7 +1650,7 @@ export const spellsManifestation = [
   },
   // MAN-56
   {
-    name: "Pact Bolt",
+    name: "Pact Bolt", // Shadow Bolt
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
     description: "1d8 dark",
@@ -1642,10 +1677,11 @@ export const spellsManifestation = [
   },
   // MAN-57
   {
-    name: "Patron's Wrath",
+    name: "Patron's Wrath", // Umbral Wrath
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "3d8 dark. On a hit, the target can't regain HP until the end of its next turn.",
+    description:
+      "3d8 dark. On a hit, the target can't regain HP until the end of its next turn.",
     targeting: {
       targetCategory: "creature",
       range: 90,
@@ -1674,7 +1710,8 @@ export const spellsManifestation = [
     name: "Living Storm",
     kind: "spell",
     school: SPELL_SCHOOLS.MANIFESTATION,
-    description: "Until your next turn, each spell you cast also deals 1d10 lightning to one creature within 10 ft of you",
+    description:
+      "Until your next turn, each spell you cast also deals 1d10 lightning to one creature within 10 ft of you",
     targeting: {
       range: 0,
     },
