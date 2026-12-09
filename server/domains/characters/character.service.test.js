@@ -5,7 +5,6 @@ vi.mock("./character.model.js", () => ({
     find: vi.fn(),
     findOne: vi.fn(),
     create: vi.fn(),
-    findOneAndUpdate: vi.fn(),
     findOneAndDelete: vi.fn(),
   },
 }));
@@ -109,26 +108,38 @@ describe("createCharacter", () => {
 });
 
 describe("updateCharacter", () => {
+  // A stand-in for the loaded document: set() replaces a section, the way
+  // Mongoose does with a nested path
+  const loaded = (data) => ({
+    data: structuredClone(data),
+    toObject() {
+      return structuredClone(this.data);
+    },
+    set: vi.fn(function (key, value) {
+      this.data[key] = value;
+    }),
+    save: vi.fn().mockResolvedValue(undefined),
+  });
+
   it("updates only allowed fields on the owner's character and logs before and after", async () => {
-    const updated = { ...mockCharacter, identity: { name: "Aria II" } };
-    Character.findOne.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(mockCharacter),
-    });
-    Character.findOneAndUpdate.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(updated),
-    });
+    const character = loaded(mockCharacter);
+    Character.findOne.mockResolvedValue(character);
 
     const result = await updateCharacter(
       "character123",
-      { identity: { name: "Aria II" }, userId: "attackerId" },
+      { identity: { name: "Aria II" }, userId: "attackerId", _id: "forcedId" },
       mockUserId,
     );
 
-    expect(Character.findOneAndUpdate).toHaveBeenCalledWith(
-      { _id: "character123", userId: mockUserId },
-      { $set: { identity: { name: "Aria II" } } },
-      { new: true, runValidators: true },
-    );
+    const updated = { ...mockCharacter, identity: { name: "Aria II" } };
+    expect(Character.findOne).toHaveBeenCalledWith({
+      _id: "character123",
+      userId: mockUserId,
+    });
+    expect(character.set.mock.calls).toEqual([
+      ["identity", { name: "Aria II" }],
+    ]);
+    expect(character.save).toHaveBeenCalled();
     expect(logAction).toHaveBeenCalledWith({
       userId: mockUserId,
       action: "Updated Character",
@@ -139,10 +150,32 @@ describe("updateCharacter", () => {
     expect(result).toEqual(updated);
   });
 
+  it("doesn't set sections that are sent back unchanged", async () => {
+    const character = loaded(mockCharacter);
+    Character.findOne.mockResolvedValue(character);
+
+    await updateCharacter(
+      "character123",
+      { identity: { name: "Aria" }, mode: "classless" },
+      mockUserId,
+    );
+
+    expect(character.set.mock.calls).toEqual([["mode", "classless"]]);
+  });
+
+  it("doesn't log when the save is refused", async () => {
+    const character = loaded(mockCharacter);
+    character.save.mockRejectedValue(new Error("Fireball requires level 4"));
+    Character.findOne.mockResolvedValue(character);
+
+    await expect(
+      updateCharacter("character123", { mode: "classless" }, mockUserId),
+    ).rejects.toThrow("Fireball requires level 4");
+    expect(logAction).not.toHaveBeenCalled();
+  });
+
   it("returns null without updating or logging when the character isn't the user's", async () => {
-    Character.findOne.mockReturnValue({
-      lean: vi.fn().mockResolvedValue(null),
-    });
+    Character.findOne.mockResolvedValue(null);
 
     const result = await updateCharacter(
       "character123",
@@ -151,7 +184,6 @@ describe("updateCharacter", () => {
     );
 
     expect(result).toBeNull();
-    expect(Character.findOneAndUpdate).not.toHaveBeenCalled();
     expect(logAction).not.toHaveBeenCalled();
   });
 });

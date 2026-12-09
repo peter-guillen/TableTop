@@ -13,6 +13,7 @@ import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
 import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
 import type { PassiveStatKey } from "../charactersTypes";
+import { defaultProgression } from "../characterDefaults";
 
 // Same resource colors as CharacterStats, so the sheet reads like the editor
 const RESOURCE_BARS = [
@@ -96,8 +97,11 @@ export const CharacterDetails = () => {
     if (!("error" in result)) navigate("/characters");
   };
 
-  const { identity, origin, archetype, mode, progression, stats, equipment } =
-    character;
+  const { identity, origin, mode, stats, equipment } = character;
+  // Characters saved before leveling existed have no claimedLevel/powerSlots
+  const progression = { ...defaultProgression, ...character.progression };
+  // Classless characters saved before 2026-12-09 have no archetype
+  const archetype = character.archetype ?? {};
   const { passive, resources } = stats;
 
   const speciesEntry = species.find((s) => s._id === origin.species);
@@ -123,6 +127,30 @@ export const CharacterDetails = () => {
   const rewardsPending =
     (mode === "classless" || Boolean(archetype.profession)) &&
     progression.claimedLevel < progression.level;
+
+  // What the class granted at claimed levels uses no slot: automatic grants,
+  // plus one option per class choice. Same rule as character.model.js.
+  const owned = [...character.powers.spells, ...character.powers.traits];
+  const claimedGrants =
+    mode === "classed"
+      ? (professionEntry?.levelRewards ?? [])
+          .filter(
+            (r) =>
+              r.level <= Math.min(progression.claimedLevel, progression.level),
+          )
+          .flatMap((r) => r.grants ?? [])
+      : [];
+  const freeIds = new Set<string>();
+  claimedGrants.forEach((g) => {
+    if (g.type === "auto" && g.trait) freeIds.add(g.trait);
+  });
+  claimedGrants.forEach((g) => {
+    if (g.type !== "professionChoice") return;
+    const chosen = g.options?.find(
+      (powerId) => owned.includes(powerId) && !freeIds.has(powerId),
+    );
+    if (chosen) freeIds.add(chosen);
+  });
 
   const { mainHand, offHand } = equipment.weapons;
   const weaponSlots =
@@ -298,11 +326,20 @@ export const CharacterDetails = () => {
               <div className="flex flex-col gap-5">
                 {POWER_GROUPS.map(({ label, key }) => {
                   const selected = character.powers[key];
+                  // Powers deleted from the library don't count, as on the server
+                  const used = selected.filter(
+                    (powerId) =>
+                      !freeIds.has(powerId) &&
+                      powers.some((p) => p._id === powerId),
+                  ).length;
+                  const granted = selected.filter((powerId) =>
+                    freeIds.has(powerId),
+                  ).length;
                   return (
                     <div key={key}>
                       <p className="text-[10px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-2">
-                        {label} ({selected.length}/
-                        {progression.powerSlots[key]})
+                        {label} ({used}/{progression.powerSlots[key]}
+                        {granted > 0 && `, +${granted} from class`})
                       </p>
                       {selected.length === 0 ? (
                         <p className="text-sm italic text-stone-400 dark:text-stone-500">
