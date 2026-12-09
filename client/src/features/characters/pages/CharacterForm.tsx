@@ -80,6 +80,8 @@ export const CharacterForm = () => {
       // Characters saved before leveling existed have no claimedLevel/powerSlots
       setFormData({
         ...character,
+        // Classless characters saved before 2026-12-09 have no archetype
+        archetype: character.archetype ?? {},
         progression: { ...defaultProgression, ...character.progression },
       });
     }

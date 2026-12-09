@@ -87,8 +87,15 @@ Check items off as they land; delete ones that become irrelevant.
   - Drafts: public `GET /api/articles` and `/:id` return published articles only (a draft answers 404). New `GET /api/articles/manage` and `/manage/:id` (login + `content:edit`) include drafts. Editors see a Drafts section on `/articles`, the edit form and admin page load through `/manage`, and anyone with `content:edit` can publish. The list filters by one tag at a time.
   - Profile: a non-string text field answers 400 "Profile <field> must be text" instead of a 500.
   - Existing articles have no author reference or status, so they won't show anywhere public. They were mock data: delete them (decided 2026-12-05, no migration script).
-- [ ] **21. Server-side game rules.** `minLevel`, leveling rewards and slot limits are only checked in the client, and `requiredTraits` isn't checked anywhere.
+- [x] **21. Server-side game rules.** Done on `feat/character-rules` (2026-12-09). Before it, `minLevel` and slot limits were only checked in the client, and `requiredTraits` wasn't checked anywhere.
   - **Decided (2026-11-21):** validate a character save against its stored level: each power's `minLevel`, its `requiredTraits`, and power counts no higher than `powerSlots`. `level` and `powerSlots` stay editable; the server doesn't own progression yet.
+  - A `pre("validate")` hook in `character.model.js` checks each power's level, required traits, list (spells or traits) and the slot counts, and answers 400 naming the power. `updateCharacter` loads, sets and `save()`s so a PATCH can't skip it.
+  - **Decided (2026-12-09):** what a profession grants at claimed levels uses no slot: automatic grants, plus one option per class choice. Free picks and powers chosen in the Powers tab do. Automatic grants also skip the level and trait checks.
+  - **Decided (2026-12-09):** on update the rules run only when the powers, progression, mode or profession change, so a character that already breaks a rule can still be renamed.
+  - **Decided (2026-12-09):** the builder locks powers whose required traits are missing, and blocks deselecting a trait that another selected power needs.
+  - Powers deleted from the library are ignored by the checks, because the builder can't show them.
+  - Fixed along the way: classless characters lost their empty `archetype` on save, which crashed their detail and edit pages, and the detail page crashed on characters saved before leveling existed.
+  - Still not checked on the server: stat increases from leveling, and `minLevel` / `requiredTraits` on items.
 - [ ] **22. Database indexes and pagination.** Unique indexes already exist (content `name`, user `email`, the `RevokedToken` TTL).
   - [x] Add indexes on `Character.userId` and `ActivityLog.createdAt` (`chore/quick-wins`, 2026-11-27).
   - **Decided (2026-11-21):** paginate only the activity log (today a fixed `.limit(100)`) and possibly the user list. Content libraries stay unpaginated because the client filters them in memory.

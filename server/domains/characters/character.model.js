@@ -4,6 +4,8 @@ import {
   MAX_LEVEL,
   BASE_POWER_SLOTS,
 } from "../../shared/constants/constants.js";
+import Power from "../powers/power.model.js";
+import Profession from "../professions/profession.model.js";
 
 const characterSchema = new Schema(
   {
@@ -91,7 +93,129 @@ const characterSchema = new Schema(
       default: [],
     },
   },
-  { timestamps: true },
+  // minimize: false keeps empty sections. By default Mongoose drops them on
+  // save, and a classless character has an empty archetype, which the client
+  // reads.
+  { timestamps: true, minimize: false },
 );
+
+// Game rules for a character's powers (ROADMAP item 21). They live here, not in
+// the service, so create and update share one copy:
+// - each power is in the list for its kind (spells / traits)
+// - the character's level reaches the power's minLevel
+// - the character has every trait in the power's requiredTraits
+// - the powers in a list fit its powerSlots
+// What the profession grants at levels already claimed is free: it uses no
+// slot. Automatic grants also skip the level and trait checks, because the
+// profession itself decides when they arrive.
+// Runs only when the build changes, so a character that already breaks a rule
+// can still save a new name or current HP.
+// Rule errors carry status 400 so the error handler in app.js sends their
+// message (a plain Error would be a 500 "Something went wrong")
+characterSchema.pre("validate", async function () {
+  if (
+    !this.isNew &&
+    !this.isModified("powers") &&
+    !this.isModified("progression") &&
+    !this.isModified("mode") &&
+    !this.isModified("archetype")
+  ) {
+    return;
+  }
+
+  const spellIds = (this.powers?.spells ?? []).map(String);
+  const traitIds = (this.powers?.traits ?? []).map(String);
+  const ownedIds = [...spellIds, ...traitIds];
+  if (ownedIds.length === 0) return;
+
+  const level = this.progression?.level ?? 1;
+
+  // Powers deleted from the library aren't found, so they're ignored here: the
+  // builder can't show them, and the player couldn't remove them. populate()
+  // drops deleted required traits the same way.
+  const powers = await Power.find({ _id: { $in: ownedIds } })
+    .select("name kind requirements")
+    .populate("requirements.requiredTraits", "name")
+    .lean();
+  const powersById = new Map(powers.map((p) => [String(p._id), p]));
+
+  const autoIds = new Set();
+  const freeIds = new Set();
+  if (this.mode === "classed" && this.archetype?.profession) {
+    const profession = await Profession.findById(this.archetype.profession)
+      .select("levelRewards")
+      .lean();
+    // claimedLevel can't run ahead of level, or a level 1 character could
+    // claim level 10 grants
+    const claimedLevel = Math.min(this.progression?.claimedLevel ?? 0, level);
+    const grants = (profession?.levelRewards ?? [])
+      .filter((reward) => reward.level <= claimedLevel)
+      .flatMap((reward) => reward.grants ?? []);
+
+    for (const grant of grants) {
+      if (grant.type === "auto" && grant.trait) {
+        autoIds.add(String(grant.trait));
+        freeIds.add(String(grant.trait));
+      }
+    }
+    // A class choice makes one of its options free, not all of them
+    for (const grant of grants) {
+      if (grant.type !== "professionChoice") continue;
+      const chosen = (grant.options ?? [])
+        .map(String)
+        .find((id) => ownedIds.includes(id) && !freeIds.has(id));
+      if (chosen) freeIds.add(chosen);
+    }
+  }
+
+  for (const [group, kind, ids] of [
+    ["spells", "spell", spellIds],
+    ["traits", "trait", traitIds],
+  ]) {
+    let used = 0;
+    for (const id of ids) {
+      const power = powersById.get(id);
+      if (!power) continue;
+
+      if (power.kind !== kind) {
+        throw Object.assign(
+          new Error(`${power.name} is a ${power.kind}, so it can't go in ${group}`),
+          { status: 400 },
+        );
+      }
+
+      if (!freeIds.has(id)) used += 1;
+      if (autoIds.has(id)) continue;
+
+      const minLevel = power.requirements?.minLevel ?? 1;
+      if (minLevel > level) {
+        throw Object.assign(
+          new Error(`${power.name} requires level ${minLevel}`),
+          { status: 400 },
+        );
+      }
+
+      const missing = (power.requirements?.requiredTraits ?? []).filter(
+        (trait) => !traitIds.includes(String(trait._id)),
+      );
+      if (missing.length > 0) {
+        throw Object.assign(
+          new Error(
+            `${power.name} requires ${missing.map((t) => t.name).join(" and ")}`,
+          ),
+          { status: 400 },
+        );
+      }
+    }
+
+    const slots = this.progression?.powerSlots?.[group] ?? BASE_POWER_SLOTS;
+    if (used > slots) {
+      throw Object.assign(
+        new Error(`Too many ${group}: ${used} chosen for ${slots} slots`),
+        { status: 400 },
+      );
+    }
+  }
+});
 
 export default mongoose.model("Character", characterSchema);

@@ -64,6 +64,33 @@ export const CharacterProgression = ({
   });
 
   const owned = [...powers.spells, ...powers.traits];
+
+  // What the class granted at claimed levels uses no slot: automatic grants,
+  // plus one option per class choice. Same rule as character.model.js.
+  const claimedGrants = track
+    .filter((r) => r.level <= Math.min(claimedLevel, level))
+    .flatMap((r) => r.grants ?? []);
+  const freeIds = new Set<string>();
+  claimedGrants.forEach((g) => {
+    if (g.type === "auto" && g.trait) freeIds.add(g.trait);
+  });
+  claimedGrants.forEach((g) => {
+    if (g.type !== "professionChoice") return;
+    const chosen = g.options?.find(
+      (id) => owned.includes(id) && !freeIds.has(id),
+    );
+    if (chosen) freeIds.add(chosen);
+  });
+  // Powers deleted from the library don't count, as on the server
+  const slotted = {
+    spells: powers.spells.filter(
+      (id) => !freeIds.has(id) && allPowers.some((p) => p._id === id),
+    ),
+    traits: powers.traits.filter(
+      (id) => !freeIds.has(id) && allPowers.some((p) => p._id === id),
+    ),
+  };
+
   const autoIds = grants
     .filter((g) => g.type === "auto" && g.trait)
     .map((g) => g.trait as string);
@@ -87,12 +114,25 @@ export const CharacterProgression = ({
         if (!p._id || !group) return false;
         if (owned.includes(p._id) || otherIds.includes(p._id)) return false;
         if ((p.requirements?.minLevel ?? 1) > nextLevel) return false;
+        // Every required trait must be owned or granted at this level. One
+        // deleted from the library is ignored, as on the server.
+        const missingTrait = (p.requirements?.requiredTraits ?? []).some(
+          (id) =>
+            !powers.traits.includes(id) &&
+            !autoIds.includes(id) &&
+            allPowers.some((o) => o._id === id),
+        );
+        if (missingTrait) return false;
+        // Class choices are free; only free picks need an open slot
+        if (grant.type === "professionChoice") return true;
         const used =
-          powers[group].length +
-          otherIds.filter(
-            (id) =>
+          slotted[group].length +
+          Object.entries(picks).filter(
+            ([i, id]) =>
+              Number(i) !== index &&
+              grants[Number(i)]?.type === "playerChoice" &&
               KIND_TO_GROUP[allPowers.find((o) => o._id === id)?.kind ?? ""] ===
-              group,
+                group,
           ).length;
         return used < slotsAfter[group];
       });
@@ -237,7 +277,8 @@ export const CharacterProgression = ({
       {/* Slot meters */}
       <div className="flex flex-col gap-1 mt-3">
         {(Object.keys(GROUP_LABELS) as PowerGroup[]).map((group) => {
-          const used = powers[group].length;
+          const used = slotted[group].length;
+          const granted = powers[group].filter((id) => freeIds.has(id)).length;
           const cap = powerSlots[group];
           return (
             <div key={group} className="flex items-center gap-2">
@@ -263,6 +304,14 @@ export const CharacterProgression = ({
               >
                 {used}/{cap}
               </span>
+              {granted > 0 && (
+                <span
+                  title="Granted by your class; uses no slots"
+                  className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400"
+                >
+                  +{granted} class
+                </span>
+              )}
             </div>
           );
         })}
