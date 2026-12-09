@@ -13,6 +13,7 @@ import {
   deleteUser,
   updateUserRole,
   updateMyProfile,
+  changeMyPassword,
 } from "./user.controller.js";
 
 // Anyone can sign up, up to 5 new accounts per IP per hour (ROADMAP item 4).
@@ -40,11 +41,40 @@ const signupLimiter = rateLimit({
   },
 });
 
+// 5 failed password changes per account per 15 minutes, so a stolen session
+// can't be used to guess the password (ROADMAP item 15). Runs after
+// checkAuthenticated, which sets req.user. Successful changes don't count
+const passwordChangeLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  skipSuccessfulRequests: true,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  keyGenerator: (req) => String(req.user._id),
+  validate: { xForwardedForHeader: false },
+  message: (req) => {
+    const minutes = Math.max(
+      1,
+      Math.ceil((req.rateLimit.resetTime - Date.now()) / 60000),
+    );
+    return {
+      error: `Too many failed attempts. Try again in ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+      retryAfterMinutes: minutes,
+    };
+  },
+});
+
 router.post("/register", signupLimiter, createUser);
 
 // Any logged-in user (every role, including guest) edits their own profile.
 // Declared before the "/:id" routes so "me" is never read as an id
 router.patch("/me/profile", checkAuthenticated, updateMyProfile);
+router.patch(
+  "/me/password",
+  checkAuthenticated,
+  passwordChangeLimiter,
+  changeMyPassword,
+);
 
 // Everything below is user management and admin-only
 router.get("/", checkAuthenticated, checkAuthorization("users:manage"), getAllUsers);

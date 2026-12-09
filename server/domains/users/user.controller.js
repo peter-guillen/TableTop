@@ -119,6 +119,31 @@ const updateMyProfile = async (req, res, next) => {
   }
 };
 
+const changeMyPassword = async (req, res, next) => {
+  try {
+    const user = await userService.changeMyPassword(req.user._id, req.body);
+    if (!user) {
+      return res.status(404).json({ error: "User Not Found!" });
+    }
+    // Every older token just stopped working, including this browser's. A new
+    // one keeps this device logged in. Same cookie settings as loginUser in
+    // auth.controller.js
+    const token = generateToken(user);
+    const isProduction = process.env.NODE_ENV === "production";
+    res
+      .cookie("token", token, {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: "lax",
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+      })
+      .status(200)
+      .json({ success: true });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export {
   getAllUsers,
   getUserById,
@@ -126,4 +151,5 @@ export {
   deleteUser,
   updateUserRole,
   updateMyProfile,
+  changeMyPassword,
 };

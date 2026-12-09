@@ -71,7 +71,10 @@ Check items off as they land; delete ones that become irrelevant.
   - [x] Only a 401 from `/me` (or no answer yet) means logged out (`fix/protected-route-errors`, 2026-11-28). A 5xx, a network failure or an unreadable reply shows "We couldn't reach the server to check your login." with a Try again button (**decided 2026-11-28**). A user already loaded stays on the page when a background refetch fails.
   - [x] It no longer remounts the page on background refetches: it shows the spinner only while there's no user yet (done with item 29, which refetches the current user more often).
 - [x] **14. Expired sessions.** Fixed by item 29: a 401 on any request while a user is cached clears the whole cache, so the current user and private data are dropped and `ProtectedRoute` sends the visitor to `/login`.
-- [ ] **15. Password change.** Bump `tokenVersion` to log out the user's other devices.
+- [x] **15. Password change.** Done on `feat/password-change` (2026-12-09). `PATCH /api/users/me/password` checks the current password, saves the new one (8 to 128 characters) and raises `tokenVersion`, which logs out every other device. This browser gets a fresh cookie and stays logged in.
+  - **Decided (2026-12-09):** the form is a separate card on `/profile` and asks for the new password twice, because there's no password reset yet (item 17).
+  - **Decided (2026-12-09):** the demo account is refused by its email (403), since its password is public. Item 16 has to update `demo@rpg.com` in `user.service.js` and `ChangePasswordCard.tsx` too.
+  - 5 failed tries per account per 15 minutes. A wrong current password answers 400, because the client reads a 401 as an ended session.
 - [ ] **16. Move the demo account off `rpg.com`**, a real domain someone else owns. Do this before any emails go out.
 - [ ] **17. Password reset and email verification.** These need an email service.
 

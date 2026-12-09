@@ -148,6 +148,58 @@ const updateMyProfile = async (userId, profileData) => {
     .lean();
 };
 
+// Any logged-in user changes their own password. Raising tokenVersion ends
+// every session, so the controller gives this browser a new token. Not logged,
+// like profile edits
+const changeMyPassword = async (userId, passwordData) => {
+  const { currentPassword, newPassword } = passwordData ?? {};
+  if (typeof currentPassword !== "string" || typeof newPassword !== "string") {
+    throw Object.assign(
+      new Error("Current and new passwords are required"),
+      { status: 400 },
+    );
+  }
+  // Same limits as signup (createUser above)
+  if (newPassword.length < 8) {
+    throw Object.assign(
+      new Error("Password must be at least 8 characters"),
+      { status: 400 },
+    );
+  }
+  if (newPassword.length > 128) {
+    throw Object.assign(
+      new Error("Password must be at most 128 characters"),
+      { status: 400 },
+    );
+  }
+
+  const user = await User.findById(userId);
+  if (!user) return null;
+
+  // The demo password is public, so anyone could change it and lock every
+  // other visitor out of "Try the demo"
+  if (user.email === "demo@rpg.com") {
+    throw Object.assign(
+      new Error("The demo account's password can't be changed"),
+      { status: 403 },
+    );
+  }
+
+  // 400, not 401: the client reads any 401 as "your session ended" and would
+  // log the user out over a typo
+  if (!(await user.comparePassword(currentPassword))) {
+    throw Object.assign(new Error("Current password is incorrect"), {
+      status: 400,
+    });
+  }
+
+  // save() so the pre("save") hook hashes the password
+  user.password = newPassword;
+  user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+  await user.save();
+  return user;
+};
+
 export {
   getAllUsers,
   getUserById,
@@ -155,4 +207,5 @@ export {
   updateUserRole,
   deleteUser,
   updateMyProfile,
+  changeMyPassword,
 };
