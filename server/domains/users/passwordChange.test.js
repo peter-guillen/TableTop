@@ -168,7 +168,7 @@ describe("PATCH /api/users/me/password", () => {
   });
 
   it("refuses the demo account, even with the right password", async () => {
-    stored.email = "demo@rpg.com";
+    stored.email = "demo@rpghub.example";
 
     const res = await change({
       currentPassword: "old-password",
