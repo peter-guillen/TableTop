@@ -14,7 +14,7 @@ Check items off as they land; delete ones that become irrelevant.
 | Client type errors / lint / tests | 16 / broken / 0 | 0 / clean / 0 |
 | Client JS files | 16 | 0 |
 | Vulnerable packages (`npm audit`, server / client) | 15 / 15 | 2 / 2, all moderate (item 7) |
-| Client bundle | 657 KB, one file | 648 KB, one file |
+| Client bundle | 657 KB, one file | 648 KB, one file (item 25: 384 KB first, the rest on demand) |
 
 ## 1. Stop the bleeding: live site safe and accurate
 
@@ -116,7 +116,11 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] **24. Client tests.** Vitest + React Testing Library, plus Playwright flows for signup, building a character and an admin edit.
   - [x] Vitest + React Testing Library, and a CI step (2026-12-09). 27 tests: `ProtectedRoute` (login, permission, outage and ended-session cases), `Login` (return page, error messages, demo account), and the builder's slot, level, trait and class-grant rules (`PowersTab`, `CharacterProgression`).
   - [x] Playwright flows in the new `e2e/` folder, with their own CI job (2026-12-09). 5 tests: signup with logout and login, a taken email, building and leveling a character, an admin renaming a power (and the activity log entry), and a regular user being refused. They use a small fixed set of game records, not the seeds. They also found that the account menu button had no accessible name (fixed).
-- [ ] **25. Client resilience.** Route error boundaries, plus code splitting to shrink the 648 KB bundle. Error states can use `ErrorMessage` from item 31.
+- [x] **25. Client resilience.** Done on `feat/client-resilience` (2026-12-09).
+  - Crash page: a page that breaks shows `CrashPage` ("Critical Fail", in the style of the 404 page) with the navigation bar still working. It replaced the router's developer error screen.
+  - Code splitting: the 12 section pages load on demand. The first download went from 689 KB to 384 KB (185 to 122 KB compressed). A thin bar shows when a page takes more than 0.2 s to load.
+  - **Decided (2026-12-09):** a tab left open across a deploy reloads itself once when a page file is gone, then shows the crash page if that didn't help.
+  - Power, item, article and character details now tell a missing record (404 page) from a server failure (error message), like the other three.
 - [ ] **26. Local setup.** Docker Compose, an `npm run seed` script, and a guard that stops seeds from running against production.
 - [ ] **27. Rename the `test` database.** (You're handling this.)
 - [x] **28. Service layer for the older domains.** Articles, backgrounds, professions, species, characters, users and auth have no service. Move each one to the pattern in `domains/powers/`: the service owns the Mongoose calls and calls `logAction` on every write. Write each service out in full, with no generic CRUD service. Kept separate from item 2 so the crash fixes ship first.

@@ -1,6 +1,8 @@
 import { Link, useNavigate, useParams } from "react-router";
 import { LuArrowLeft, LuPen, LuTrash2, LuSparkles } from "react-icons/lu";
 
+import { NotFound } from "../../../app/pages/NotFound.tsx";
+import { ErrorMessage } from "../../../shared/components/ErrorMessage.tsx";
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner";
 import {
   useDeleteCharacterMutation,
@@ -60,6 +62,7 @@ export const CharacterDetails = () => {
     data: character,
     isLoading,
     isError,
+    error,
   } = useGetCharacterByIdQuery(id ?? "", { skip: !id });
   const { data: constants } = useGetConstantsQuery();
   const { data: species = [] } = useGetAllSpeciesQuery();
@@ -71,20 +74,11 @@ export const CharacterDetails = () => {
     useDeleteCharacterMutation();
 
   if (isLoading) return <LoadingSpinner />;
-
-  if (isError || !character) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-stone-50 dark:bg-stone-950 text-stone-500 dark:text-stone-300">
-        <p>Character not found.</p>
-        <Link
-          to="/characters"
-          className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
-        >
-          Back to Characters
-        </Link>
-      </div>
-    );
-  }
+  // The server answers 404 for a character that doesn't exist, someone else's,
+  // or a malformed id. Anything else (server down, network) is a real failure.
+  const isNotFound = error && "status" in error && error.status === 404;
+  if (isNotFound || (!isError && !character)) return <NotFound />;
+  if (isError || !character) return <ErrorMessage />;
 
   const handleDelete = async () => {
     if (

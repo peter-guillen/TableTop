@@ -16,12 +16,18 @@ import {
 } from "react-icons/lu";
 import { useGetAllConditionsQuery } from "../../conditions/api/conditionApi.ts";
 import { useGetPowerByIdQuery } from "../api/powerApi";
+import { NotFound } from "../../../app/pages/NotFound.tsx";
 import { ErrorMessage } from "../../../shared/components/ErrorMessage.tsx";
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner.tsx";
 
 export function PowerDetails() {
   const { id } = useParams<{ id: string }>();
-  const { data: power, isLoading, isError } = useGetPowerByIdQuery(id!);
+  const {
+    data: power,
+    isLoading,
+    isError,
+    error,
+  } = useGetPowerByIdQuery(id!);
   const { data: conditions = [] } = useGetAllConditionsQuery();
   const conditionsById = Object.fromEntries(conditions.map((c) => [c._id, c]));
 
@@ -31,15 +37,11 @@ export function PowerDetails() {
   const handleReturn = () => navigate(-1);
 
   if (isLoading) return <LoadingSpinner />;
-  if (isError) return <ErrorMessage />;
-
-  if (!power) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-stone-500 dark:text-stone-300">
-        <p>Power not found or still loading...</p>
-      </div>
-    );
-  }
+  // The server answers 404 for a power that doesn't exist or a malformed
+  // id. Anything else (server down, network) is a real failure.
+  const isNotFound = error && "status" in error && error.status === 404;
+  if (isNotFound || (!isError && !power)) return <NotFound />;
+  if (isError || !power) return <ErrorMessage />;
 
   const isSpell = power.kind === "spell" && power.school;
 

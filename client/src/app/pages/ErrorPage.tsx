@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router";
-import { LuArrowLeft, LuHouse } from "react-icons/lu";
+import { LuArrowLeft, LuHouse, LuRotateCw } from "react-icons/lu";
 import {
   card,
   ink,
@@ -12,16 +12,18 @@ import {
 } from "../../shared/styles/theme.ts";
 
 interface ErrorPageProps {
-  code: string;
+  code?: string;
   title: string;
   subtitle: string;
   message: string;
   location: string;
   icon: React.ElementType;
   locationIcon: React.ElementType;
+  // Shows "Reload Page" in place of "Go Back"
+  onReload?: () => void;
 }
 
-// Shared layout for the 404 and 403 pages
+// Shared layout for the 404, 403 and crash pages
 export function ErrorPage({
   code,
   title,
@@ -30,6 +32,7 @@ export function ErrorPage({
   location,
   icon: Icon,
   locationIcon: LocationIcon,
+  onReload,
 }: ErrorPageProps) {
   const navigate = useNavigate();
 
@@ -45,11 +48,13 @@ export function ErrorPage({
         </div>
 
         <div className="mb-8">
-          <p
-            className={`mb-2 font-mono text-7xl font-extrabold tracking-tight md:text-8xl ${inkPrimary}`}
-          >
-            {code}
-          </p>
+          {code && (
+            <p
+              className={`mb-2 font-mono text-7xl font-extrabold tracking-tight md:text-8xl ${inkPrimary}`}
+            >
+              {code}
+            </p>
+          )}
           <h1 className={`mb-2 text-3xl font-bold ${ink}`}>{title}</h1>
           <p className={`text-xl ${inkMuted}`}>{subtitle}</p>
         </div>
@@ -69,14 +74,25 @@ export function ErrorPage({
             <LuHouse size={20} aria-hidden="true" />
             Return Home
           </Link>
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className={`${secondaryButton} px-8 py-4`}
-          >
-            <LuArrowLeft size={20} aria-hidden="true" />
-            Go Back
-          </button>
+          {onReload ? (
+            <button
+              type="button"
+              onClick={onReload}
+              className={`${secondaryButton} px-8 py-4`}
+            >
+              <LuRotateCw size={20} aria-hidden="true" />
+              Reload Page
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className={`${secondaryButton} px-8 py-4`}
+            >
+              <LuArrowLeft size={20} aria-hidden="true" />
+              Go Back
+            </button>
+          )}
         </div>
       </div>
     </div>

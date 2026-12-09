@@ -18,7 +18,7 @@ Verify changes with `npm test`, `npm run lint` and `npm run build` (which type-c
 
 ## Tests
 
-- Test files sit next to the code they test (`PowersTab.test.tsx`). So far they cover `ProtectedRoute`, `Login`, and the character builder's `PowersTab` and `CharacterProgression`. The browser flows (signup, building a character, an admin edit) are in [`e2e/`](../e2e/README.md): run them when you change one of those pages, and update them when a label they click changes. Other UI changes still need a check in the browser.
+- Test files sit next to the code they test (`PowersTab.test.tsx`). So far they cover `ProtectedRoute`, `Login`, `CrashPage`, and the character builder's `PowersTab` and `CharacterProgression`. The browser flows (signup, building a character, an admin edit, crashes and missing records) are in [`e2e/`](../e2e/README.md): run them when you change one of those pages, and update them when a label they click changes. Other UI changes still need a check in the browser.
 - Each file stubs `fetch` itself with `vi.stubGlobal` and renders with the real `store`, so RTK Query and the 401 handling in `baseApi.ts` run for real. After each test: `cleanup()`, reset the API state, `vi.unstubAllGlobals()`.
 - Import `RouterProvider` from `react-router` in tests, not `react-router/dom`: under Node the second one loads another copy of the router.
 
@@ -31,13 +31,15 @@ Verify changes with `npm test`, `npm run lint` and `npm run build` (which type-c
 ## Structure
 
 - `src/app/` holds the router (`App.tsx`, `createBrowserRouter`), layouts, top-level pages, the theme context, and `store.ts`.
+- **Section pages load on demand.** In `App.tsx`, only home, login, signup and the error pages are imported at the top. Every other route has a `lazy` function that imports its page, so a new section needs one too. A normal `import` of that page anywhere in the first download puts all its code back in it.
+- A page that throws, or whose code can't be fetched, shows `CrashPage` under the navigation bar. After a deploy, an old tab reloads itself once to get the new files (see the comments in `CrashPage.tsx`).
 - `src/features/<domain>/` holds:
   - `api/`: the domain's endpoints, added to the one base API with `baseApi.injectEndpoints`
   - `pages/`: `<X>Page`, `<X>Details`, `<X>Form`
   - `components/`: form sections (`<X>BasicInfoSection`, ...), `<X>List`, `<X>Preview`
   - `<x>Types.ts` and `<x>Defaults.ts`
 - `src/shared/` holds the base API (`shared/api/baseApi.ts`), constants API, the theme, and the shared presentational components in `shared/components/`. Don't add to it without asking (see primary rule 2).
-- **Use the shared components instead of writing these by hand:** `LoadingSpinner` and `ErrorMessage` (optional `message`) for a page or list that's loading or failed, `EmptyState` for "nothing here", and in list pages `SearchInput`, `FilterDropdown` (the Filter button, count badge, Clear and popover) and `FilterCheckboxGroup` (one titled list of checkboxes). They only render. The list keeps its own filter state, the options to show and the filtering logic. A missing record still shows `NotFound`. There is no shared list, form or detail component: those stay written out per domain.
+- **Use the shared components instead of writing these by hand:** `LoadingSpinner` and `ErrorMessage` (optional `message`) for a page or list that's loading or failed, `EmptyState` for "nothing here", and in list pages `SearchInput`, `FilterDropdown` (the Filter button, count badge, Clear and popover) and `FilterCheckboxGroup` (one titled list of checkboxes). They only render. The list keeps its own filter state, the options to show and the filtering logic. On a details page, a 404 from the server shows `NotFound` and any other failure shows `ErrorMessage`. There is no shared list, form or detail component: those stay written out per domain.
 
 ## State
 
