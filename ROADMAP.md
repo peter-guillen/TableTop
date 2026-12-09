@@ -113,9 +113,9 @@ Check items off as they land; delete ones that become irrelevant.
   - JSON-lines logging through `console`, with no dependency: one line per request (method, path without query, status, ms; no IPs, bodies or cookies) plus startup, shutdown, DB and error events (**decided 2026-11-28**).
   - SIGTERM/SIGINT: stop accepting connections, let requests in flight finish, close MongoDB, exit 0 (forced exit after 10 s).
   - Exits with code 1 when the first DB connection fails.
-- [ ] **24. Client tests.** Vitest + React Testing Library, plus Playwright flows for signup, building a character and an admin edit.
+- [x] **24. Client tests.** Vitest + React Testing Library, plus Playwright flows for signup, building a character and an admin edit.
   - [x] Vitest + React Testing Library, and a CI step (2026-12-09). 27 tests: `ProtectedRoute` (login, permission, outage and ended-session cases), `Login` (return page, error messages, demo account), and the builder's slot, level, trait and class-grant rules (`PowersTab`, `CharacterProgression`).
-  - [ ] Playwright flows for signup, building a character and an admin edit. The throwaway browser scripts used to check earlier items are kept outside the repo as a reference.
+  - [x] Playwright flows in the new `e2e/` folder, with their own CI job (2026-12-09). 5 tests: signup with logout and login, a taken email, building and leveling a character, an admin renaming a power (and the activity log entry), and a regular user being refused. They use a small fixed set of game records, not the seeds. They also found that the account menu button had no accessible name (fixed).
 - [ ] **25. Client resilience.** Route error boundaries, plus code splitting to shrink the 648 KB bundle. Error states can use `ErrorMessage` from item 31.
 - [ ] **26. Local setup.** Docker Compose, an `npm run seed` script, and a guard that stops seeds from running against production.
 - [ ] **27. Rename the `test` database.** (You're handling this.)

@@ -21,7 +21,7 @@ Most "TTRPG database" projects stop at models and endpoints. RPGHub is built aro
 **Frontend:** React + Vite, TypeScript, Redux Toolkit / RTK Query, Tailwind CSS
 **Backend:** Node.js + Express (JavaScript, ES modules), MongoDB + Mongoose, Domain-Driven Design architecture
 **Auth:** JWT with session cookies
-**Testing:** Vitest (backend unit/integration tests for services, controllers, and middleware), plus React Testing Library on the client (route guards, login, character builder rules)
+**Testing:** Vitest (backend unit/integration tests for services, controllers, and middleware), plus React Testing Library on the client (route guards, login, character builder rules) and Playwright browser tests for the main flows
 **Deployment:** MongoDB Atlas · Netlify (frontend) · Railway (backend)
 
 ## Features
@@ -49,6 +49,8 @@ client/
     │       ├── api/       # RTK Query endpoints
     │       └── pages/
     └── shared/
+
+e2e/                       # Playwright browser tests for both together
 ```
 
 ## Getting Started
@@ -110,7 +112,13 @@ npm test
 
 # client/
 npm test
+
+# e2e/ (browser tests: needs MongoDB running locally and Chrome installed)
+npm install
+npm test
 ```
+
+The browser tests start their own server and client and use their own database, `rpghub_e2e`. See [e2e/README.md](e2e/README.md).
 
 ## API Overview
 
