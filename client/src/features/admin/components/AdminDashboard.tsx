@@ -57,10 +57,11 @@ export function AdminDashboard({
   sectionConfig,
   canManageUsers,
 }: AdminDashboardProps) {
-  const { data: logs = [], isError: logsError } = useGetActivityQuery(
-    undefined,
+  const { data: activity, isError: logsError } = useGetActivityQuery(
+    { page: 1, limit: 10 },
     { refetchOnMountOrArgChange: true },
   );
+  const logs = activity?.logs ?? [];
 
   const users = sectionConfig.users.data;
   const articles = sectionConfig.articles.data;
@@ -204,13 +205,16 @@ export function AdminDashboard({
             <p className={`text-sm ${inkSubtle}`}>No activity yet.</p>
           ) : (
             <ul className={`divide-y ${line}`}>
-              {logs.slice(0, 10).map((log) => (
+              {logs.map((log) => (
                 <li
                   key={log._id}
                   className="flex flex-col gap-1 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
                   <div className="min-w-0 break-words">
-                    <p className="text-sm font-medium">{log.action}</p>
+                    <p className="text-sm font-medium">
+                      {log.action}
+                      {log.name && `: ${log.name}`}
+                    </p>
                     <p className={`text-xs ${inkSubtle}`}>
                       by {log.userId?.username ?? "Deleted user"}
                     </p>

@@ -102,9 +102,12 @@ Check items off as they land; delete ones that become irrelevant.
   - Powers deleted from the library are ignored by the checks, because the builder can't show them.
   - Fixed along the way: classless characters lost their empty `archetype` on save, which crashed their detail and edit pages, and the detail page crashed on characters saved before leveling existed.
   - Still not checked on the server: stat increases from leveling, and `minLevel` / `requiredTraits` on items.
-- [ ] **22. Database indexes and pagination.** Unique indexes already exist (content `name`, user `email`, the `RevokedToken` TTL).
+- [x] **22. Database indexes and pagination.** Unique indexes already exist (content `name`, user `email`, the `RevokedToken` TTL).
   - [x] Add indexes on `Character.userId` and `ActivityLog.createdAt` (`chore/quick-wins`, 2026-11-27).
   - **Decided (2026-11-21):** paginate only the activity log (today a fixed `.limit(100)`) and possibly the user list. Content libraries stay unpaginated because the client filters them in memory.
+  - [x] Activity log pages (`feat/activity-pagination`, 2026-12-09). `GET /api/activity?page=&limit=` answers `{ logs, page, totalPages, total }` (25 per page, 100 at most). A new Activity tab in the admin page shows the full log with Previous/Next; the dashboard card keeps the 10 newest.
+  - **Decided (2026-12-09):** each entry shows the record's name ("Updated Power: Fireball"). The response no longer carries the actor's email or the before/after copies of the record.
+  - **Decided (2026-12-09):** the user list stays unpaginated. The Users tab searches it in the browser and the dashboard counts roles from it; revisit at many hundreds of accounts.
 - [x] **23. Operations.** Done with item 6 on `feat/startup-and-ops` (2026-11-28).
   - `GET /api/health`: public; 200 when MongoDB is connected, 503 otherwise (**decided 2026-11-28**). Pointing Railway's healthcheck at it is a setting for you to change.
   - JSON-lines logging through `console`, with no dependency: one line per request (method, path without query, status, ms; no IPs, bodies or cookies) plus startup, shutdown, DB and error events (**decided 2026-11-28**).
