@@ -20,6 +20,16 @@ jobs:
   server:
     name: Server tests
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: server
@@ -31,9 +41,12 @@ jobs:
           cache: npm
           cache-dependency-path: server/package-lock.json
       - run: npm ci
-      # Tests replace every database call, so no MongoDB is needed
+      # These replace every database call
       - name: Test
         run: npm test
+      # These use the MongoDB service above
+      - name: Test against a real database
+        run: npm run test:db
 
   client:
     name: Client type check, lint, tests and build

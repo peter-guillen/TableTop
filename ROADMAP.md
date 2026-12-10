@@ -82,10 +82,11 @@ Check items off as they land; delete ones that become irrelevant.
 
 ## 3. Engineering signals: tests, hardening, operations
 
-- [ ] **18. Server tests.**
-  - Add controller tests for articles, backgrounds, professions and species, each together with its item 28 move rather than before. Users got controller tests in PR #22.
-  - Branch coverage is 56% (from 29%). Keep raising it.
-  - Add tests against a real database, for example `mongodb-memory-server`.
+- [ ] **18. Server tests.** Only characters are left.
+  - [x] Tests against a real database (`feat/server-db-tests`, 2026-12-09): `npm run test:db`, 50 tests, also in CI. The real app with a local MongoDB (`rpghub_test`), not `mongodb-memory-server`, to match the browser tests. They cover signup, login, logout, password changes and role changes; create, read, edit, delete and permissions for all seven content types; paging in the activity log; and the indexes. Four bugs planted to try them out were missed by the unit tests: case-sensitive usernames, duplicate names, editors deleting content, and no expiry on logged-out tokens.
+  - [x] Content reads answer 500 without the database's message (`domains/readFailures.test.js`).
+  - [ ] Characters in `test:db`, once the character stats change (PR #51) is merged.
+  - Branch coverage of the unit tests is 78% (from 29%).
 - [x] **19. helmet.** Security headers, which also removes the `x-powered-by: Express` header. Done on `chore/quick-wins` (2026-11-27), with a test in `app.test.js`.
 - [x] **20. Schema validation for content bodies.** Done on `feat/content-validation` (2026-12-05).
   - Professions: a `pre("validate")` hook enforces the grant rules (auto needs a trait and no options, professionChoice needs 2+ options and no trait, playerChoice has neither) and answers 400 with the level in the message. `updateProfession` loads, sets and `save()`s like powers and items (item 38), so a PATCH can't skip them. The client form still blocks bad grants first.
