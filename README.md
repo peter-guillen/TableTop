@@ -6,13 +6,19 @@ A full-stack TTRPG companion application for browsing, managing, and building ar
 
 **Live app:** https://rpgtabletop.netlify.app/
 
+![The character builder: a level 3 Elf Wizard choosing spells, with stats, gear and level progress alongside](docs/images/character-builder.png)
+
+| Character sheet | Powers library | Admin dashboard |
+| --- | --- | --- |
+| ![A finished character with powers and stats](docs/images/character-sheet.png) | ![The searchable list of powers](docs/images/powers.png) | ![Content totals, recent activity and users by role](docs/images/admin.png) |
+
 ## Why this project is more than a CRUD app
 
 Most "TTRPG database" projects stop at models and endpoints. RPGHub is built around the actual design problems that show up once a domain gets complex:
 
 - **Domain-Driven Design backend.** The server was migrated from a flat MVC structure to a DDD architecture once the project grew to 11 domains, with clear separation between domain logic and infrastructure concerns.
 - **Deliberate schema modeling, not just Mongoose defaults.** The `Power` schema separates effects into three independent arrays (`healthEffects`, `statModifiers`, `conditions`) rather than one generic "effect" blob — `statModifiers` unifies buffs and debuffs through signed values instead of duplicating logic, and `Condition` was graduated from an embedded blob into its own referenced domain model once it needed independent lifecycle and reuse across powers.
-- **Embedded vs. referenced, decided per case.** Document relationships (snapshot vs. live-reference, embed vs. reference) are chosen deliberately based on whether data needs to move with its parent or stay live and shared — not defaulted to whichever Mongoose pattern is easiest to write.
+- **Embedded vs. referenced, decided per case.** Document relationships (snapshot vs. live-reference, embed vs. reference) are chosen deliberately based on whether data needs to move with its parent or stay live and shared — not defaulted to whichever Mongoose pattern is easiest to write. The reasoning and the costs are in [docs/SCHEMA_DECISIONS.md](docs/SCHEMA_DECISIONS.md).
 - **State architecture matches the data's shape.** Server data goes through RTK Query: one base API holds the shared setup (credentials, cache tags, 401 handling), and each domain injects its own endpoints. Everything else is local `useState`. There are no hand-written Redux slices, because no state needed one.
 - **Shared constants without a shared codebase.** Because frontend and backend deploy independently (Netlify + Railway), backend constants are exposed through a dedicated `/api/constants` RTK Query endpoint instead of being duplicated or fragile-imported across the split deployment.
 
@@ -31,6 +37,36 @@ Most "TTRPG database" projects stop at models and endpoints. RPGHub is built aro
 - **Character Builder** — composes data across multiple library domains into a single character state
 - **JWT Authentication** — session-cookie-based auth persistence
 - **Dark/Light Theme** — persisted via cookies
+
+## Architecture
+
+```mermaid
+flowchart LR
+    browser["Browser<br/>React + RTK Query"]
+
+    subgraph netlify["Netlify"]
+        static["Built client files"]
+        proxy["/api proxy"]
+    end
+
+    subgraph railway["Railway: Express"]
+        routes["Routes<br/>login, permission and id checks"]
+        controllers["Controllers<br/>HTTP status codes"]
+        services["Services<br/>one per domain"]
+        models["Mongoose models<br/>validation and game rules"]
+        routes --> controllers --> services --> models
+    end
+
+    db[("MongoDB Atlas")]
+
+    browser -- "pages" --> static
+    browser -- "/api calls + auth cookie" --> proxy
+    proxy -- "signed request" --> routes
+    models --> db
+```
+
+- **The browser only talks to Netlify.** Netlify passes `/api` calls on to Railway, so the auth cookie stays first-party (iOS Safari blocks third-party cookies).
+- **Each domain has its own routes, controller, service and model**, from powers and items to characters and users. The services record every change to content and characters in an activity log.
 
 ## Project Structure
 
@@ -184,7 +220,7 @@ _(Items, species, backgrounds, professions, and conditions follow the same patte
 
 ## Development Status
 
-Live and in active development. Core CRUD, auth, and admin tooling are complete and deployed. Current focus: hardening (rate limiting, CI, server-side validation; see [ROADMAP.md](ROADMAP.md)) and the character builder.
+Live and in active development. The library, auth, admin tooling and character builder are deployed, with rate limiting, server-side validation and CI in place. Next is password reset by email, then a live character tracker and character sharing. See [ROADMAP.md](ROADMAP.md).
 
 ## Contributing
 
