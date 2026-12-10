@@ -66,6 +66,15 @@ const router = createBrowserRouter(
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route
+            path="/reset-password"
+            lazy={async () => {
+              const { ResetPassword } = await import(
+                "./pages/ResetPassword.tsx"
+              );
+              return { Component: ResetPassword };
+            }}
+          />
+          <Route
             path="/about"
             lazy={async () => {
               const { About } = await import("./pages/About.tsx");

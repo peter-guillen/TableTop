@@ -14,6 +14,8 @@ import {
   updateUserRole,
   updateMyProfile,
   changeMyPassword,
+  createPasswordReset,
+  resetPassword,
 } from "./user.controller.js";
 
 // Anyone can sign up, up to 5 new accounts per IP per hour (ROADMAP item 4).
@@ -64,7 +66,32 @@ const passwordChangeLimiter = rateLimit({
   },
 });
 
+// 20 failed tries per IP per 15 minutes on reset links (ROADMAP item 42). The
+// tokens are far too long to guess; this only limits the load from trying
+const passwordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  skipSuccessfulRequests: true,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  keyGenerator: clientIpKey,
+  validate: { xForwardedForHeader: false },
+  message: (req) => {
+    const minutes = Math.max(
+      1,
+      Math.ceil((req.rateLimit.resetTime - Date.now()) / 60000),
+    );
+    return {
+      error: `Too many failed attempts. Try again in ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+      retryAfterMinutes: minutes,
+    };
+  },
+});
+
 router.post("/register", signupLimiter, createUser);
+
+// Public: whoever has the link is logged out
+router.post("/password-reset", passwordResetLimiter, resetPassword);
 
 // Any logged-in user (every role, including guest) edits their own profile.
 // Declared before the "/:id" routes so "me" is never read as an id
@@ -91,6 +118,13 @@ router.patch(
   checkAuthorization("users:manage"),
   validateObjectId,
   updateUserRole,
+);
+router.post(
+  "/:id/password-reset",
+  checkAuthenticated,
+  checkAuthorization("users:manage"),
+  validateObjectId,
+  createPasswordReset,
 );
 router.delete(
   "/:id",

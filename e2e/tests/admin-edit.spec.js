@@ -60,9 +60,10 @@ test("a regular user can't open the editor or save an edit", async ({
   expect(response.status()).toBe(403);
 });
 
-test("deleting a user asks first, and deletes their characters", async ({
+test("an admin sends a reset link, then deletes the account", async ({
   page,
   playwright,
+  browser,
 }) => {
   // A second browser session for the user being deleted. The name is new each
   // time, so a retry can sign up again
@@ -90,6 +91,52 @@ test("deleting a user asks first, and deletes their characters", async ({
   await page.getByRole("button", { name: "Users", exact: true }).click();
   const row = page.getByRole("row", { name: new RegExp(username) });
 
+  // The admin makes a link for someone who forgot their password
+  await row.getByRole("button", { name: /password reset link/ }).click();
+  const link = await page
+    .getByLabel("Password reset link", { exact: true })
+    .inputValue();
+  await expect(
+    page.getByLabel("Password reset link", { exact: true }),
+  ).toBeFocused();
+  expect(link).toMatch(/^http:\/\/localhost:5190\/reset-password#.{43}$/);
+
+  // The user opens it in their own browser, where they are still logged in
+  const visitor = await browser.newContext({
+    baseURL: "http://localhost:5190",
+    storageState: await leaver.storageState(),
+  });
+  const visitorPage = await visitor.newPage();
+  const requests = [];
+  visitorPage.on("request", (sent) => requests.push(sent.url()));
+  await visitorPage.goto(link);
+  await visitorPage.getByLabel("New password", { exact: true }).fill("a-fresh-password");
+  await visitorPage.getByLabel("Confirm new password").fill("a-fresh-password");
+  await visitorPage.getByRole("button", { name: "Save New Password" }).click();
+  await expect(visitorPage).toHaveURL("/login");
+  await expect(
+    visitorPage.getByText("Password changed. Log in with your new password."),
+  ).toBeVisible();
+  // The token never left the browser in an address
+  const token = link.split("#")[1];
+  expect(requests.filter((url) => url.includes(token))).toEqual([]);
+
+  await visitorPage.getByLabel("Email").fill(`${username}@e2e.test`);
+  await visitorPage.getByLabel("Password").fill("a-fresh-password");
+  await visitorPage.getByRole("button", { name: "Log In" }).click();
+  await expect(visitorPage).toHaveURL("/");
+  await visitorPage.goto("/characters");
+  await expect(visitorPage.getByText("Ash")).toBeVisible();
+
+  // A used link says so
+  await visitorPage.goto(link);
+  await visitorPage.getByLabel("New password", { exact: true }).fill("a-third-password");
+  await visitorPage.getByLabel("Confirm new password").fill("a-third-password");
+  await visitorPage.getByRole("button", { name: "Save New Password" }).click();
+  await expect(visitorPage.getByRole("alert")).toHaveText(
+    "This reset link has expired or was already used. Ask an admin for a new one.",
+  );
+
   // Cancel keeps the user
   let message;
   page.once("dialog", (dialog) => {
@@ -100,12 +147,13 @@ test("deleting a user asks first, and deletes their characters", async ({
   expect(message).toBe(
     `Delete ${username} and all their characters? This can't be undone.`,
   );
-  expect((await leaver.get("/api/characters")).status()).toBe(200);
+  expect((await visitor.request.get("/api/characters")).status()).toBe(200);
   await expect(row).toBeVisible();
 
   page.once("dialog", (dialog) => dialog.accept());
   await row.getByRole("button", { name: "Delete" }).click();
   await expect(row).toHaveCount(0);
-  expect((await leaver.get("/api/characters")).status()).toBe(401);
+  expect((await visitor.request.get("/api/characters")).status()).toBe(401);
+  await visitor.close();
   await leaver.dispose();
 });

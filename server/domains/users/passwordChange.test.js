@@ -13,6 +13,7 @@ import jwt from "jsonwebtoken";
 import app from "../../app.js";
 import User from "./user.model.js";
 import RevokedToken from "../auth/revokedToken.model.js";
+import PasswordReset from "./passwordReset.model.js";
 import ActivityLog from "../activity/activity.model.js";
 
 // PATCH /api/users/me/password (ROADMAP item 15), through the real route,
@@ -42,6 +43,7 @@ beforeEach(async () => {
   vi.stubEnv("PEPPER", "test-pepper");
   vi.spyOn(RevokedToken, "exists").mockResolvedValue(null);
   vi.spyOn(ActivityLog, "create").mockResolvedValue({});
+  vi.spyOn(PasswordReset, "deleteOne").mockResolvedValue({});
   vi.spyOn(User.collection, "insertOne").mockResolvedValue({
     acknowledged: true,
   });
