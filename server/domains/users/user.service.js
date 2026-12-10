@@ -1,4 +1,5 @@
 import User from "./user.model.js";
+import Character from "../characters/character.model.js";
 import { logAction } from "../../shared/utils/logger.js";
 
 // Only admin actions on other accounts (role changes and deletes) go to the
@@ -91,6 +92,10 @@ const deleteUser = async (id, actingUserId) => {
   const before = await User.findById(id).select("-password -hashVersion").lean();
   if (!before) return null;
 
+  // Only the owner can open a character, so nobody could reach these again.
+  // Characters first: if this fails, the user is still there and the admin can
+  // retry. The other way round would leave the characters behind for good
+  await Character.deleteMany({ userId: id });
   await User.findByIdAndDelete(id);
 
   await logAction({

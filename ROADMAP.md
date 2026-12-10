@@ -10,10 +10,9 @@ Check items off as they land; delete ones that become irrelevant.
 
 **Necessary**, in order:
 
-1. Item 40: small fixes.
-2. Item 34: README visuals.
-3. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
-4. Item 27 and the open housekeeping tasks (Peter).
+1. Item 34: README visuals.
+2. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
+3. Item 27 and the open housekeeping tasks (Peter).
 
 **On hold** (new features, nice to have): item 36 (character tracker) and item 37 (sharing).
 
@@ -154,10 +153,10 @@ Check items off as they land; delete ones that become irrelevant.
   - `save()` validates the whole document, not just the changed fields. A stored record that already breaks the current schema (say, a missing `description`) answers 400 on every PATCH until the missing field is sent too.
   - Professions got their `pre("validate")` in item 20, and `updateProfession` switched the same way.
 
-- [ ] **40. Small fixes** found while writing the tests for item 18.
-  - [ ] Two conditions can have the same name. Every other content type has a unique index on `name`.
-  - [ ] Deleting a user leaves their characters in the database with no owner.
-  - [ ] nodemon brings the server's last two `npm audit` alerts. `node --watch` would replace it.
+- [x] **40. Small fixes** found while writing the tests for item 18. Done on `fix/small-fixes` (2026-12-09).
+  - [x] Two conditions could have the same name. `name` now has a unique index, like every other content type except articles. If the live database already has duplicates, MongoDB doesn't build the index and the server starts anyway, so check before deploying.
+  - [x] Deleting a user left their characters in the database with no owner. **Decided (2026-12-09):** they are deleted too, permanently. The admin page asks before deleting a user.
+  - [x] nodemon brought the server's last two `npm audit` alerts. **Decided (2026-12-09):** Node's own watch mode replaces it. It uses `--watch-path`, because plain `--watch` didn't restart after a syntax error was fixed.
 
 ## 4. Architecture
 
@@ -200,4 +199,3 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] Delete the stale branches (2026-11-15): `Testing`, `admin-features`, `weapons-features`, `login` and the merged PR branches, plus the old `login`/`Testing` stashes.
 - [ ] Rename the GitHub repo to RPGHub (then change `cd TableTop` in the README).
 - [ ] Move the repo out of `~/Documents` so iCloud stops making copies.
-- [ ] nodemon (now part of item 40): 3.1.14 pulls in minimatch 10, which has a DoS advisory fixed in 11.0.1+. It's dev-only and reads only local config, so no override was forced.
