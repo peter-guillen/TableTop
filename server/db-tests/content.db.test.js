@@ -197,7 +197,8 @@ describe.each(contentTypes)("$path", ({ path, target, record, change, invalid })
 });
 
 describe.each(
-  contentTypes.filter(({ path }) => !["articles", "conditions"].includes(path)),
+  // Articles have titles, which may repeat
+  contentTypes.filter(({ path }) => path !== "articles"),
 )("$path: names are unique", ({ path, target, record, change }) => {
   it("refuses a second record with the same name", async () => {
     await mongoose.model(target).deleteMany({});

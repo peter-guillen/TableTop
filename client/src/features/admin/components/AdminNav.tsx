@@ -128,7 +128,17 @@ export const AdminNav = () => {
     },
     users: {
       data: userList,
-      deleteFn: deleteUser,
+      // The server deletes the user's characters too, so ask first
+      deleteFn: (id: string) => {
+        const username = userList.find((user) => user._id === id)?.username;
+        if (
+          window.confirm(
+            `Delete ${username} and all their characters? This can't be undone.`,
+          )
+        ) {
+          deleteUser(id);
+        }
+      },
     },
   };
 

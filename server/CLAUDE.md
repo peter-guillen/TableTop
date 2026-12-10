@@ -5,7 +5,7 @@ Express + Mongoose, ESM. The primary rules in the root [CLAUDE.md](../CLAUDE.md)
 ## Commands
 
 ```bash
-npm run dev                 # nodemon server.js (defaults: port 1234, mongodb://127.0.0.1:27017/rpghub)
+npm run dev                 # restarts on save (defaults: port 1234, mongodb://127.0.0.1:27017/rpghub)
 npm test                    # vitest run
 npx vitest run domains/powers/power.service.test.js   # single file
 npx vitest run -t "login sets a first-party cookie"   # single test by name
@@ -14,6 +14,8 @@ npm run test:db             # tests against a real MongoDB on this machine (see 
 npm run seed                # load all game data; WIPES each collection first (see Seeds below)
 npm run seed -- species items   # only these seeds
 ```
+
+`npm run dev` lists what to watch with `--watch-path`, so a new top-level folder has to be added there. Plain `node --watch` stays down after a syntax error, even once it's fixed.
 
 `.env`: `MONGODB_URI`, `JWT_SECRET`, `PEPPER` (read by `user.model.js` for password hashing). `server.js` refuses to start without `JWT_SECRET` and `PEPPER` (and, in production, `MONGODB_URI`). Optional: `PORT`, `CLIENT_URL` (CORS origin, default `http://localhost:5173`), `NODE_ENV`, `NETLIFY_PROXY_SECRET` (production only: lets the rate limiters trust Netlify's client IP header, see `shared/middlewares/clientIpKey.js`).
 
@@ -31,7 +33,7 @@ npm run seed -- species items   # only these seeds
 - **Every domain uses a service layer.** New domains start with one. All content domains, plus characters, users and auth, have one. `activity` is exempt on purpose: it is the log itself (one read-only query, written through `logAction`).
   - The service owns all Mongoose calls. The controller only reads `req`, calls the service, and sends the response.
   - Every create/update/delete in a service calls `logAction` from `shared/utils/logger.js` with `{ userId, action, target, targetId, metadata: { before, after } }`. This feeds the `activity` domain.
-  - Users logs only role changes and admin deletes, storing just `{ username, role }` (moderators can read the log but not the user list). Signups, profile edits, logins and logouts are not logged.
+  - Users logs only role changes and admin deletes, storing just `{ username, role }` (moderators can read the log but not the user list). Deleting a user also deletes their characters, without a log entry for each. Signups, profile edits, logins and logouts are not logged.
   - `GET /api/activity` is paged and sends only the action, the record's name, the username and the time. Keep emails and the `before`/`after` copies out of it.
   - Follow `domains/powers/` as the reference implementation. Write each domain's service out in full. Don't build a generic CRUD service or factory (see primary rule 2).
 - **Controllers:** 404 when the service returns `null`. Reads return 400 with `{ error: error.message }` for bad input (`ValidationError`, `CastError`) and 500 for server failures such as the database being down. Writes pass errors to `next(error)`.

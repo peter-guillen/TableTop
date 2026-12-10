@@ -9,11 +9,16 @@ vi.mock("./user.model.js", () => {
   return { default: User };
 });
 
+vi.mock("../characters/character.model.js", () => ({
+  default: { deleteMany: vi.fn() },
+}));
+
 vi.mock("../../shared/utils/logger.js", () => ({
   logAction: vi.fn(),
 }));
 
 import User from "./user.model.js";
+import Character from "../characters/character.model.js";
 import { logAction } from "../../shared/utils/logger.js";
 import {
   getAllUsers,
@@ -167,6 +172,21 @@ describe("deleteUser", () => {
     });
 
     expect(User.findById).not.toHaveBeenCalled();
+    expect(Character.deleteMany).not.toHaveBeenCalled();
+    expect(User.findByIdAndDelete).not.toHaveBeenCalled();
+    expect(logAction).not.toHaveBeenCalled();
+  });
+
+  it("keeps the user when deleting their characters fails, so it can be retried", async () => {
+    User.findById.mockReturnValue({
+      select: () => ({ lean: vi.fn().mockResolvedValue(mockUser) }),
+    });
+    Character.deleteMany.mockRejectedValueOnce(new Error("connection lost"));
+
+    await expect(deleteUser("user123", adminId)).rejects.toThrow(
+      "connection lost",
+    );
+
     expect(User.findByIdAndDelete).not.toHaveBeenCalled();
     expect(logAction).not.toHaveBeenCalled();
   });
