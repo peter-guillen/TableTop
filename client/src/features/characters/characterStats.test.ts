@@ -3,10 +3,11 @@ import { describe, expect, it } from "vitest";
 import type { Constants } from "../../shared/constants/constantTypes";
 import type { Background } from "../backgrounds/backgroundTypes";
 import type { Item } from "../items/itemTypes";
+import type { Power } from "../powers/powerTypes";
 import type { Profession } from "../professions/professionTypes";
 import type { Species } from "../species/speciesTypes";
 import { defaultCharacterFormData } from "./characterDefaults";
-import { getCharacterStats } from "./characterStats";
+import { getCharacterSkills, getCharacterStats } from "./characterStats";
 
 // Only what the calculation reads
 const library = {
@@ -169,5 +170,82 @@ describe("getCharacterStats", () => {
     expect(
       getCharacterStats({ ...knight, stats, equipment }, library),
     ).toMatchObject({ hp: 12, mp: 10, mom: 0, momMax: 0 });
+  });
+});
+
+describe("getCharacterSkills", () => {
+  const skillLibrary = {
+    ...library,
+    species: [
+      { _id: "human", statModifiers: [], traits: ["versatile"] },
+    ] as unknown as Species[],
+    backgrounds: [
+      {
+        _id: "scholar",
+        statModifiers: [],
+        traits: [],
+        skillProficiencies: ["arcana", "history"],
+      },
+    ] as unknown as Background[],
+    professions: [
+      { _id: "wizard", skillProficiencies: ["arcana"] },
+    ] as unknown as Profession[],
+    powers: [{ _id: "versatile", bonusSkillRanks: 1 }] as unknown as Power[],
+    constants: {
+      SKILLS: { ARCANA: "arcana", HISTORY: "history", STEALTH: "stealth" },
+      SKILL_RANK_BONUS: 2,
+      SKILL_RANK_CAPS: [2, 2, 2, 3, 3, 3, 4, 4, 4, 5],
+      CLASSLESS_SKILL_RANKS: 2,
+    } as unknown as Constants,
+  };
+  const wizard = {
+    ...defaultCharacterFormData,
+    origin: { species: "human", background: "scholar" },
+    archetype: { profession: "wizard" },
+  };
+  const skill = (result: ReturnType<typeof getCharacterSkills>, name: string) =>
+    result.skills.find((s) => s.skill === name);
+
+  it("adds class, background and spent ranks, at +2 each", () => {
+    const result = getCharacterSkills(
+      { ...wizard, skillRanks: [{ skill: "history", ranks: 1 }] },
+      skillLibrary,
+    );
+    expect(skill(result, "arcana")).toMatchObject({ rank: 2, bonus: 4 });
+    expect(skill(result, "history")).toMatchObject({ rank: 2, bonus: 4 });
+    expect(skill(result, "stealth")).toMatchObject({ rank: 0, bonus: 0 });
+  });
+
+  it("counts ranks to spend from levels, traits and classless", () => {
+    expect(getCharacterSkills(wizard, skillLibrary).available).toBe(2);
+    expect(
+      getCharacterSkills(
+        {
+          ...wizard,
+          mode: "classless",
+          progression: { ...wizard.progression, level: 4 },
+        },
+        skillLibrary,
+      ),
+    ).toMatchObject({ available: 7, cap: 3 });
+  });
+
+  it("keeps a gear bonus within the rank cap, and applies penalties", () => {
+    const equipment = { ...noGear, armor: "plate" };
+    const items = [
+      {
+        _id: "plate",
+        statModifiers: [
+          { stat: "arcana", value: 2, durationType: "permanent" },
+          { stat: "stealth", value: -2, durationType: "permanent" },
+        ],
+      },
+    ] as unknown as Item[];
+    const result = getCharacterSkills(
+      { ...wizard, equipment },
+      { ...skillLibrary, items },
+    );
+    expect(skill(result, "arcana")?.bonus).toBe(4);
+    expect(skill(result, "stealth")?.bonus).toBe(-2);
   });
 });

@@ -3,6 +3,8 @@ import Character from "./character.model.js";
 import { updateCharacter } from "./character.service.js";
 import Power from "../powers/power.model.js";
 import Profession from "../professions/profession.model.js";
+import Species from "../species/species.model.js";
+import Background from "../backgrounds/background.model.js";
 import ActivityLog from "../activity/activity.model.js";
 
 // The pre("validate") power rules (ROADMAP item 21). Real Character model; the
@@ -23,7 +25,10 @@ const PATH_TWO = id(13);
 const PATH_GRANT = id(14); // needs PATH
 const GRIT = id(15);
 const CAPSTONE = id(16); // level 10, needs PATH
+const VERSATILE = id(17); // 1 extra skill rank
 const CLEAVE = id(21);
+const SPECIES = id(902);
+const BACKGROUND = id(903);
 const DELETED = id(99);
 
 const library = [
@@ -51,13 +56,16 @@ const library = [
       requiredTraits: [{ _id: PATH, name: "Path One" }],
     },
   },
+  { _id: VERSATILE, name: "Versatile", kind: "trait", bonusSkillRanks: 1 },
   { _id: CLEAVE, name: "Cleave", kind: "technique" },
 ];
 
 let levelRewards;
+let speciesTraits;
 
 beforeEach(() => {
   levelRewards = [];
+  speciesTraits = [];
   vi.spyOn(Power, "find").mockImplementation((query) => ({
     select: () => ({
       populate: () => ({
@@ -67,7 +75,17 @@ beforeEach(() => {
     }),
   }));
   vi.spyOn(Profession, "findById").mockImplementation(() => ({
-    select: () => ({ lean: async () => ({ levelRewards }) }),
+    select: () => ({
+      lean: async () => ({ levelRewards, skillProficiencies: ["arcana"] }),
+    }),
+  }));
+  vi.spyOn(Species, "findById").mockImplementation(() => ({
+    select: () => ({ lean: async () => ({ traits: speciesTraits }) }),
+  }));
+  vi.spyOn(Background, "findById").mockImplementation(() => ({
+    select: () => ({
+      lean: async () => ({ traits: [], skillProficiencies: ["arcana", "history"] }),
+    }),
   }));
 });
 
@@ -213,6 +231,99 @@ describe("slots", () => {
         progression: { level: 2, claimedLevel: 2 },
       }).validate(),
     ).resolves.not.toThrow();
+  });
+});
+
+describe("origin traits", () => {
+  const origin = { species: SPECIES };
+
+  it("count as traits the character has, without being picked", async () => {
+    speciesTraits = [PATH];
+    await expect(
+      character({ origin, traits: [PATH_GRANT] }).validate(),
+    ).resolves.not.toThrow();
+  });
+
+  it("use no slot when they were also picked", async () => {
+    speciesTraits = [BRACE];
+    const traits = [PATH, PATH_TWO, GRIT, BRACE];
+    await expect(
+      character({ origin, traits }).validate(),
+    ).resolves.not.toThrow();
+    await expect(character({ traits }).validate()).rejects.toMatchObject({
+      message: "Too many traits: 4 chosen for 3 slots",
+    });
+  });
+});
+
+describe("skill ranks", () => {
+  const origin = { species: SPECIES, background: BACKGROUND };
+
+  it("gives one rank per level", async () => {
+    const skillRanks = [{ skill: "stealth", ranks: 2 }];
+    await expect(
+      character({ skillRanks, progression: { level: 1 } }).validate(),
+    ).rejects.toMatchObject({
+      message: "Too many skill ranks: 2 spent, 1 available",
+      status: 400,
+    });
+    await expect(
+      character({ skillRanks, progression: { level: 2 } }).validate(),
+    ).resolves.not.toThrow();
+  });
+
+  it("adds ranks from a trait and for classless characters", async () => {
+    speciesTraits = [VERSATILE];
+    await expect(
+      character({
+        origin,
+        skillRanks: [{ skill: "stealth", ranks: 2 }],
+      }).validate(),
+    ).resolves.not.toThrow();
+    await expect(
+      character({
+        mode: "classless",
+        archetype: {},
+        skillRanks: [
+          { skill: "stealth", ranks: 2 },
+          { skill: "nature", ranks: 1 },
+        ],
+      }).validate(),
+    ).resolves.not.toThrow();
+  });
+
+  it("counts class and background ranks toward the cap", async () => {
+    // arcana is already at 2, from the class and the background
+    await expect(
+      character({ origin, skillRanks: [{ skill: "arcana", ranks: 1 }] }).validate(),
+    ).rejects.toMatchObject({
+      message: "arcana can't go above rank 2 at level 1",
+      status: 400,
+    });
+    await expect(
+      character({ origin, skillRanks: [{ skill: "history", ranks: 1 }] }).validate(),
+    ).resolves.not.toThrow();
+  });
+
+  it("can't get around the cap by listing a skill twice", async () => {
+    await expect(
+      character({
+        progression: { level: 3 },
+        skillRanks: [
+          { skill: "stealth", ranks: 2 },
+          { skill: "stealth", ranks: 1 },
+        ],
+      }).validate(),
+    ).rejects.toMatchObject({ message: "stealth can't go above rank 2 at level 3" });
+  });
+
+  it("refuses an unknown skill or part of a rank", async () => {
+    await expect(
+      character({ skillRanks: [{ skill: "juggling", ranks: 1 }] }).validate(),
+    ).rejects.toMatchObject({ name: "ValidationError" });
+    await expect(
+      character({ skillRanks: [{ skill: "stealth", ranks: 0.5 }] }).validate(),
+    ).rejects.toMatchObject({ name: "ValidationError" });
   });
 });
 

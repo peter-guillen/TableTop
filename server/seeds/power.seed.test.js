@@ -30,7 +30,7 @@ describe("seedPowers", () => {
   it("builds a valid document for every catalog power", async () => {
     await seedPowers();
 
-    expect(inserted).toHaveLength(683);
+    expect(inserted).toHaveLength(687);
     for (const doc of inserted) {
       await expect(new Power(doc).validate(), doc.name).resolves.toBeUndefined();
     }

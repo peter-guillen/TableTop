@@ -1,7 +1,11 @@
 import Backgrounds from "../domains/backgrounds/background.model.js";
+import Item from "../domains/items/item.model.js";
+import Power from "../domains/powers/power.model.js";
 import { SKILLS, STATS } from "../shared/constants/constants.js";
 
-const backgroundSeeds = [
+// Traits hold Power names and startingItems hold Item names here;
+// seedBackgrounds swaps them for real _ids.
+export const backgroundSeeds = [
   {
     name: "Soldier",
     description: "Trained in formal combat and military discipline.",
@@ -9,8 +13,8 @@ const backgroundSeeds = [
       { stat: STATS.MIGHT, value: 1, description: "Combat conditioning" },
     ],
     skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION],
-    startingItems: [], // e.g. ref to a basic weapon/armor Item once seeded
-    traits: [], // e.g. "Tactical Training"
+    startingItems: [{ item: "Service Medal", quantity: 1 }],
+    traits: ["Veteran"],
   },
   {
     name: "Scholar",
@@ -19,8 +23,8 @@ const backgroundSeeds = [
       { stat: STATS.RESOLVE, value: 1, description: "Disciplined mind" },
     ],
     skillProficiencies: [SKILLS.ARCANA, SKILLS.INVESTIGATION],
-    startingItems: [],
-    traits: [], // e.g. "Well-Read"
+    startingItems: [{ item: "Annotated Journal", quantity: 1 }],
+    traits: ["Scholar"],
   },
   {
     name: "Criminal",
@@ -29,8 +33,8 @@ const backgroundSeeds = [
       { stat: STATS.EVASION, value: 1, description: "Street reflexes" },
     ],
     skillProficiencies: [SKILLS.STEALTH, SKILLS.DECEPTION],
-    startingItems: [],
-    traits: [], // e.g. "Contacts in the Underworld"
+    startingItems: [{ item: "Lockpicks", quantity: 1 }],
+    traits: ["Street Rat"],
   },
   {
     name: "Noble",
@@ -39,8 +43,8 @@ const backgroundSeeds = [
       { stat: STATS.DOMINANCE, value: 1, description: "Bred authority" },
     ],
     skillProficiencies: [SKILLS.PERSUASION, SKILLS.HISTORY],
-    startingItems: [], // e.g. signet ring, fine clothes
-    traits: [], // e.g. "Retainer" or "Noble Bearing"
+    startingItems: [{ item: "Family Seal", quantity: 1 }],
+    traits: ["Noble Bearing"],
   },
   {
     name: "Hermit",
@@ -49,8 +53,8 @@ const backgroundSeeds = [
       { stat: STATS.RESILIENCE, value: 1, description: "Hardened by solitude" },
     ],
     skillProficiencies: [SKILLS.SURVIVAL, SKILLS.MEDICINE],
-    startingItems: [],
-    traits: [], // e.g. "Self-Sufficient"
+    startingItems: [{ item: "Herb Pouch", quantity: 1 }],
+    traits: ["Wanderer"],
   },
   {
     name: "Artisan",
@@ -63,14 +67,37 @@ const backgroundSeeds = [
       },
     ],
     skillProficiencies: [SKILLS.CRAFTING, SKILLS.INSIGHT],
-    startingItems: [], // e.g. a trade tool Item ref
-    traits: [], // e.g. "Guild Membership"
+    startingItems: [{ item: "Artisan's Tools", quantity: 1 }],
+    traits: ["Handy"],
   },
 ];
 
 export const seedBackgrounds = async () => {
+  const powers = await Power.find({}, "name");
+  const items = await Item.find({}, "name");
+  const seeds = backgroundSeeds.map((background) => ({
+    ...background,
+    traits: background.traits.map((name) => {
+      const power = powers.find((p) => p.name === name);
+      if (!power) {
+        throw new Error(
+          `Power "${name}" not found — seed the powers first (npm run seed)`,
+        );
+      }
+      return power._id;
+    }),
+    startingItems: background.startingItems.map((entry) => {
+      const item = items.find((i) => i.name === entry.item);
+      if (!item) {
+        throw new Error(
+          `Item "${entry.item}" not found — seed the items first (npm run seed)`,
+        );
+      }
+      return { ...entry, item: item._id };
+    }),
+  }));
   await Backgrounds.deleteMany({});
-  const created = await Backgrounds.insertMany(backgroundSeeds);
+  const created = await Backgrounds.insertMany(seeds);
   console.log(`Seeded ${created.length} backgrounds.`);
   return created;
 };

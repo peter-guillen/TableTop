@@ -31,7 +31,9 @@ export type Materials =
   | "orichalcum"
   | "dragonscale"
   | "bone"
-  | "silver";
+  | "silver"
+  | "leather"
+  | "wood";
 
 export type Quality =
   | "enchanted"

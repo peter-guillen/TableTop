@@ -14,7 +14,7 @@ import { traitsProfessions } from "./powers/traits.professions.js";
 // names where the model wants _ids: grantedPowers, requirements.requiredTraits
 // and conditions[].condition. seedPowers swaps them, so run condition.seed.js
 // first.
-const powerSeeds = [
+export const powerSeeds = [
   ...spellsManifestation,
   ...spellsTransmutation,
   ...spellsManipulation,

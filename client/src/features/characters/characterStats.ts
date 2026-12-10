@@ -1,6 +1,11 @@
-import type { Constants, Stats } from "../../shared/constants/constantTypes";
+import type {
+  Constants,
+  Skills,
+  Stats,
+} from "../../shared/constants/constantTypes";
 import type { Background } from "../backgrounds/backgroundTypes";
 import type { Item } from "../items/itemTypes";
+import type { Power } from "../powers/powerTypes";
 import type { Profession } from "../professions/professionTypes";
 import type { Species } from "../species/speciesTypes";
 import type { CharacterInput } from "./charactersTypes";
@@ -101,4 +106,78 @@ export function getCharacterStats(
   totals.mom = Math.min(mom, totals.momMax);
 
   return totals;
+}
+
+// Every skill's rank and bonus. Like stats, ranks from the class, background
+// and gear are never saved, only the ones the player spent
+// (GAME_RULES section 11). The server checks the spent ranks with the same
+// rules: change character.model.js too.
+export function getCharacterSkills(
+  character: CharacterInput,
+  library: {
+    species: Species[];
+    backgrounds: Background[];
+    professions: Profession[];
+    items: Item[];
+    powers: Power[];
+    constants: Constants;
+  },
+) {
+  const { origin, archetype, mode, progression, equipment } = character;
+  const { constants } = library;
+
+  const background = library.backgrounds.find(
+    (b) => b._id === origin.background,
+  );
+  const classSkills =
+    mode === "classed"
+      ? (library.professions.find((p) => p._id === archetype?.profession)
+          ?.skillProficiencies ?? [])
+      : [];
+
+  const traitIds = new Set([
+    ...character.powers.traits,
+    ...(library.species.find((s) => s._id === origin.species)?.traits ?? []),
+    ...(background?.traits ?? []),
+  ]);
+  const available =
+    progression.level +
+    (mode === "classless" ? constants.CLASSLESS_SKILL_RANKS : 0) +
+    library.powers
+      .filter((p) => p._id && traitIds.has(p._id))
+      .reduce((sum, p) => sum + (p.bonusSkillRanks ?? 0), 0);
+  const spent = character.skillRanks.reduce((sum, s) => sum + s.ranks, 0);
+  const cap = constants.SKILL_RANK_CAPS[progression.level - 1];
+
+  const equippedIds = new Set([
+    equipment.weapons.mainHand,
+    equipment.weapons.offHand,
+    equipment.armor,
+    ...equipment.accessories,
+  ]);
+  const gear = library.items
+    .filter((item) => item._id && equippedIds.has(item._id))
+    .flatMap((item) => item.statModifiers)
+    .filter((modifier) => modifier.durationType !== "turns");
+
+  const skills = Object.values(constants.SKILLS).map((skill) => {
+    const sources = [
+      ...(classSkills.includes(skill) ? ["class"] : []),
+      ...(background?.skillProficiencies.includes(skill) ? ["background"] : []),
+    ];
+    const skillSpent =
+      character.skillRanks.find((s) => s.skill === skill)?.ranks ?? 0;
+    const rank = Math.min(sources.length + skillSpent, cap);
+    // A bonus from gear counts toward the cap
+    const bonus = Math.min(
+      rank * constants.SKILL_RANK_BONUS +
+        gear
+          .filter((modifier) => modifier.stat === skill)
+          .reduce((sum, modifier) => sum + modifier.value, 0),
+      cap * constants.SKILL_RANK_BONUS,
+    );
+    return { skill: skill as Skills, sources, spent: skillSpent, rank, bonus };
+  });
+
+  return { skills, cap, available, spent };
 }

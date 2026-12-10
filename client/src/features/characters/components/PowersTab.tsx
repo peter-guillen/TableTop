@@ -2,11 +2,15 @@ import { useState } from "react";
 
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
+import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
+import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import type { CharacterSectionProps, Powers } from "../charactersTypes";
 
 export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
   const { data: powers = [], isLoading, isError } = useGetAllPowersQuery();
   const { data: professions = [] } = useGetAllProfessionsQuery();
+  const { data: species = [] } = useGetAllSpeciesQuery();
+  const { data: backgrounds = [] } = useGetAllBackgroundsQuery();
   const { level, claimedLevel, powerSlots } = formData.progression;
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -22,6 +26,13 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
 
   const owned = [...formData.powers.spells, ...formData.powers.traits];
 
+  // Traits from the species and background: free, and not saved in powers
+  const speciesTraits =
+    species.find((s) => s._id === formData.origin.species)?.traits ?? [];
+  const backgroundTraits =
+    backgrounds.find((b) => b._id === formData.origin.background)?.traits ?? [];
+  const originIds = [...speciesTraits, ...backgroundTraits];
+
   // What the class granted at claimed levels uses no slot: automatic grants,
   // plus one option per class choice. Same rule as character.model.js.
   const profession =
@@ -34,7 +45,7 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
   const autoIds = claimedGrants.flatMap((g) =>
     g.type === "auto" && g.trait ? [g.trait] : [],
   );
-  const freeIds = new Set(autoIds);
+  const freeIds = new Set([...autoIds, ...originIds]);
   // Options of a class choice whose free pick was deselected: taking one back is free
   const openChoiceIds: string[] = [];
   claimedGrants.forEach((g) => {
@@ -66,13 +77,19 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
         const used = options.filter(
           (p) => p._id && selected.includes(p._id) && !freeIds.has(p._id),
         ).length;
-        const granted = selected.filter((id) => freeIds.has(id)).length;
+        const granted = selected.filter(
+          (id) => freeIds.has(id) && !originIds.includes(id),
+        ).length;
+        const fromOrigin = options.filter(
+          (p) => p._id && originIds.includes(p._id),
+        ).length;
 
         return (
           <div key={key}>
             <p className="text-[10px] font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
               {label} ({used}/{powerSlots[key]}
-              {granted > 0 && `, +${granted} from class`})
+              {granted > 0 && `, +${granted} from class`}
+              {fromOrigin > 0 && `, +${fromOrigin} from origin`})
             </p>
             <div className="flex flex-col gap-2">
               {options.length === 0 && (
@@ -83,7 +100,15 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
               {options.map((power) => {
                 if (!power._id) return null;
                 const id = power._id;
-                const sel = selected.includes(id);
+                // Has it without picking it. One picked before the origin
+                // granted it can still be deselected.
+                const originLabel = speciesTraits.includes(id)
+                  ? "From your species"
+                  : backgroundTraits.includes(id)
+                    ? "From your background"
+                    : null;
+                const picked = selected.includes(id);
+                const sel = picked || originLabel !== null;
                 const minLevel = power.requirements?.minLevel ?? 1;
                 // Automatic grants skip the level and trait checks, as on the server
                 const isAuto = autoIds.includes(id);
@@ -94,7 +119,8 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                     !sel &&
                     !isAuto &&
                     power.requirements?.requiredTraits?.includes(p._id) &&
-                    !formData.powers.traits.includes(p._id),
+                    !formData.powers.traits.includes(p._id) &&
+                    !originIds.includes(p._id),
                 );
                 const locked = tooLow || missingTraits.length > 0;
                 const maxed =
@@ -106,7 +132,8 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                 const neededBy = powers.filter(
                   (p) =>
                     p._id &&
-                    sel &&
+                    picked &&
+                    !originLabel &&
                     owned.includes(p._id) &&
                     !autoIds.includes(p._id) &&
                     p.requirements?.requiredTraits?.includes(id),
@@ -141,6 +168,11 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                             {power.school}
                           </span>
                         )}
+                        {originLabel && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40">
+                            {originLabel}
+                          </span>
+                        )}
                         {locked && (
                           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 border-stone-200 dark:border-stone-700">
                             {tooLow ? `Lv ${minLevel}` : "Needs trait"}
@@ -171,24 +203,31 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                         <button
                           type="button"
                           onClick={() => togglePower(key, id)}
-                          disabled={maxed || locked || neededBy.length > 0}
+                          disabled={
+                            maxed ||
+                            locked ||
+                            neededBy.length > 0 ||
+                            (originLabel !== null && !picked)
+                          }
                           className={`mt-3 text-xs font-bold px-3 py-1.5 rounded-lg border transition-all duration-150 ${
                             sel
                               ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
                               : "bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:border-emerald-300 dark:hover:border-emerald-500/40"
-                          } ${maxed || locked || neededBy.length > 0 ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}`}
+                          } ${maxed || locked || neededBy.length > 0 || (originLabel && !picked) ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}`}
                         >
                           {neededBy.length > 0
                             ? `Needed by ${neededBy.map((p) => p.name).join(", ")}`
-                            : sel
-                              ? "Deselect"
-                              : tooLow
-                                ? `Requires level ${minLevel}`
-                                : missingTraits.length > 0
-                                  ? `Requires ${missingTraits.map((p) => p.name).join(" and ")}`
-                                  : maxed
-                                    ? "No open slots"
-                                    : "Select"}
+                            : originLabel && !picked
+                              ? originLabel
+                              : sel
+                                ? "Deselect"
+                                : tooLow
+                                  ? `Requires level ${minLevel}`
+                                  : missingTraits.length > 0
+                                    ? `Requires ${missingTraits.map((p) => p.name).join(" and ")}`
+                                    : maxed
+                                      ? "No open slots"
+                                      : "Select"}
                         </button>
                       </div>
                     )}

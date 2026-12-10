@@ -72,8 +72,8 @@ With every trait open, the traits that build on each other need explicit links. 
 These guarantee that every classless character can act meaningfully from L1 (§9: "no character should feel useless").
 
 - **Starting kit:** your slotted powers at L1 must include at least **one at-will damage power** (any spell, or a technique your starting weapon offers) and **one at-will utility power**.
-- **Skills:** 2 skill proficiencies of your choice at rank 1, the same count as a profession (§11).
-- **Starting items:** take the starting items of any one profession `[CL-8]`.
+- **Skills:** 2 extra skill ranks to spend (user decision, 2026-12-09), in place of a profession's proficiencies (§11).
+- **Starting items:** take the starting items of any one profession (user decision, 2026-12-09).
 - **No required tank.** §11 gives tank professions a protective trait (GB-5). A classless party isn't required to have one; leaving one out is the group's choice.
 
 ## 6. Distinctness

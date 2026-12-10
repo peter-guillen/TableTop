@@ -80,7 +80,7 @@ describe("npm run seed", () => {
       ["powers"],
     );
 
-    expect(output).toContain("wipe and reload powers, items, professions\n");
+    expect(output).toContain("wipe and reload powers, species, items, backgrounds, professions\n");
   });
 
   // A password with an unescaped "/" makes the address unreadable

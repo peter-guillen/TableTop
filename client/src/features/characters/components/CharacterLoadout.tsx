@@ -77,6 +77,20 @@ export const CharacterLoadout = ({ formData }: CharacterBaseProps) => {
           </p>
         )}
       </div>
+      {formData.inventory.length > 0 && (
+        <div className="py-1.5">
+          <p className="text-xs text-stone-500 dark:text-stone-400">Carrying</p>
+          <p className="text-[11px] text-stone-700 dark:text-stone-300 mt-0.5">
+            {formData.inventory
+              .map(({ item, quantity }) => {
+                const name = items.find((i) => i._id === item)?.name;
+                return name && (quantity > 1 ? `${name} ×${quantity}` : name);
+              })
+              .filter(Boolean)
+              .join(", ")}
+          </p>
+        </div>
+      )}
     </div>
   );
 };

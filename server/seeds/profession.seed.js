@@ -1,4 +1,5 @@
 import Profession from "../domains/professions/profession.model.js";
+import Item from "../domains/items/item.model.js";
 import Power from "../domains/powers/power.model.js";
 import { STATS, SKILLS, PROPERTIES } from "../shared/constants/constants.js";
 
@@ -114,8 +115,12 @@ export const professionSeeds = [
     mpPerLevel: 3,
     armorProficiencies: ["light_armor", "medium_armor", "heavy_armor"],
     weaponProficiencies: [PROPERTIES.HEAVY, PROPERTIES.BLADED, PROPERTIES.BLUNT],
-    skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION],
-    startingItems: [],
+    skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION, SKILLS.WARFARE],
+    startingItems: [
+      { item: "Longsword", quantity: 1 },
+      { item: "Warhammer", quantity: 1 },
+      { item: "Steel Mail", quantity: 1 },
+    ],
     levelRewards: MARTIAL_REWARDS,
   },
   {
@@ -133,8 +138,12 @@ export const professionSeeds = [
     mpPerLevel: 2,
     armorProficiencies: ["light_armor", "medium_armor", "heavy_armor"],
     weaponProficiencies: [PROPERTIES.HEAVY, PROPERTIES.BLADED, PROPERTIES.BLUNT],
-    skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION],
-    startingItems: [],
+    skillProficiencies: [SKILLS.ENDURANCE, SKILLS.TACTICS, SKILLS.INSIGHT],
+    startingItems: [
+      { item: "Longsword", quantity: 1 },
+      { item: "Kite Shield", quantity: 1 },
+      { item: "Steel Mail", quantity: 1 },
+    ],
     levelRewards: MARTIAL_REWARDS,
   },
   {
@@ -152,8 +161,11 @@ export const professionSeeds = [
     mpPerLevel: 6,
     armorProficiencies: ["light_armor", "medium_armor", "heavy_armor"],
     weaponProficiencies: [PROPERTIES.HEAVY, PROPERTIES.BLADED, PROPERTIES.BLUNT],
-    skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION],
-    startingItems: [],
+    skillProficiencies: [SKILLS.ARCANA, SKILLS.HISTORY, SKILLS.INVESTIGATION],
+    startingItems: [
+      { item: "Quarterstaff", quantity: 1 },
+      { item: "Leather Jerkin", quantity: 1 },
+    ],
     levelRewards: CASTER_REWARDS,
   },
   {
@@ -171,8 +183,11 @@ export const professionSeeds = [
     mpPerLevel: 5,
     armorProficiencies: ["light_armor", "medium_armor", "heavy_armor"],
     weaponProficiencies: [PROPERTIES.HEAVY, PROPERTIES.BLADED, PROPERTIES.BLUNT],
-    skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION],
-    startingItems: [],
+    skillProficiencies: [SKILLS.NATURE, SKILLS.MEDICINE, SKILLS.DECEPTION],
+    startingItems: [
+      { item: "Dagger", quantity: 1 },
+      { item: "Leather Jerkin", quantity: 1 },
+    ],
     levelRewards: CASTER_REWARDS,
   },
   {
@@ -190,8 +205,12 @@ export const professionSeeds = [
     mpPerLevel: 3,
     armorProficiencies: ["light_armor", "medium_armor", "heavy_armor"],
     weaponProficiencies: [PROPERTIES.HEAVY, PROPERTIES.BLADED, PROPERTIES.BLUNT],
-    skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION],
-    startingItems: [],
+    skillProficiencies: [SKILLS.RELIGION, SKILLS.ENDURANCE, SKILLS.PERSUASION],
+    startingItems: [
+      { item: "Warhammer", quantity: 1 },
+      { item: "Kite Shield", quantity: 1 },
+      { item: "Steel Mail", quantity: 1 },
+    ],
     levelRewards: MARTIAL_REWARDS,
   },
   {
@@ -210,8 +229,12 @@ export const professionSeeds = [
     mpPerLevel: 4,
     armorProficiencies: ["light_armor", "medium_armor", "heavy_armor"],
     weaponProficiencies: [PROPERTIES.HEAVY, PROPERTIES.BLADED, PROPERTIES.BLUNT],
-    skillProficiencies: [SKILLS.ATHLETICS, SKILLS.INTIMIDATION],
-    startingItems: [],
+    skillProficiencies: [SKILLS.STEALTH, SKILLS.LARCENY, SKILLS.ACROBATICS],
+    startingItems: [
+      { item: "Rapier", quantity: 1 },
+      { item: "Dagger", quantity: 1 },
+      { item: "Leather Jerkin", quantity: 1 },
+    ],
     levelRewards: MARTIAL_REWARDS,
   },
 ];
@@ -228,8 +251,19 @@ export const seedProfessions = async () => {
       `Powers not found: ${[...new Set(missing)].join(", ")} — seed the powers first (npm run seed)`,
     );
   }
+  const items = await Item.find({}, "name");
   const seeds = professionSeeds.map(({ hpPerLevel, mpPerLevel, ...profession }) => ({
     ...profession,
+    // startingItems hold Item names above, in the order they're equipped
+    startingItems: profession.startingItems.map((entry) => {
+      const item = items.find((i) => i.name === entry.item);
+      if (!item) {
+        throw new Error(
+          `Item "${entry.item}" not found — seed the items first (npm run seed)`,
+        );
+      }
+      return { ...entry, item: item._id };
+    }),
     levelRewards: profession.levelRewards.map((reward) => ({
       ...reward,
       // Level 1 is the class's base HP and MP, so growth starts at level 2

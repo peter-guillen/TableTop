@@ -30,7 +30,6 @@ Raised by the classless designer ([CLASSLESS.md](CLASSLESS.md)). The recommendat
 - **`[CL-5]` Several paths of one class.** Allowed, since each path costs picks (recommended), or one path per class?
 - **`[CL-6]` Momentum max +1 at L10.** The current classless track grants it (§4) and no profession does. Drop it and give a free stat bump instead (recommended, so the two modes stay comparable if they're ever mixed), or keep it as classless flavor?
 - **`[CL-7]` Unique-core table rule.** Add an optional rule that no two players take the same core trait (recommended, off by default), or leave it out?
-- **`[CL-8]` Starting items.** Take any one profession's starting items (recommended), or a separate classless kit?
 
 ## Items
 
@@ -45,7 +44,7 @@ Raised by the power designer ([POWER_CATALOG.md](POWER_CATALOG.md)).
 - **`[PQ-5]` A taunt condition.** Challenge (NOE-70) and Challenger's Mark (TRT-02) want "−2 Accuracy against anyone but me". Should that be a new `taunted` condition, or stay a stat modifier in the description?
 - **`[PQ-6]` Forced movement.** Push and pull have no rule. Proposal: a Save, 10 ft at T0–T1, 20 ft at T2+, and not counted as a condition.
 - **`[PQ-7]` Unarmed strikes.** There's no property for fists, so unarmed characters can't use techniques. Is Brawler (TRT-32) the right fix, or should "unarmed" be a property?
-- **`[PQ-8]` Shields and Evasion.** `shield` is now a weapon property (user decision, 2026-11-28; GAME_RULES §10), so shields offer Shield Bash (TEC-57) and Shield Slam (TEC-58). Still open: does a shield still give Evasion? Shield Breaker (TEC-22) assumes it does.
+- **`[PQ-8]` Shield Breaker.** Shields don't give Evasion (user decision, 2026-12-09; GAME_RULES §10). Still open: Shield Breaker (TEC-22) assumes they do. What should it do instead?
 - **`[PQ-9]` At-wills at higher tiers.** *Handed to the balancer.* §9 says at-wills are "one dice step below the tier's costed powers." Do at-wills scale (T2 at-will 2d6, T3 2d8, T4 3d8), or do they stay at 1d8? And is an at-will area power allowed, at 1d6?
 - **`[PQ-10]` Seize the Will (NOE-21).** Choosing a target's action is stronger than incapacitated, so I put it at T4 with concentration. Where does it go on the severity ladder?
 - **`[PQ-11]` Resistances from spells.** Does a spell-granted resistance (WAR-02) count toward the gear resistance cap? I assumed it doesn't, since it's not gear, but it lasts only 10 minutes with concentration.

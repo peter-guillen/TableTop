@@ -72,11 +72,36 @@ export default async function globalSetup() {
   const swift = await post("/api/powers", { ...trait, name: "Swift" });
   const calm = await post("/api/powers", { ...trait, name: "Calm" });
 
-  await post("/api/species", { name: "Riverfolk", description: "Test species." });
-  await post("/api/backgrounds", { name: "Sailor", description: "Test background." });
+  const gills = await post("/api/powers", { ...trait, name: "Gills" });
+  const item = { description: "An item for the browser tests.", rarity: "common" };
+  const spear = await post("/api/items", {
+    ...item,
+    name: "Boat Spear",
+    category: "weapon",
+    handedness: "one_handed",
+  });
+  const compass = await post("/api/items", {
+    ...item,
+    name: "Brass Compass",
+    category: "trinket",
+  });
+
+  await post("/api/species", {
+    name: "Riverfolk",
+    description: "Test species.",
+    traits: [gills._id],
+  });
+  await post("/api/backgrounds", {
+    name: "Sailor",
+    description: "Test background.",
+    skillProficiencies: ["survival"],
+    startingItems: [{ item: compass._id, quantity: 1 }],
+  });
   await post("/api/professions", {
     name: "Warden",
     description: "Test class.",
+    skillProficiencies: ["nature"],
+    startingItems: [{ item: spear._id, quantity: 1 }],
     levelRewards: [
       {
         level: 1,

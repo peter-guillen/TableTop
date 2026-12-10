@@ -4,6 +4,7 @@
 // swaps them for _ids.
 import {
   STATS,
+  DAMAGE_TYPES,
   EFFECT_TYPES,
 } from "../../shared/constants/constants.js";
 
@@ -779,6 +780,64 @@ export const traitsGeneral = [
       resource: "hp",
       cost: 2,
     },
+    requirements: {
+      minLevel: 1,
+    },
+  },
+  // TRT-273
+  {
+    name: "Versatile",
+    kind: "trait",
+    description: "You have 1 extra skill rank to spend",
+    bonusSkillRanks: 1,
+    requirements: {
+      minLevel: 1,
+    },
+  },
+  // TRT-274
+  {
+    name: "Dragon Breath",
+    kind: "trait",
+    description:
+      "Breathe fire in a 15 ft cone. Each creature in it saves or takes 2d6 fire damage.",
+    targeting: {
+      targetCategory: "point",
+      shape: "cone",
+      size: 15,
+    },
+    effectType: EFFECT_TYPES.DAMAGE,
+    healthEffects: [
+      {
+        direction: "damage",
+        damageType: DAMAGE_TYPES.FIRE,
+        diceCount: 2,
+        diceSize: 6,
+      },
+    ],
+    activation: {
+      action: "major_action",
+    },
+    recharge: "long_rest",
+    offensiveStat: STATS.DOMINANCE,
+    requirements: {
+      minLevel: 1,
+    },
+  },
+  // TRT-275
+  {
+    name: "Noble Bearing",
+    kind: "trait",
+    description:
+      "Once per session, gain an audience or a night's lodging with someone of rank",
+    requirements: {
+      minLevel: 1,
+    },
+  },
+  // TRT-276
+  {
+    name: "Handy",
+    kind: "trait",
+    description: "Repair one broken nonmagical item during a short rest",
     requirements: {
       minLevel: 1,
     },

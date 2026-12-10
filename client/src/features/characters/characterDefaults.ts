@@ -46,5 +46,5 @@ export const defaultCharacterFormData: CharacterInput = {
     spells: [],
     traits: [],
   },
-  skills: [],
+  skillRanks: [],
 };

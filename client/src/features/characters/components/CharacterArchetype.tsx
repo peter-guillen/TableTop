@@ -1,4 +1,6 @@
-import type { CharacterArchetypeProps } from "../charactersTypes";
+import { useState } from "react";
+
+import type { CharacterArchetypeProps, Id } from "../charactersTypes";
 import { defaultProgression, defaultStats } from "../characterDefaults";
 
 export const CharacterArchetype = ({
@@ -7,19 +9,60 @@ export const CharacterArchetype = ({
   species,
   backgrounds,
   professions,
+  items,
+  isEditing,
 }: CharacterArchetypeProps) => {
-  const { origin, archetype, mode, progression, powers } = formData;
+  const { origin, archetype, mode, progression, powers, skillRanks } =
+    formData;
+  // Classless characters start with the gear of any one class
+  const [gearClass, setGearClass] = useState<Id | undefined>(undefined);
 
   // Changing track wipes claimed rewards, so ask first once there is progress to lose
   const hasProgress =
     progression.claimedLevel > 0 ||
     progression.level > 1 ||
-    powers.spells.length + powers.traits.length > 0;
+    powers.spells.length + powers.traits.length + skillRanks.length > 0;
   const confirmReset = () =>
     !hasProgress ||
     window.confirm(
-      "Changing this resets level, powers and stats back to the start. Continue?",
+      "Changing this resets level, powers, skills and stats back to the start. Continue?",
     );
+
+  // What a new character carries: the class's gear, then the background's. A
+  // saved character may have lost or sold some, so its gear is left alone.
+  function startingInventory(classId?: Id, backgroundId?: Id) {
+    if (isEditing) return {};
+    return {
+      inventory: [
+        ...(professions.find((p) => p._id === classId)?.startingItems ?? []),
+        ...(backgrounds.find((b) => b._id === backgroundId)?.startingItems ??
+          []),
+      ].map(({ item, quantity }) => ({ item, quantity })),
+    };
+  }
+
+  // Equips the class's armor, its first weapon, and a shield or other
+  // off-hand-only weapon. The rest stays in the inventory.
+  function startingEquipment(classId?: Id) {
+    if (isEditing) return {};
+    const gear = (
+      professions.find((p) => p._id === classId)?.startingItems ?? []
+    ).map(({ item }) => items.find((i) => i._id === item));
+    const main = gear.find(
+      (i) => i?.category === "weapon" && i.handedness !== "off_hand_only",
+    );
+    const off =
+      main?.handedness === "two_handed"
+        ? main
+        : gear.find((i) => i?.handedness === "off_hand_only");
+    return {
+      equipment: {
+        weapons: { mainHand: main?._id ?? null, offHand: off?._id ?? null },
+        armor: gear.find((i) => i?.category === "armor")?._id ?? null,
+        accessories: [],
+      },
+    };
+  }
 
   const selectClasses =
     "bg-transparent border-none text-stone-900 dark:text-white text-xs font-semibold outline-none cursor-pointer w-full mt-0.5 leading-tight";
@@ -43,7 +86,11 @@ export const CharacterArchetype = ({
                 progression: defaultProgression,
                 stats: defaultStats,
                 powers: { spells: [], traits: [] },
+                skillRanks: [],
+                ...startingInventory(undefined, origin.background),
+                ...startingEquipment(),
               });
+              setGearClass(undefined);
             }}
             className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wide transition-all duration-150 ${
               mode === m
@@ -90,6 +137,10 @@ export const CharacterArchetype = ({
           onChange={(e) =>
             patchForm({
               origin: { ...origin, background: e.target.value || undefined },
+              ...startingInventory(
+                mode === "classless" ? gearClass : archetype.profession,
+                e.target.value,
+              ),
             })
           }
         >
@@ -121,10 +172,41 @@ export const CharacterArchetype = ({
                 progression: defaultProgression,
                 stats: defaultStats,
                 powers: { spells: [], traits: [] },
+                skillRanks: [],
+                ...startingInventory(e.target.value, origin.background),
+                ...startingEquipment(e.target.value),
               });
             }}
           >
             <option value="">Select class</option>
+            {professions.map((p) => (
+              <option key={p._id} value={p._id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {mode === "classless" && !isEditing && (
+        <div className={`${fieldClasses} flex-1 min-w-[100px]`}>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
+            Starting Gear
+          </p>
+          <select
+            aria-label="Starting gear"
+            className={selectClasses}
+            value={gearClass ?? ""}
+            onChange={(e) => {
+              const classId = e.target.value || undefined;
+              setGearClass(classId);
+              patchForm({
+                ...startingInventory(classId, origin.background),
+                ...startingEquipment(classId),
+              });
+            }}
+          >
+            <option value="">Select a class's gear</option>
             {professions.map((p) => (
               <option key={p._id} value={p._id}>
                 {p.name}

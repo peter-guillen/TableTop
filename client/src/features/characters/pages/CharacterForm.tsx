@@ -91,6 +91,8 @@ export const CharacterForm = () => {
         // Classless characters saved before 2026-12-09 have no archetype
         archetype: character.archetype ?? {},
         progression: { ...defaultProgression, ...character.progression },
+        // Characters saved before skill ranks have none
+        skillRanks: character.skillRanks ?? [],
       });
     }
   }, [isEditing, character]);
@@ -221,6 +223,8 @@ export const CharacterForm = () => {
             species={species}
             backgrounds={backgrounds}
             professions={professions}
+            items={items}
+            isEditing={isEditing}
           />
         </div>
 

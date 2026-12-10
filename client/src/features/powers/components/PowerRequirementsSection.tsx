@@ -21,6 +21,7 @@ interface PowerRequirementsSectionProps {
   weaponTags: string[];
   weaponTagOptions: string[];
   grantedPowers: string[];
+  bonusSkillRanks: number;
   allPowers: PowerOption[];
 
   onRequirementsChange: <K extends keyof Requirements>(
@@ -28,6 +29,7 @@ interface PowerRequirementsSectionProps {
     value: Requirements[K],
   ) => void;
   onGrantedPowersChange: (value: string[]) => void;
+  onBonusSkillRanksChange: (value: number) => void;
 }
 
 export const PowerRequirementsSection = ({
@@ -37,9 +39,11 @@ export const PowerRequirementsSection = ({
   weaponTags,
   weaponTagOptions,
   grantedPowers,
+  bonusSkillRanks,
   allPowers,
   onRequirementsChange,
   onGrantedPowersChange,
+  onBonusSkillRanksChange,
 }: PowerRequirementsSectionProps) => {
   // Only Trait-kind powers can be required as prerequisites
   const traitOptions = allPowers.filter((p) => p.kind === "trait");
@@ -146,6 +150,23 @@ export const PowerRequirementsSection = ({
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {/* Bonus skill ranks — trait-only, like Granted Powers below */}
+        {kind === "trait" && (
+          <div>
+            <label htmlFor="bonusSkillRanks" className={`${formLabel} mb-2`}>
+              Extra Skill Ranks
+            </label>
+            <input
+              id="bonusSkillRanks"
+              type="number"
+              min="0"
+              value={bonusSkillRanks}
+              onChange={(e) => onBonusSkillRanksChange(Number(e.target.value))}
+              className={`${formInput} md:w-1/3`}
+            />
           </div>
         )}
 

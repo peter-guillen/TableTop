@@ -96,6 +96,8 @@ export interface Power {
 
   requirements: Requirements;
   grantedPowers: string[];
+  // Traits only: extra skill ranks to spend
+  bonusSkillRanks?: number;
 
   createdAt?: string;
   updatedAt?: string;

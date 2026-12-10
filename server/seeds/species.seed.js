@@ -1,8 +1,10 @@
 import Species from "../domains/species/species.model.js";
+import Power from "../domains/powers/power.model.js";
 import { STATS } from "../shared/constants/constants.js";
 
 // Every species gives +1 to two combat stats, or 10 points of HP and MP
-// (docs/design/GAME_RULES.md section 2)
+// (docs/design/GAME_RULES.md section 2).
+// Traits hold Power names here; seedSpecies swaps them for real _ids.
 export const speciesSeeds = [
   {
     name: "Human",
@@ -13,7 +15,7 @@ export const speciesSeeds = [
       { stat: STATS.MP_MAX, value: 5, description: "Human ambition" },
     ],
     resistances: [],
-    traits: [], // e.g. "Versatile" — extra talent point at creation
+    traits: ["Versatile"],
   },
   {
     name: "Elf",
@@ -24,7 +26,7 @@ export const speciesSeeds = [
       { stat: STATS.EVASION, value: 1, description: "Elven grace" },
     ],
     resistances: [],
-    traits: [], // e.g. "Keen Senses"
+    traits: ["Keen Senses"],
   },
   {
     name: "Dwarf",
@@ -34,7 +36,7 @@ export const speciesSeeds = [
       { stat: STATS.RESOLVE, value: 1, description: "Dwarven stubbornness" },
     ],
     resistances: [{ damageType: "poison", rule: "resistance" }],
-    traits: [], // e.g. "Stonecunning"
+    traits: ["Stonecunning"],
   },
   {
     name: "Orc",
@@ -44,7 +46,7 @@ export const speciesSeeds = [
       { stat: STATS.RESILIENCE, value: 1, description: "Orcish hide" },
     ],
     resistances: [],
-    traits: [], // e.g. "Relentless"
+    traits: ["Ancestral Fury"],
   },
   {
     name: "Dragonkin",
@@ -55,13 +57,26 @@ export const speciesSeeds = [
       { stat: STATS.MIGHT, value: 1, description: "Draconic strength" },
     ],
     resistances: [{ damageType: "fire", rule: "resistance" }],
-    traits: [], // e.g. "Draconic Breath" — likely grants a Power ref once Traits exist
+    traits: ["Dragon Breath"],
   },
 ];
 
 export const seedSpecies = async () => {
+  const powers = await Power.find({}, "name");
+  const seeds = speciesSeeds.map((species) => ({
+    ...species,
+    traits: species.traits.map((name) => {
+      const power = powers.find((p) => p.name === name);
+      if (!power) {
+        throw new Error(
+          `Power "${name}" not found — seed the powers first (npm run seed)`,
+        );
+      }
+      return power._id;
+    }),
+  }));
   await Species.deleteMany({});
-  const created = await Species.insertMany(speciesSeeds);
+  const created = await Species.insertMany(seeds);
   console.log(`Seeded ${created.length} species.`);
   return created;
 };

@@ -162,6 +162,10 @@ export interface Constants {
 
   MAX_LEVEL: number;
   LEVEL_ONE_STAT_CAP: number;
+  SKILL_RANK_BONUS: number;
+  // One entry per level, starting at level 1
+  SKILL_RANK_CAPS: number[];
+  CLASSLESS_SKILL_RANKS: number;
   BASE_MOM_MAX: number;
   CLASSLESS_BASE_STATS: { stat: Stats; value: number }[];
   CLASSLESS_LEVEL_REWARDS: LevelReward[];
