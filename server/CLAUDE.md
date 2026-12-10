@@ -10,6 +10,7 @@ npm test                    # vitest run
 npx vitest run domains/powers/power.service.test.js   # single file
 npx vitest run -t "login sets a first-party cookie"   # single test by name
 npm run test:coverage
+npm run test:db             # tests against a real MongoDB on this machine (see Tests below)
 npm run seed                # load all game data; WIPES each collection first (see Seeds below)
 npm run seed -- species items   # only these seeds
 ```
@@ -61,11 +62,12 @@ npm run seed -- species items   # only these seeds
 ## Tests
 
 - **Add or update Vitest tests with every server behavior change**, and show the `npm test` output.
+- **`npm run test:db`** runs `db-tests/*.db.test.js`: the real app and a real MongoDB on `127.0.0.1:27017`, nothing mocked. They **empty the `rpghub_test` database**; its address is written out in each file so they can't reach another one. Put a test there when the point is what MongoDB does (unique indexes, upserts, sorting, `populate`), and run them after changing a model, an index or a route's permissions. A new content domain gets an entry in `content.db.test.js`.
 - Service tests: `vi.mock` the model and `shared/utils/logger.js`, then assert on both the return value and the `logAction` call. See `domains/powers/power.service.test.js`.
 - Controller tests: mock the service.
 - Route/middleware tests: use supertest against the real `app`, `vi.spyOn` the model methods, and `vi.stubEnv` for `NODE_ENV`/`JWT_SECRET`. Restore everything in `afterEach`. See `domains/auth/auth.routes.test.js`.
 - Start one server per test file with `app.listen(0, "127.0.0.1")` in `beforeAll` (close it in `afterAll`) and call `request(server)`, not `request(app)`. `request(app)` listens on all interfaces but connects to 127.0.0.1, so on macOS another process on the same port can answer, which shows up as a stray 404. Written out in each file, no shared helper.
-- CI (`.github/workflows/ci.yml`) runs `npm test` on every PR and push to `main`.
+- CI (`.github/workflows/ci.yml`) runs `npm test` and `npm run test:db` on every PR and push to `main`.
 
 ## Seeds
 
