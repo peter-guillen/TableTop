@@ -185,6 +185,36 @@ describe("a player's own characters", () => {
     expect((await sam.get("/api/characters")).body).toEqual([]);
   });
 
+  it("are deleted with their owner's account, and nobody else's are", async () => {
+    const casey = await User.create({
+      username: "casey",
+      email: "casey@example.com",
+      password: "a-good-password",
+    });
+    const caseyAgent = request.agent(server);
+    await caseyAgent
+      .post("/api/auth/login")
+      .send({ email: "casey@example.com", password: "a-good-password" });
+    for (const name of ["Ash", "Birch"]) {
+      await caseyAgent
+        .post("/api/characters")
+        .send({ identity: { name }, mode: "classless" });
+    }
+    await robin
+      .post("/api/characters")
+      .send({ identity: { name: "Maren" }, mode: "classless" });
+    expect(await Character.countDocuments()).toBe(3);
+
+    // Only an admin can, and a refusal deletes nothing
+    expect((await robin.delete(`/api/users/${casey._id}`)).status).toBe(403);
+    expect(await Character.countDocuments()).toBe(3);
+
+    expect((await admin.delete(`/api/users/${casey._id}`)).status).toBe(200);
+    expect(await User.findById(casey._id)).toBeNull();
+    const left = await Character.find({}).lean();
+    expect(left.map((character) => character.identity.name)).toEqual(["Maren"]);
+  });
+
   it("need an account that may play", async () => {
     const character = { identity: { name: "Maren" }, mode: "classless" };
 

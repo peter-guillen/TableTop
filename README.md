@@ -114,6 +114,8 @@ npm run dev
 npm run dev
 ```
 
+The server's `npm run dev` restarts on every save using Node's `--watch-path`, which Node supports on macOS and Windows only. On Linux, use `npm start` and restart it yourself.
+
 New accounts are regular users. To make yourself an admin, sign up in the app and then run:
 
 ```bash
