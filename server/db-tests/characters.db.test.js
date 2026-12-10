@@ -6,6 +6,7 @@ import User from "../domains/users/user.model.js";
 import Power from "../domains/powers/power.model.js";
 import Profession from "../domains/professions/profession.model.js";
 import Character from "../domains/characters/character.model.js";
+import Condition from "../domains/conditions/condition.model.js";
 import ActivityLog from "../domains/activity/activity.model.js";
 
 // Real app, real MongoDB, nothing replaced. The address is written out, with
@@ -325,5 +326,39 @@ describe("the power rules, with saved powers and classes", () => {
       { _id: ids.Spark },
       { $set: { "requirements.minLevel": 1 } },
     );
+  });
+});
+
+describe("play mode", () => {
+  it("saves HP and conditions without logging, and full HP as nothing", async () => {
+    const { body: created } = await robin
+      .post("/api/characters")
+      .send({ identity: { name: "Wren" }, mode: "classless" });
+    await ActivityLog.deleteMany({});
+    const prone = await Condition.create({ name: "prone" });
+    const url = `/api/characters/${created._id}`;
+
+    const hurt = await robin.patch(url).send({
+      stats: { resources: { hp: 7, mom: 2 } },
+      conditions: [prone._id],
+    });
+    expect(hurt.status).toBe(200);
+    let { body } = await robin.get(url);
+    expect(body.stats.resources).toEqual({ hp: 7, mom: 2 });
+    expect(body.conditions).toEqual([String(prone._id)]);
+
+    await robin
+      .patch(url)
+      .send({ stats: { resources: { mom: 0 } }, conditions: [] });
+    ({ body } = await robin.get(url));
+    expect(body.stats.resources).toEqual({ mom: 0 });
+    expect(body.conditions).toEqual([]);
+    expect(await ActivityLog.countDocuments()).toBe(0);
+
+    // Together with anything else, it's an edit
+    await robin
+      .patch(url)
+      .send({ stats: { resources: { hp: 3, mom: 0 } }, identity: { name: "Lark" } });
+    expect(await ActivityLog.countDocuments()).toBe(1);
   });
 });

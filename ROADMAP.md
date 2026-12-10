@@ -13,7 +13,7 @@ Check items off as they land; delete ones that become irrelevant.
 1. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
 2. Item 27 and the open housekeeping tasks (Peter).
 
-**On hold** (new features, nice to have): item 36 (character tracker), item 37 (sharing) and item 41 (conditions page).
+**On hold** (new features, nice to have): item 37 (sharing) and item 41 (conditions page). Item 36 (character tracker) was taken off hold and finished on 2026-12-09.
 
 ## Baseline
 
@@ -188,9 +188,12 @@ Check items off as they land; delete ones that become irrelevant.
 
 ## 6. On hold: new features
 
-- [ ] **36. Character tracker.** Finish the builder, then add a live tracker for HP, MP and conditions during play.
+- [x] **36. Character tracker.** Finish the builder, then add a live tracker for HP, MP and conditions during play.
   - [x] Finish the builder (2026-12-09): stats (PR #51), origin traits, starting gear and skill ranks (PR #54), then an inventory, accessories and a corrected rules page (`feat/builder-gear`). **Decided (2026-12-09):** characters equip only what they carry, and players can add any item at any time.
-  - [ ] Live tracker.
+  - [x] Live tracker on the character sheet (`feat/play-mode`, 2026-12-09): HP with damage and healing, MP, Momentum, short and long rests, conditions, and a Use button that pays a power's cost. Every change saves on its own.
+  - **Decided (2026-12-09):** conditions show their rules and don't change stats, and play changes aren't written to the activity log.
+  - The condition descriptions now match GAME_RULES section 12. `server/scripts/apply-condition-text.js` updates an existing database (dry run by default, `--apply` to write).
+  - Not tracked: how often a once-per-rest power or item was used.
 - [ ] **37. Sharing.** A public read-only character link and a PDF export.
 - [ ] **41. Conditions page.** The server sends all 14 conditions (`GET /api/conditions`), but no page lists them.
 

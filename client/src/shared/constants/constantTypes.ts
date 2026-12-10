@@ -167,6 +167,7 @@ export interface Constants {
   SKILL_RANK_CAPS: number[];
   CLASSLESS_SKILL_RANKS: number;
   MAX_ACCESSORIES: number;
+  SHORT_REST_RECOVERY: number;
   BASE_MOM_MAX: number;
   CLASSLESS_BASE_STATS: { stat: Stats; value: number }[];
   CLASSLESS_LEVEL_REWARDS: LevelReward[];

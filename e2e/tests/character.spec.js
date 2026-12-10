@@ -93,6 +93,29 @@ test("a player builds a character and levels it up", async ({ page }) => {
   await page.reload();
   await expect(page.getByText("Spells (1/4)")).toBeVisible();
 
+  // Play mode: changes save on their own. 30 HP is the class's 25 plus 5 claimed
+  await expect(page.getByText("30 HP · 10 MP left")).toBeVisible();
+  await page.getByLabel("Damage or healing").fill("12");
+  await page.getByRole("button", { name: "Damage", exact: true }).click();
+  await page.getByRole("button", { name: "Use Spark for 2 MP" }).click();
+  await page.getByRole("button", { name: "Raise Momentum" }).click();
+  // The last of these saves carries every change
+  const lastSave = page.waitForResponse(
+    (response) =>
+      response.request().method() === "PATCH" &&
+      response.request().postDataJSON().conditions.length === 1,
+  );
+  await page.getByLabel("Add a condition").selectOption({ label: "prone" });
+  expect((await lastSave).status()).toBe(200);
+
+  await page.reload();
+  await expect(page.getByText("18 HP · 8 MP left")).toBeVisible();
+  await expect(
+    page.getByText("Standing up costs half your speed."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Short rest" }).click();
+  await expect(page.getByText("25 HP · 10 MP left")).toBeVisible();
+
   await page.getByRole("link", { name: "Back to Characters" }).click();
   await expect(page.getByText("Maren")).toBeVisible();
 });

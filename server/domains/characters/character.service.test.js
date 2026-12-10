@@ -163,6 +163,27 @@ describe("updateCharacter", () => {
     expect(character.set.mock.calls).toEqual([["mode", "classless"]]);
   });
 
+  it("doesn't log changes made during play, unless something else changed too", async () => {
+    const character = loaded(mockCharacter);
+    Character.findOne.mockResolvedValue(character);
+    const play = {
+      stats: { resources: { hp: 12, mom: 1 } },
+      conditions: ["condition123"],
+    };
+
+    const result = await updateCharacter("character123", play, mockUserId);
+    expect(result).toEqual({ ...mockCharacter, ...play });
+    expect(character.save).toHaveBeenCalled();
+    expect(logAction).not.toHaveBeenCalled();
+
+    await updateCharacter(
+      "character123",
+      { stats: { resources: { mom: 0 } }, identity: { name: "Aria II" } },
+      mockUserId,
+    );
+    expect(logAction).toHaveBeenCalledTimes(1);
+  });
+
   it("doesn't log when the save is refused", async () => {
     const character = loaded(mockCharacter);
     character.save.mockRejectedValue(new Error("Fireball requires level 4"));

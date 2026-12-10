@@ -11,11 +11,16 @@ const ALLOWED_FIELDS = [
   "archetype",
   "progression",
   "stats",
+  "conditions",
   "inventory",
   "equipment",
   "powers",
   "skillRanks",
 ];
+
+// What changes during play. Saving only these isn't logged, or every hit and
+// spell would add an entry (decided 2026-12-09).
+const PLAY_FIELDS = ["stats", "conditions"];
 
 // Every query is scoped to the owner, so a player only ever sees or changes
 // their own characters.
@@ -60,6 +65,7 @@ const updateCharacter = async (id, updateData, userId) => {
 
   const before = character.toObject();
   const stored = JSON.parse(JSON.stringify(before));
+  const changed = [];
   for (const [key, value] of Object.entries(allowed)) {
     // The form sends the whole character back. Mongoose marks a nested section
     // as modified even when it's set to the same values, which would run the
@@ -68,9 +74,12 @@ const updateCharacter = async (id, updateData, userId) => {
     // set(key, value) replaces the whole section, so a field the player cleared
     // (like age) goes away. set(allowed) would merge and keep it.
     character.set(key, value);
+    changed.push(key);
   }
   await character.save();
   const after = character.toObject();
+  if (changed.length > 0 && changed.every((key) => PLAY_FIELDS.includes(key)))
+    return after;
 
   await logAction({
     userId,
