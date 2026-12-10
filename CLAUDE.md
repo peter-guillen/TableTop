@@ -35,8 +35,8 @@ Install and run each package from its own directory (`npm install`, `npm run dev
 
 ## Roadmap
 
-Cleanup goals, in priority order, are in [ROADMAP.md](ROADMAP.md). Check it before starting cleanup work, and tick items off when they're done.
+What's left to do, in order, is in [ROADMAP.md](ROADMAP.md). Finished items and the decisions behind them are in [docs/ROADMAP_DONE.md](docs/ROADMAP_DONE.md). When an item is done, move it there. It keeps its number, because code comments refer to it ("ROADMAP item 22").
 
-## Known issues
+## README
 
-- The README overclaims in places (see ROADMAP item 11). For example, it says `PORT=5000`, but the code and the Vite proxy use 1234. Trust the code. Don't add README claims the code doesn't back up.
+It's written for people viewing the project for a job, and it claims only what the code does. Don't add README claims the code doesn't back up, and update it when a feature it describes changes.

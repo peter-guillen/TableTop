@@ -2,41 +2,50 @@
 
 [![CI](https://github.com/peter-guillen/TableTop/actions/workflows/ci.yml/badge.svg)](https://github.com/peter-guillen/TableTop/actions/workflows/ci.yml)
 
-A full-stack TTRPG companion application for browsing, managing, and building around RPGHub's custom RPG system — powers, items, species, backgrounds, professions, and character creation. Built as a portfolio project to demonstrate deliberate backend architecture, not just CRUD plumbing.
+A companion app for a tabletop RPG I designed: browse the game's library, build a character, and run it during play. Built with React, TypeScript, Node, Express and MongoDB.
 
-**Live app:** https://rpgtabletop.netlify.app/
+**[Open the live app](https://rpgtabletop.netlify.app/)** and click **Try the demo** on the login page. No sign-up needed.
 
 ![The character builder: a level 3 Elf Wizard choosing spells, with stats, gear and level progress alongside](docs/images/character-builder.png)
 
-| Character sheet | Powers library | Admin dashboard |
+| Playing a character | Powers library | Admin dashboard |
 | --- | --- | --- |
 | ![A character during play: HP, MP and Momentum controls, rests, an active condition, and powers with Use buttons](docs/images/character-sheet.png) | ![The searchable list of powers](docs/images/powers.png) | ![Content totals, recent activity and users by role](docs/images/admin.png) |
 
-## Why this project is more than a CRUD app
+## What it does
 
-Most "TTRPG database" projects stop at models and endpoints. RPGHub is built around the actual design problems that show up once a domain gets complex:
+- **Library:** more than 680 powers, plus items, species, backgrounds, classes and conditions, with search and filters. Open to everyone.
+- **Character builder:** pick a species, background and class, or play without a class, then level up to 10. Stats are added up from every choice, and the builder explains why something isn't allowed yet.
+- **Play mode:** track HP, MP, Momentum and conditions, take rests, and use a power to pay its cost. Every change saves by itself.
+- **Admin tools:** editors, moderators and admins manage the game's content and users, with a log of who changed what.
 
-- **Domain-Driven Design backend.** The server was migrated from a flat MVC structure to a DDD architecture once the project grew to 11 domains, with clear separation between domain logic and infrastructure concerns.
-- **Deliberate schema modeling, not just Mongoose defaults.** The `Power` schema separates effects into three independent arrays (`healthEffects`, `statModifiers`, `conditions`) rather than one generic "effect" blob — `statModifiers` unifies buffs and debuffs through signed values instead of duplicating logic, and `Condition` was graduated from an embedded blob into its own referenced domain model once it needed independent lifecycle and reuse across powers.
-- **Embedded vs. referenced, decided per case.** Document relationships (snapshot vs. live-reference, embed vs. reference) are chosen deliberately based on whether data needs to move with its parent or stay live and shared — not defaulted to whichever Mongoose pattern is easiest to write. The reasoning and the costs are in [docs/SCHEMA_DECISIONS.md](docs/SCHEMA_DECISIONS.md).
-- **State architecture matches the data's shape.** Server data goes through RTK Query: one base API holds the shared setup (credentials, cache tags, 401 handling), and each domain injects its own endpoints. Everything else is local `useState`. There are no hand-written Redux slices, because no state needed one.
-- **Shared constants without a shared codebase.** Because frontend and backend deploy independently (Netlify + Railway), backend constants are exposed through a dedicated `/api/constants` RTK Query endpoint instead of being duplicated or fragile-imported across the split deployment.
+## What to look at in the code
 
-## Tech Stack
+- **The game rules run on the server.** The builder shows what's allowed, but the server checks it again, so an edited request can't save a level 1 character with a level 5 spell. See [character.model.js](server/domains/characters/character.model.js).
+- **Sessions can be ended.** Logging out revokes that device's token, and changing a password logs out every other device. Login and signup are rate limited per visitor, even though every request arrives through Netlify. See [checkAuthenticated.js](server/shared/middlewares/checkAuthenticated.js) and [clientIpKey.js](server/shared/middlewares/clientIpKey.js).
+- **What to embed, reference or copy is decided case by case.** The reasons, and what each choice costs, are in [SCHEMA_DECISIONS.md](docs/SCHEMA_DECISIONS.md).
+- **One permission map.** Routes check permissions such as `content:edit`, never role names, and the client gets the user's permissions from the server. See [permissions.js](server/shared/constants/permissions.js).
+- **Tests at four levels:** server units, the real API against a real MongoDB, React components, and whole flows in a browser. All of them run on every pull request.
 
-**Frontend:** React + Vite, TypeScript, Redux Toolkit / RTK Query, Tailwind CSS
-**Backend:** Node.js + Express (JavaScript, ES modules), MongoDB + Mongoose, Domain-Driven Design architecture
-**Auth:** JWT with session cookies
-**Testing:** Vitest (backend unit tests for services, controllers, and middleware, plus API tests against a real MongoDB), plus React Testing Library on the client (route guards, login, character builder rules) and Playwright browser tests for the main flows
-**Deployment:** MongoDB Atlas · Netlify (frontend) · Railway (backend)
+## How I built this
 
-## Features
+I started this project in February 2024, while I was teaching myself to code. For almost three years it was how I learned React, Express, MongoDB and, later on, TypeScript. That was mostly trial and error, documentation and Stack Overflow, with a few AI prompts along the way. The [About page](https://rpgtabletop.netlify.app/about) tells that story.
 
-- **Power / Item / Species / Background / Profession Library** — browsable, searchable catalogs of custom game content
-- **Admin Panel** — full CRUD for game content management, gated by role
-- **Character Builder** — composes data across multiple library domains into a single character state
-- **JWT Authentication** — session-cookie-based auth persistence
-- **Dark/Light Theme** — persisted via cookies
+In November 2026 I decided to learn how to work with AI properly, and started building with Claude Code. This project is how I'm learning it. Every commit it helped with says so ("Co-Authored-By: Claude").
+
+- **My part:** the game's rules and direction, what gets built and in what order, and the choices between approaches, such as how data is stored and what happens when something fails. I also set the working rules it follows ([CLAUDE.md](CLAUDE.md)): ask before choosing, keep the code plain, and show the real test results.
+- **Claude's part:** most of the code and tests in those commits, drafts of game content and balancing for me to approve, and finding problems for me to decide on.
+- **How it's checked:** every change now goes through a pull request with automated tests, and I merge it myself. The decisions are written down with their dates in the [finished roadmap items](docs/ROADMAP_DONE.md).
+
+## Tech stack
+
+| Part | Built with |
+| --- | --- |
+| Client | React 18, TypeScript, Redux Toolkit (RTK Query), React Router 7, Tailwind CSS, Vite |
+| Server | Node.js, Express, MongoDB with Mongoose (JavaScript) |
+| Login | JWT in an HttpOnly cookie |
+| Tests | Vitest, React Testing Library, Supertest, Playwright |
+| Hosting | Netlify (client), Railway (server), MongoDB Atlas |
 
 ## Architecture
 
@@ -66,38 +75,30 @@ flowchart LR
 ```
 
 - **The browser only talks to Netlify.** Netlify passes `/api` calls on to Railway, so the auth cookie stays first-party (iOS Safari blocks third-party cookies).
-- **Each domain has its own routes, controller, service and model**, from powers and items to characters and users. The services record every change to content and characters in an activity log.
-
-## Project Structure
+- **The server is organized by domain, in layers.** Each main domain, such as powers, items, characters or users, has its own routes, controller, service and model. The services record changes to content and characters in an activity log.
+- **The client and server share no code.** They're deployed separately, so game constants such as damage types live on the server, and the client loads them from `/api/constants`.
 
 ```
 server/
-├── domains/              # DDD-organized business domains (powers, items, characters, etc.)
-├── shared/
-│   └── middlewares/      # Authentication, authorization, and ID validation
-└── ...
+├── domains/        # one folder per domain: routes, controller, service, model, tests
+├── shared/         # login and permission checks, constants
+├── seeds/          # the game data
+└── db-tests/       # tests against a real MongoDB
 
-client/
-└── src/
-    ├── app/               # routes, layouts, top-level pages
-    ├── features/          # feature-driven modules (admin, powers, items, characters)
-    │   └── powers/
-    │       ├── api/       # RTK Query endpoints
-    │       └── pages/
-    └── shared/
+client/src/
+├── app/            # routes, layouts, general pages
+├── features/       # one folder per domain: API calls, components, pages
+└── shared/         # the API setup and small UI pieces
 
-e2e/                       # Playwright browser tests for both together
+e2e/                # browser tests for both together
 ```
 
-## Getting Started
-
-**Try the live demo:** click **Try the demo** on the login page, or log in with email `demo@rpghub.example` and password `demo`. The demo account is a regular user: it can browse the library and build characters.
+## Run it yourself
 
 ### Prerequisites
 
-- Node.js 20.19 or newer
-- MongoDB (local or Atlas account)
-- npm or yarn
+- Node.js 20.19 or newer, with npm
+- MongoDB, on your machine or on Atlas
 
 ### Installation
 
@@ -175,66 +176,31 @@ npm test
 
 The browser tests start their own server and client and use their own database, `rpghub_e2e`. See [e2e/README.md](e2e/README.md).
 
-## API Overview
+## API
 
-### Auth
+Reading the library needs no account. Everything else needs a login and the right permission.
 
-| Method | Endpoint             | Description       | Auth |
-| ------ | -------------------- | ----------------- | ---- |
-| POST   | `/api/users/register` | Register new user | No   |
-| POST   | `/api/auth/login`    | Login user        | No   |
-| POST   | `/api/auth/logout`   | Logout user       | Yes  |
-| GET    | `/api/auth/me`       | Get current user  | Yes  |
+| Endpoints | What they do | Who |
+| --- | --- | --- |
+| `GET /api/powers`, `GET /api/powers/:id` | Read the library | Everyone |
+| `POST /api/powers`, `PATCH /api/powers/:id` | Create and edit content | Editors and up |
+| `DELETE /api/powers/:id` | Delete content | Moderators and up |
+| `/api/characters` | Your own characters, and only yours | Users and up |
+| `/api/auth/login`, `/logout`, `/me` | Sessions | Everyone |
+| `/api/users` | Sign up and edit your own profile and password. Managing other users is for admins | Depends on the route |
+| `GET /api/activity` | Who changed what | Moderators and up |
+| `GET /api/constants` | Game constants for the client | Everyone |
+| `GET /api/health` | 200 when the database is connected, 503 when it isn't | Everyone |
 
-### Powers
+Items, species, backgrounds, professions (the classes) and conditions work like powers. So do articles, whose drafts only editors can see.
 
-| Method | Endpoint          | Description      | Auth       |
-| ------ | ----------------- | ---------------- | ---------- |
-| GET    | `/api/powers`     | Get all powers   | No         |
-| GET    | `/api/powers/:id` | Get single power | No         |
-| POST   | `/api/powers`     | Create power     | Editor+    |
-| PATCH  | `/api/powers/:id` | Update power     | Editor+    |
-| DELETE | `/api/powers/:id` | Delete power     | Moderator+ |
+**Roles:** new accounts are **users**, who can browse and build characters. **Editors** can also create and edit content, **moderators** can also delete it and read the activity log, and **admins** can also manage users. **Guests** can only browse.
 
-_(Items, species, backgrounds, professions, and conditions follow the same pattern.)_
+## What's next
 
-### Health
+A ready-made demo character, account deletion, and sharing a character with a link. The full list is in [ROADMAP.md](ROADMAP.md).
 
-| Method | Endpoint      | Description                                                    | Auth |
-| ------ | ------------- | -------------------------------------------------------------- | ---- |
-| GET    | `/api/health` | 200 when the server can reach MongoDB, 503 when it can't       | No   |
-
-### Constants
-
-| Method | Endpoint         | Description                                                                                                     | Auth |
-| ------ | ---------------- | --------------------------------------------------------------------------------------------------------------- | ---- |
-| GET    | `/api/constants` | Backend-owned constants, shared with the frontend at runtime rather than duplicated across the split deployment | No   |
-
-## User Roles
-
-- **Admin** — everything a moderator can do, plus managing users and roles
-- **Moderator** — everything an editor can do, plus deleting content and viewing the activity log
-- **Editor** — creates and edits game content
-- **User** — browses the library and builds characters (new accounts start here)
-- **Guest** — browses the library only
-
-## Development Status
-
-Live and in active development. The library, auth, admin tooling, character builder and live character tracker are deployed, with rate limiting, server-side validation and CI in place. Next are password reset by email and character sharing. See [ROADMAP.md](ROADMAP.md).
-
-## Contributing
-
-Issues and pull requests are welcome.
-
-1. Fork the project
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a pull request
-
-## Contact
-
-Questions or feedback — open an issue on GitHub.
+Found a bug or have a question? [Open an issue](https://github.com/peter-guillen/TableTop/issues).
 
 ## License
 
