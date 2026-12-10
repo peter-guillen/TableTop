@@ -17,11 +17,13 @@ import { useGetConstantsQuery } from "../../../shared/constants/api/constantsApi
 import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
 import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
+import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import type { CharacterInput, PatchForm } from "../charactersTypes";
 import {
   defaultCharacterFormData,
   defaultProgression,
 } from "../characterDefaults";
+import { getCharacterStats } from "../characterStats";
 import { ErrorMessage } from "../../../shared/components/ErrorMessage.tsx";
 import { LoadingSpinner } from "../../../shared/components/LoadingSpinner.tsx";
 
@@ -53,6 +55,12 @@ export const CharacterForm = () => {
     isLoading: professionsLoading,
     isError: professionsError,
   } = useGetAllProfessionsQuery();
+
+  const {
+    data: items = [],
+    isLoading: itemsLoading,
+    isError: itemsError,
+  } = useGetAllItemsQuery();
 
   const {
     data: constants,
@@ -92,6 +100,7 @@ export const CharacterForm = () => {
     speciesLoading ||
     backgroundsLoading ||
     professionsLoading ||
+    itemsLoading ||
     constantsLoading
   )
     return <LoadingSpinner />;
@@ -100,6 +109,7 @@ export const CharacterForm = () => {
     speciesError ||
     backgroundsError ||
     professionsError ||
+    itemsError ||
     constantsError ||
     !constants
   )
@@ -114,6 +124,13 @@ export const CharacterForm = () => {
   };
 
   const { identity, origin, archetype, mode, progression } = formData;
+  const totals = getCharacterStats(formData, {
+    species,
+    backgrounds,
+    professions,
+    items,
+    constants,
+  });
   const professionName =
     mode === "classless"
       ? "Classless"
@@ -227,6 +244,7 @@ export const CharacterForm = () => {
                 formData={formData}
                 patchForm={patchForm}
                 constants={constants}
+                totals={totals}
               />
             </div>
           </div>

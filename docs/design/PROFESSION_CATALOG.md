@@ -30,7 +30,7 @@ Stored as each profession's `statModifiers` (the model already accepts every sta
 | Magician    |   0   |    1     |     2     |     0      |  **3**  |    1    | 24  | 16  |  2   | Misdirection, never where you aim                                                          |
 | Summoner    |   0   |    1     |     2     |     1      |    0    |  **3**  | 24  | 16  |  0   | Strong will binds allies                                                                   |
 | Psychic     |   0   |    2     |   **3**   |     0      |    1    |    1    | 24  | 16  |  1   | Takes over minds                                                                           |
-| _Classless_ |   1   |    1     |     1     |     1      |    1    |    1    | 24  | 16  |  0   | Even spread, plus 1 free point. Has no profession, so this base needs a home in constants. |
+| _Classless_ |   1   |    1     |     1     |     1      |    1    |    1    | 24  | 16  |  0   | Even spread, plus 1 free point. Stored as `CLASSLESS_BASE_STATS` in `constants.js`, without the free point until `[CL-3]` is answered. |
 
 **Spread check:** each defense has a profession built around it (Knight for Resilience, Magician for Evasion, Paladin and Summoner for Resolve). Might, Accuracy and Dominance each lead for 2–3 professions.
 

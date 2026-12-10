@@ -198,6 +198,26 @@ export const MAX_LEVEL = 10;
 // Each character group starts with this many power slots; levelRewards[].slotIncreases add to it
 export const BASE_POWER_SLOTS = 3;
 
+// No combat stat can be above this at level 1, gear included
+export const LEVEL_ONE_STAT_CAP = 5;
+
+// Momentum maximum before any bonus. Current Momentum starts at 0.
+export const BASE_MOM_MAX = 5;
+
+// What a class's statModifiers are to a classed character
+// (docs/design/PROFESSION_CATALOG.md section 1). The extra free point isn't
+// here yet: how it's assigned is still open ([CL-3] in DECISIONS.md).
+export const CLASSLESS_BASE_STATS = [
+  { stat: STATS.MIGHT, value: 1 },
+  { stat: STATS.ACCURACY, value: 1 },
+  { stat: STATS.DOMINANCE, value: 1 },
+  { stat: STATS.RESILIENCE, value: 1 },
+  { stat: STATS.EVASION, value: 1 },
+  { stat: STATS.RESOLVE, value: 1 },
+  { stat: STATS.HP_MAX, value: 24 },
+  { stat: STATS.MP_MAX, value: 16 },
+];
+
 export const POWER_GROUPS = ["spells", "traits"];
 
 // Classless characters have no profession, so they follow this track instead.
@@ -208,63 +228,84 @@ export const CLASSLESS_LEVEL_REWARDS = [
     level: 2,
     grants: [{ type: "playerChoice" }],
     statIncreases: [
-      { stat: STATS.HP_MAX, value: 3 },
-      { stat: STATS.MP_MAX, value: 3 },
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
     ],
     slotIncreases: [],
   },
   {
     level: 3,
     grants: [{ type: "playerChoice" }],
-    statIncreases: [],
+    statIncreases: [
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
+    ],
     slotIncreases: [{ group: "spells", value: 1 }],
   },
   {
     level: 4,
     grants: [{ type: "playerChoice" }],
-    statIncreases: [{ stat: STATS.EVASION, value: 1 }],
+    statIncreases: [
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
+      { stat: STATS.EVASION, value: 1 },
+    ],
     slotIncreases: [],
   },
   {
     level: 5,
     grants: [{ type: "playerChoice" }],
     statIncreases: [
-      { stat: STATS.HP_MAX, value: 3 },
-      { stat: STATS.MP_MAX, value: 3 },
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
     ],
     slotIncreases: [],
   },
   {
     level: 6,
     grants: [{ type: "playerChoice" }],
-    statIncreases: [],
+    statIncreases: [
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
+    ],
     slotIncreases: [{ group: "spells", value: 1 }],
   },
   {
     level: 7,
     grants: [{ type: "playerChoice" }],
-    statIncreases: [{ stat: STATS.INITIATIVE, value: 1 }],
+    statIncreases: [
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
+      { stat: STATS.INITIATIVE, value: 1 },
+    ],
     slotIncreases: [],
   },
   {
     level: 8,
     grants: [{ type: "playerChoice" }],
     statIncreases: [
-      { stat: STATS.HP_MAX, value: 3 },
-      { stat: STATS.MP_MAX, value: 3 },
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
     ],
     slotIncreases: [],
   },
   {
     level: 9,
     grants: [{ type: "playerChoice" }],
-    statIncreases: [],
+    statIncreases: [
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
+    ],
     slotIncreases: [{ group: "traits", value: 1 }],
   },
   {
     level: 10,
     grants: [{ type: "playerChoice" }],
-    statIncreases: [{ stat: STATS.MOM_MAX, value: 1 }],
+    statIncreases: [
+      { stat: STATS.HP_MAX, value: 5 },
+      { stat: STATS.MP_MAX, value: 5 },
+      { stat: STATS.MOM_MAX, value: 1 },
+    ],
     slotIncreases: [],
   },
 ];

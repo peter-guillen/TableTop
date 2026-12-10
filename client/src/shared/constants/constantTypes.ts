@@ -161,5 +161,8 @@ export interface Constants {
   ARMOR: Armor[];
 
   MAX_LEVEL: number;
+  LEVEL_ONE_STAT_CAP: number;
+  BASE_MOM_MAX: number;
+  CLASSLESS_BASE_STATS: { stat: Stats; value: number }[];
   CLASSLESS_LEVEL_REWARDS: LevelReward[];
 }

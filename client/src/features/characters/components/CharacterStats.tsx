@@ -1,9 +1,6 @@
 import { useState } from "react";
-import type {
-  CharacterSectionProps,
-  PassiveStatKey,
-  ResourceKey,
-} from "../charactersTypes";
+import type { CharacterSectionProps, ResourceKey } from "../charactersTypes";
+import type { Stats } from "../../../shared/constants/constantTypes";
 
 // Resources keep a color each (HP red, MP blue, Momentum amber) so they
 // read at a glance; everything else on the sheet stays stone
@@ -42,15 +39,22 @@ export const CharacterStats = ({
   formData,
   patchForm,
   constants,
-}: CharacterSectionProps) => {
+  totals,
+}: CharacterSectionProps & { totals: Record<Stats, number> }) => {
   const [editing, setEditing] = useState<ResourceKey | null>(null);
-  const { passive, resources } = formData.stats;
 
   function setResource(key: ResourceKey, value: number) {
     patchForm({
       stats: {
-        ...formData.stats,
-        resources: { ...resources, [key]: value },
+        resources: {
+          ...formData.stats.resources,
+          // Full HP and MP are saved as nothing, so they stay full when the
+          // maximum goes up
+          [key]:
+            key !== "mom" && value >= totals[key === "hp" ? "hpMax" : "mpMax"]
+              ? undefined
+              : value,
+        },
       },
     });
   }
@@ -61,8 +65,8 @@ export const CharacterStats = ({
       <div className="flex flex-col gap-2">
         {RESOURCE_BARS.map(
           ({ label, currentKey, maxKey, color, labelColor, barClasses }) => {
-            const max = resources[maxKey] ?? 0;
-            const current = resources[currentKey] ?? 0;
+            const max = totals[maxKey];
+            const current = totals[currentKey];
             const percent = max > 0 ? (current / max) * 100 : 0;
 
             return (
@@ -170,7 +174,7 @@ export const CharacterStats = ({
             </p>
             <div className="rounded-lg border px-2.5 py-1 bg-stone-50 dark:bg-stone-950/60 border-stone-200 dark:border-stone-800 divide-y divide-stone-100 dark:divide-stone-800">
               {stats.map((key) => {
-                const value = passive[key as PassiveStatKey] ?? 0;
+                const value = totals[key];
                 const signed = SIGNED_STATS.includes(key);
                 return (
                   <div

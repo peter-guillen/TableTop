@@ -114,10 +114,7 @@ describe("CharacterProgression", () => {
               powerSlots: { spells: 1, traits: 1 },
             },
             powers: { spells: [], traits: ["oath"] },
-            stats: {
-              ...defaultStats,
-              resources: { ...defaultStats.resources, hp: 7, hpMax: 10 },
-            },
+            stats: { resources: { ...defaultStats.resources, hp: 7 } },
           }}
           patchForm={patchForm}
           constants={constants}
@@ -140,9 +137,9 @@ describe("CharacterProgression", () => {
     expect(patchForm).toHaveBeenCalledWith({
       powers: { spells: [], traits: ["oath", "tough", "swift"] },
       stats: {
-        passive: { ...defaultStats.passive, might: 1 },
-        // Current HP rises by the same 5 as the max
-        resources: { ...defaultStats.resources, hp: 12, hpMax: 15 },
+        // Current HP rises by the same 5 as the max. MP is full, so none is
+        // saved
+        resources: { ...defaultStats.resources, hp: 12 },
       },
       progression: {
         level: 1,

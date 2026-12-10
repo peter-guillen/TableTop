@@ -56,8 +56,8 @@ Each offensive stat is opposed by one defensive stat:
 - **Starting values (working rule):**
   - The **profession** sets the base (below).
   - The **species** adds +1 to two stats, or +10 HP/MP split as the species chooses (priced as equal, GB-14), plus its affinities and traits.
-  - The **background** adds no stats, only skills, starting items and a trait.
-  - **No combat stat above 5 at level 1, gear included** (GB-7).
+  - The **background** adds +1 to one combat stat, plus skills, starting items and a trait.
+  - **No combat stat above 5 at level 1, gear included** (GB-7). Anything over 5 is cut off until level 2. Class 3 + species 1 + background 1 reaches exactly 5.
 - These base numbers are a reference point and all subject to change. **Power design is the main balancing lever.**
 
 ### Profession base stats
@@ -414,7 +414,7 @@ Qualities that *are* a stat by identity keep it: blessed (Resolve), corrupted (M
 
 - **Origin:**
   - A **species** gives stat modifiers (section 2), affinities and traits.
-  - A **background** gives skill proficiencies, starting items and a trait.
+  - A **background** gives +1 to one combat stat (section 2), skill proficiencies, starting items and a trait.
 - **Mode:**
   - `classed`: has a profession.
   - `classless`: no profession. It uses the classless base line (section 2) and follows `CLASSLESS_LEVEL_REWARDS`, with a free pick every level.
@@ -524,8 +524,6 @@ Rules decided in this doc that the code doesn't match yet. Each one is a contrac
 
 | Change | Server | Client | Existing seeds affected |
 | ------ | ------ | ------ | ----------------------- |
-| Momentum starts at 0 | `character.model.js`: `mom` default 5 → 0 | character defaults | None |
-| HP/MP grow every level | `constants.js` `CLASSLESS_LEVEL_REWARDS`: +5 hpMax / +5 mpMax at levels 2–10 (replacing +3 at 2, 5, 8); add a classless base stat line | classless reward display | Profession seeds' `levelRewards` |
 | Max 2 accessories | `character.model.js`: validate `equipment.accessories` length ≤ 2 | `CharacterDetails.tsx` equip UI blocks a third | None |
 | Remove armor weight and proficiencies (schema redesign) | `profession.model.js`: drop `armorProficiencies`; `constants.js` and `constants.controller.js`: drop `ARMOR` | `professionTypes.ts`, `professionDefaults.ts`, `ProfessionForm.tsx`, `ProfessionProficienciesSection.tsx`, `ProfessionPreview.tsx`, `ProfessionDetails.tsx`, `constantTypes.ts`, and a reference in `AdminRoutes.tsx` | 6 profession seeds list armor proficiencies |
 | New materials | `constants.js` `MATERIALS`: add spidersilk, nacre, leviathan hide, salamander hide, heartwood, leather, wood; merge silvered into silver | `itemTypes.ts` | 1 item uses silvered |

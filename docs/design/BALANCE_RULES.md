@@ -18,7 +18,7 @@ Target being checked: **3–6 hits to down someone at every level**, with powers
 | GB-4 Accuracy vs. Dominance | Adopted (§5) | Control, debuff and status use Dominance vs. Resolve at any target count; Accuracy only for single-target damage strikes. DC = 11 + Dominance. |
 | GB-5 Knight can't protect | Adopted (§11) | Tank professions get a protective trait at L1. |
 | GB-6 Uncapped levers | Routed to items (B-sections) | hpMax/mpMax +10 per item; Initiative under the gear cap (+2, +4 at legendary); can't-unequip refunds 0; vulnerability refunds only for relevant types; unstable gets the step or refunds, not both. |
-| GB-7 Species / L1 cap | Adopted (§2) | The L1 cap of 5 includes gear. |
+| GB-7 Species / L1 cap | Adopted (§2) | The L1 cap of 5 includes gear; anything over is cut off. Backgrounds also give +1 to one combat stat (user, 2026-12-09), so 3 + 1 + 1 reaches the cap before gear. |
 | GB-8 Crit swing, nat 20/1 | Adopted (§5) | Attacks: nat 20 always hits and threatens, nat 1 always misses. Saves: nat 20 succeeds, nat 1 fails. |
 | GB-9 Min damage, DoT | Adopted (§5) | Minimum 1 damage per hit; persistent ticks take neither Might nor Resilience. |
 | GB-10 Rally / downed | Adopted (§7) | Free rally roll at the start of your turn; success = ¼ hpMax and a normal turn. Any hit on an unconscious character kills. Death threshold unchanged. |

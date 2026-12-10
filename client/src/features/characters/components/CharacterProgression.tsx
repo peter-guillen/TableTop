@@ -2,10 +2,7 @@ import { useState } from "react";
 
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
-import type {
-  CharacterSectionProps,
-  PassiveStatKey,
-} from "../charactersTypes";
+import type { CharacterSectionProps } from "../charactersTypes";
 import type { PowerGroup } from "../../../shared/constants/constantTypes";
 
 // Techniques are left out on purpose: they come from weapon properties
@@ -154,27 +151,18 @@ export const CharacterProgression = ({
       if (group) nextPowers[group] = [...nextPowers[group], id];
     });
 
-    const passive = { ...stats.passive };
+    // The maximums go up by themselves once the level is claimed. A wounded
+    // character's current HP and MP rise by the same amount; a full one has
+    // nothing saved and stays full.
     const resources = { ...stats.resources };
     (reward?.statIncreases ?? []).forEach(({ stat, value }) => {
-      // Raising a max also raises the current value by the same amount
-      if (stat === "hpMax") {
-        resources.hpMax = (resources.hpMax ?? 0) + value;
-        resources.hp = (resources.hp ?? 0) + value;
-      } else if (stat === "mpMax") {
-        resources.mpMax = (resources.mpMax ?? 0) + value;
-        resources.mp = (resources.mp ?? 0) + value;
-      } else if (stat === "momMax") {
-        resources.momMax += value;
-        resources.mom += value;
-      } else if (stat in passive) {
-        passive[stat as PassiveStatKey] += value;
-      }
+      if (stat === "hpMax" && resources.hp !== undefined) resources.hp += value;
+      if (stat === "mpMax" && resources.mp !== undefined) resources.mp += value;
     });
 
     patchForm({
       powers: nextPowers,
-      stats: { passive, resources },
+      stats: { resources },
       progression: {
         ...progression,
         claimedLevel: nextLevel,
