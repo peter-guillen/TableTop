@@ -1685,6 +1685,7 @@ export const techniques = [
     requirements: {
       minLevel: 1,
       properties: ["shield"],
+      requiredTraits: ["Shield Training"],
     },
   },
   // TEC-59
@@ -1712,6 +1713,7 @@ export const techniques = [
     requirements: {
       minLevel: 1,
       properties: ["heavy"],
+      requiredTraits: ["Path of the Armsmaster"],
     },
   },
   // TEC-60
@@ -1739,6 +1741,7 @@ export const techniques = [
     requirements: {
       minLevel: 1,
       properties: ["blunt"],
+      requiredTraits: ["Second Combination"],
     },
   },
 ];

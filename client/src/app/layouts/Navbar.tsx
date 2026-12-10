@@ -54,6 +54,7 @@ import {
   LuPencil,
   LuSchool,
   LuPersonStanding,
+  LuActivity,
 } from "react-icons/lu";
 
 // Routes inside each dropdown, used to highlight the dropdown's trigger
@@ -64,6 +65,7 @@ const GAME_RESOURCE_ROUTES = [
   "/backgrounds",
   "/items",
   "/powers",
+  "/conditions",
 ];
 
 const isWithin = (pathname: string, routes: string[]) =>
@@ -260,6 +262,11 @@ export const Navbar = () => {
                     <NavLink to="/powers" className={menuLink}>
                       <LuSparkles className="h-4 w-4" />
                       <span>Powers</span>
+                    </NavLink>
+
+                    <NavLink to="/conditions" className={menuLink}>
+                      <LuActivity className="h-4 w-4" />
+                      <span>Conditions</span>
                     </NavLink>
                   </div>
                 </div>
@@ -491,6 +498,13 @@ export const Navbar = () => {
                     onClick={closeMobile}
                   >
                     Powers
+                  </NavLink>
+                  <NavLink
+                    to="/conditions"
+                    className={menuLink}
+                    onClick={closeMobile}
+                  >
+                    Conditions
                   </NavLink>
                 </div>
               </div>

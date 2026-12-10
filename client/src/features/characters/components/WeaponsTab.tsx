@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
+import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
+import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import type { CharacterSectionProps } from "../charactersTypes";
 import type { Rarity } from "../../items/itemTypes";
 
@@ -16,7 +18,8 @@ const RARITY_BADGE: Record<Rarity, string> = {
   heroic:
     "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-500/40",
   epic: "bg-fuchsia-50 dark:bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-300 dark:border-fuchsia-500/40",
-  legendary: "bg-amber-400 text-stone-950 border-amber-500 dark:border-amber-300",
+  legendary:
+    "bg-amber-400 text-stone-950 border-amber-500 dark:border-amber-300",
   mythic:
     "bg-rose-600 text-white border-rose-700 dark:bg-rose-500 dark:border-rose-400",
 };
@@ -30,6 +33,8 @@ export const WeaponsTab = ({ formData, patchForm }: CharacterSectionProps) => {
     isError: itemsError,
   } = useGetAllItemsQuery();
   const { data: powers = [] } = useGetAllPowersQuery();
+  const { data: species = [] } = useGetAllSpeciesQuery();
+  const { data: backgrounds = [] } = useGetAllBackgroundsQuery();
   const [expanded, setExpanded] = useState<string | null>(null);
 
   if (itemsLoading)
@@ -44,6 +49,12 @@ export const WeaponsTab = ({ formData, patchForm }: CharacterSectionProps) => {
       formData.inventory.some((entry) => entry.item === item._id),
   );
   const { mainHand, offHand } = formData.equipment.weapons;
+  const traitIds = [
+    ...formData.powers.traits,
+    ...(species.find((s) => s._id === formData.origin.species)?.traits ?? []),
+    ...(backgrounds.find((b) => b._id === formData.origin.background)?.traits ??
+      []),
+  ];
   const twoHandedEquipped = mainHand !== null && mainHand === offHand;
 
   function patchWeapons(next: {
@@ -118,11 +129,19 @@ export const WeaponsTab = ({ formData, patchForm }: CharacterSectionProps) => {
                 (weapon.properties as string[]).includes(prop),
               ),
           )
-          .map((p) =>
-            (p.requirements?.minLevel ?? 1) > formData.progression.level
-              ? `${p.name} (Lv ${p.requirements.minLevel})`
-              : p.name,
-          );
+          .map((p) => {
+            // What the character still needs: a level, or the trait teaching it
+            const needs = [
+              (p.requirements?.minLevel ?? 1) > formData.progression.level &&
+                `Lv ${p.requirements.minLevel}`,
+              ...(p.requirements?.requiredTraits ?? [])
+                .filter((trait) => !traitIds.includes(trait))
+                .map((trait) => powers.find((t) => t._id === trait)?.name),
+            ].filter(Boolean);
+            return needs.length > 0
+              ? `${p.name} (${needs.join(", ")})`
+              : p.name;
+          });
         const grantedNames = [
           ...weapon.grantedPowers
             .map((g) => powers.find((p) => p._id === g.power)?.name)
