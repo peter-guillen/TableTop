@@ -6,13 +6,7 @@
 //
 // Then re-seed. That's the plan because the live data is test-only (user,
 // 2026-11-28). Each seed does deleteMany + insertMany, so every document gets
-// a new _id. Order, from server/ (each seed looks the earlier ones up by name):
-//   1. node seeds/condition.seed.js   (optional; powers look conditions up by name)
-//   2. node seeds/power.seed.js       (conditions by name)
-//   3. node seeds/species.seed.js and node seeds/background.seed.js
-//      (no lookups; their traits are empty)
-//   4. node seeds/item.seed.js        (powers by name)
-//   5. node seeds/profession.seed.js  (powers by name)
+// a new _id. From server/: npm run seed
 // Characters aren't seeded. After a re-seed their power, species, background,
 // profession and item references would point at deleted ids, so this script
 // deletes every character (user decision, 2026-11-28: they're test data).

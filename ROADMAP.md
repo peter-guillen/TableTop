@@ -121,7 +121,13 @@ Check items off as they land; delete ones that become irrelevant.
   - Code splitting: the 12 section pages load on demand. The first download went from 689 KB to 384 KB (185 to 122 KB compressed). A thin bar shows when a page takes more than 0.2 s to load.
   - **Decided (2026-12-09):** a tab left open across a deploy reloads itself once when a page file is gone, then shows the crash page if that didn't help.
   - Power, item, article and character details now tell a missing record (404 page) from a server failure (error message), like the other three.
-- [ ] **26. Local setup.** Docker Compose, an `npm run seed` script, and a guard that stops seeds from running against production.
+- [x] **26. Local setup.** Done on `feat/local-setup` (2026-12-09).
+  - `npm run seed` loads all game data in the right order, or only the seeds you name. Seeding powers also reloads items and classes, which store power ids.
+  - Guard: a database that isn't on this machine is refused unless it's named with `--remote=<name>` (**decided 2026-12-09**). `seeds/run.js` is the only file that connects, so a seed file can't skip the guard. The old scripts also printed the full database address, password included; this one prints only the host and database name.
+  - CI loads every seed into an empty database on each PR.
+  - The README covers a local setup from an empty database, including the first admin.
+  - **Decided (2026-12-09):** no Docker Compose. MongoDB installed locally is enough.
+  - **Decided (2026-12-09):** re-seeding keeps giving records new ids. Once characters are real there is no more re-seeding: a renamed power is an edit to the same record, which keeps its id.
 - [ ] **27. Rename the `test` database.** (You're handling this.)
 - [x] **28. Service layer for the older domains.** Articles, backgrounds, professions, species, characters, users and auth have no service. Move each one to the pattern in `domains/powers/`: the service owns the Mongoose calls and calls `logAction` on every write. Write each service out in full, with no generic CRUD service. Kept separate from item 2 so the crash fixes ship first.
   - [x] Auth (PR #22). `userMe` stays in `auth.controller.js`, which calls `authService.getCurrentUser`. Auth doesn't log logins or logouts.

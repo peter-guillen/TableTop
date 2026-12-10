@@ -81,18 +81,28 @@ npm install
 Create a `.env` file in `server/`:
 
 ```env
-PORT=1234
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-PEPPER=your_pepper_value
-CLIENT_URL=http://localhost:5173
+JWT_SECRET=any_long_random_string
+PEPPER=another_long_random_string
 ```
 
-`PORT` defaults to 1234, which the Vite dev proxy expects. `CLIENT_URL` is the origin allowed by CORS and defaults to `http://localhost:5173`.
+Those two are required. These are optional:
+
+- `MONGODB_URI`: defaults to the database `rpghub` on your own machine (`mongodb://127.0.0.1:27017/rpghub`). Set it to use another one, such as Atlas.
+- `PORT`: defaults to 1234, which the Vite dev proxy expects.
+- `CLIENT_URL`: the origin allowed by CORS, defaults to `http://localhost:5173`.
 
 In production only, `NETLIFY_PROXY_SECRET` (a long random string, set to the same value on Railway and on Netlify) lets the login and signup rate limits see each visitor's real IP behind the Netlify proxy. Leave it unset locally.
 
 The client reads one optional variable, `VITE_API_URL`, the base URL for API calls. Leave it unset: the client then calls `/api` on its own origin (the Vite proxy in development, the Netlify proxy in `client/netlify.toml` in production), which keeps the auth cookie first-party.
+
+Load the game data (powers, items, species, backgrounds, classes, conditions):
+
+```bash
+# server/
+npm run seed
+```
+
+This empties each of those collections first. It refuses a database that isn't on your machine unless you name it with `--remote=<database name>`.
 
 Run both dev servers:
 
@@ -102,6 +112,12 @@ npm run dev
 
 # client/
 npm run dev
+```
+
+New accounts are regular users. To make yourself an admin, sign up in the app and then run:
+
+```bash
+mongosh rpghub --eval 'db.users.updateOne({ email: "you@example.com" }, { $set: { role: "admin" } })'
 ```
 
 ### Running tests
