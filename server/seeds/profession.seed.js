@@ -1,11 +1,6 @@
-import dotenv from "dotenv";
-import mongoose from "mongoose";
 import Profession from "../domains/professions/profession.model.js";
 import Power from "../domains/powers/power.model.js";
 import { STATS, SKILLS, PROPERTIES } from "../shared/constants/constants.js";
-import { fileURLToPath } from "url";
-
-dotenv.config();
 
 // Grants hold Power names here; seedProfessions swaps them for real _ids,
 // so run power.seed.js first. Techniques never appear in levelRewards —
@@ -193,7 +188,7 @@ export const seedProfessions = async () => {
     .filter((name) => name && !powers.some((p) => p.name === name));
   if (missing.length > 0) {
     throw new Error(
-      `Powers not found: ${[...new Set(missing)].join(", ")} — run power.seed.js first`,
+      `Powers not found: ${[...new Set(missing)].join(", ")} — seed the powers first (npm run seed)`,
     );
   }
   const seeds = professionSeeds.map((profession) => ({
@@ -215,24 +210,3 @@ export const seedProfessions = async () => {
   console.log(`Seeded ${created.length} professions.`);
   return created;
 };
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const MONGODB_URI =
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rpghub";
-  console.log("Connecting to:", MONGODB_URI);
-  mongoose
-    .connect(MONGODB_URI)
-    .then(seedProfessions)
-    .then(() => {
-      console.log(
-        "Connected to:",
-        mongoose.connection.name,
-        mongoose.connection.host,
-      );
-      return mongoose.disconnect();
-    })
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
-}

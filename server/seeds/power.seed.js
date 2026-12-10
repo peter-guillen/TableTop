@@ -1,4 +1,3 @@
-import dotenv from "dotenv";
 import mongoose from "mongoose";
 import Power from "../domains/powers/power.model.js";
 import Condition from "../domains/conditions/condition.model.js";
@@ -10,9 +9,6 @@ import { spellsVitalism } from "./powers/spells.vitalism.js";
 import { techniques } from "./powers/techniques.js";
 import { traitsGeneral } from "./powers/traits.general.js";
 import { traitsProfessions } from "./powers/traits.professions.js";
-import { fileURLToPath } from "url";
-
-dotenv.config();
 
 // Every power in docs/design/POWER_CATALOG.md. The data files in ./powers hold
 // names where the model wants _ids: grantedPowers, requirements.requiredTraits
@@ -61,7 +57,7 @@ export const seedPowers = async () => {
   }
   if (missingConditions.length > 0) {
     throw new Error(
-      `Conditions not found: ${[...new Set(missingConditions)].join(", ")} — run condition.seed.js first`,
+      `Conditions not found: ${[...new Set(missingConditions)].join(", ")} — seed the conditions first (npm run seed)`,
     );
   }
 
@@ -88,24 +84,3 @@ export const seedPowers = async () => {
   console.log(`Seeded ${created.length} powers.`);
   return created;
 };
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const MONGODB_URI =
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rpghub";
-  console.log("Connecting to:", MONGODB_URI);
-  mongoose
-    .connect(MONGODB_URI)
-    .then(seedPowers)
-    .then(() => {
-      console.log(
-        "Connected to:",
-        mongoose.connection.name,
-        mongoose.connection.host,
-      );
-      return mongoose.disconnect();
-    })
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
-}

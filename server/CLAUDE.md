@@ -10,7 +10,8 @@ npm test                    # vitest run
 npx vitest run domains/powers/power.service.test.js   # single file
 npx vitest run -t "login sets a first-party cookie"   # single test by name
 npm run test:coverage
-node seeds/power.seed.js    # each seed is runnable directly; it WIPES that collection and reinserts
+npm run seed                # load all game data; WIPES each collection first (see Seeds below)
+npm run seed -- species items   # only these seeds
 ```
 
 `.env`: `MONGODB_URI`, `JWT_SECRET`, `PEPPER` (read by `user.model.js` for password hashing). `server.js` refuses to start without `JWT_SECRET` and `PEPPER` (and, in production, `MONGODB_URI`). Optional: `PORT`, `CLIENT_URL` (CORS origin, default `http://localhost:5173`), `NODE_ENV`, `NETLIFY_PROXY_SECRET` (production only: lets the rate limiters trust Netlify's client IP header, see `shared/middlewares/clientIpKey.js`).
@@ -68,4 +69,7 @@ node seeds/power.seed.js    # each seed is runnable directly; it WIPES that coll
 
 ## Seeds
 
-- Power and item seeds hard-code real `Condition` `_id`s, so run `condition.seed.js` first, and update those ids if conditions are reseeded.
+- `seeds/run.js` (`npm run seed`) is the only file that connects. A `<x>.seed.js` file only exports its data and `seed<X>` function, and running one directly does nothing. A new seed goes in the list in `run.js`.
+- It runs on the database in `MONGODB_URI`, or the local `rpghub` when that isn't set. **`.env` may point at the live database.** Anything that isn't on this machine is refused unless it's named with `--remote=<database name>`. Claude never passes `--remote`: that's the user's call.
+- Seeds look each other up by name, so a renamed power also has to be renamed in the item and profession seeds. CI loads every seed into an empty database to catch that.
+- Every run gives the records new `_id`s, so characters lose what they pointed at. Once real characters exist, don't re-seed: rename or change a record through the admin pages, which keeps its `_id`.
