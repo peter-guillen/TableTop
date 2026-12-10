@@ -1,12 +1,14 @@
+import crypto from "node:crypto";
 import User from "./user.model.js";
+import PasswordReset from "./passwordReset.model.js";
 import Character from "../characters/character.model.js";
 import { logAction } from "../../shared/utils/logger.js";
 
-// Only admin actions on other accounts (role changes and deletes) go to the
-// activity log. Signups and profile edits are ordinary user activity and
-// would drown out the content changes the log is for. Log entries keep just
-// the username and role: moderators can read the log but not the user list,
-// so full records (email, profile) stay out of it.
+// Only admin actions on other accounts (role changes, deletes and password
+// reset links) go to the activity log. Signups and profile edits are ordinary
+// user activity and would drown out the content changes the log is for. Log
+// entries keep just the username and role: moderators can read the log but not
+// the user list, so full records (email, profile) stay out of it.
 
 const getAllUsers = async () => {
   return await User.find({}).select("-password -hashVersion").lean();
@@ -201,8 +203,109 @@ const changeMyPassword = async (userId, passwordData) => {
   // save() so the pre("save") hook hashes the password
   user.password = newPassword;
   user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+  // A reset link an admin made earlier must stop working too. Before the save:
+  // if this fails, the password hasn't changed and the user can try again
+  await PasswordReset.deleteOne({ userId });
   await user.save();
   return user;
+};
+
+// An admin makes a link for someone who forgot their password (ROADMAP item
+// 42). Returns the token once; only its hash is stored. Works for 24 hours
+const createPasswordReset = async (id, actingUserId) => {
+  if (String(actingUserId) === String(id)) {
+    throw Object.assign(
+      new Error("Change your own password on your profile page"),
+      { status: 400 },
+    );
+  }
+
+  const user = await User.findById(id).select("username email role").lean();
+  if (!user) return null;
+
+  // Same rule as changeMyPassword above
+  if (user.email === "demo@rpghub.example") {
+    throw Object.assign(
+      new Error("The demo account's password can't be changed"),
+      { status: 403 },
+    );
+  }
+
+  const token = crypto.randomBytes(32).toString("base64url");
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  // upsert: a new link replaces this user's old one
+  await PasswordReset.updateOne(
+    { userId: user._id },
+    {
+      $set: {
+        tokenHash: crypto.createHash("sha256").update(token).digest("hex"),
+        expiresAt,
+      },
+    },
+    { upsert: true },
+  );
+
+  // Never the token: moderators can read the log
+  await logAction({
+    userId: actingUserId,
+    action: "Created Password Reset Link",
+    target: "User",
+    targetId: user._id,
+    metadata: {
+      before: null,
+      after: { username: user.username, role: user.role },
+    },
+  });
+
+  return { token, expiresAt };
+};
+
+// Sets a new password from a reset link. No login: the token is the proof
+const resetPassword = async (resetData) => {
+  const { token, newPassword } = resetData ?? {};
+  if (typeof token !== "string" || typeof newPassword !== "string") {
+    throw Object.assign(
+      new Error("A reset link and a new password are required"),
+      { status: 400 },
+    );
+  }
+  // Same limits as signup (createUser above). Checked before the link is used
+  // up, so a password that's too short can be corrected
+  if (newPassword.length < 8) {
+    throw Object.assign(
+      new Error("Password must be at least 8 characters"),
+      { status: 400 },
+    );
+  }
+  if (newPassword.length > 128) {
+    throw Object.assign(
+      new Error("Password must be at most 128 characters"),
+      { status: 400 },
+    );
+  }
+
+  // Finding and deleting in one step means a link works once, even when two
+  // requests arrive together
+  const reset = await PasswordReset.findOneAndDelete({
+    tokenHash: crypto.createHash("sha256").update(token).digest("hex"),
+    expiresAt: { $gt: new Date() },
+  });
+  const user = reset && (await User.findById(reset.userId));
+  // The same answer for every kind of bad link, a deleted account included
+  if (!user) {
+    throw Object.assign(
+      new Error(
+        "This reset link has expired or was already used. Ask an admin for a new one.",
+      ),
+      { status: 400 },
+    );
+  }
+
+  // save() so the pre("save") hook hashes the password. Raising tokenVersion
+  // ends every session
+  user.password = newPassword;
+  user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+  await user.save();
 };
 
 export {
@@ -213,4 +316,6 @@ export {
   deleteUser,
   updateMyProfile,
   changeMyPassword,
+  createPasswordReset,
+  resetPassword,
 };

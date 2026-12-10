@@ -144,6 +144,38 @@ const changeMyPassword = async (req, res, next) => {
   }
 };
 
+const createPasswordReset = async (req, res, next) => {
+  const { id } = req.params;
+  try {
+    const reset = await userService.createPasswordReset(id, req.user._id);
+    if (!reset) {
+      return res.status(404).json({ error: "User Not Found!" });
+    }
+    res.status(201).json(reset);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const resetPassword = async (req, res, next) => {
+  try {
+    await userService.resetPassword(req.body);
+    // Every session of this account just ended. Clear this browser's cookie
+    // too, whoever it belongs to, so the login page shows next. Same options
+    // as the login cookie
+    res
+      .clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+      })
+      .status(200)
+      .json({ success: true });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export {
   getAllUsers,
   getUserById,
@@ -152,4 +184,6 @@ export {
   updateUserRole,
   updateMyProfile,
   changeMyPassword,
+  createPasswordReset,
+  resetPassword,
 };

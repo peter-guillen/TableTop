@@ -8,10 +8,13 @@ Check items off as they land; delete ones that become irrelevant.
 
 **Decided (2026-12-09):** finish the necessary work first. New features are on hold until it's done.
 
-**Necessary**, in order:
+**Necessary, waiting for the app's final name** (decided 2026-12-09: "RPGHub" may change, so everything with the name in it waits and is done together):
 
-1. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
-2. Item 27 and the open housekeeping tasks (Peter).
+1. Item 27: rename the `test` database.
+2. Rename the GitHub repo.
+3. Item 17: a domain and an email service, then password reset and email verification by email. Until then, admins send reset links (item 42).
+
+**Any time:** move the repo out of `~/Documents` (Peter).
 
 **On hold** (new features, nice to have): item 37 (sharing). Items 36 (character tracker) and 41 (conditions page) were taken off hold and finished on 2026-12-09.
 
@@ -89,7 +92,10 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] **16. Move the demo account off `rpg.com`**, a real domain someone else owns. Done on `feat/demo-account-email` (2026-12-09).
   - **Decided (2026-12-09):** the new address is `demo@rpghub.example`. `.example` is reserved, so nobody can own it.
   - `server/scripts/move-demo-account.js` changes the live account (dry run by default, `--apply` to write). Run it right after the deploy: until then "Try the demo" doesn't work.
-- [ ] **17. Password reset and email verification.** These need an email service.
+- [ ] **17. Password reset and email verification by email.** These need an email service, and a domain to send from. The reset page and links from item 42 can be reused.
+- [x] **42. Password reset links from an admin.** Done on `feat/reset-link` (2026-12-09), so a forgotten password no longer means a lost account.
+  - **Decided (2026-12-09):** a link works for 24 hours and once. Links are in their own collection (`PasswordReset`), hashed. After the reset the person logs in with the new password.
+  - Admins only, from the Users table. Not for their own account or the demo account. Making a link goes to the activity log, without the link.
 
 ## 3. Engineering signals: tests, hardening, operations
 
@@ -140,7 +146,7 @@ Check items off as they land; delete ones that become irrelevant.
   - The README covers a local setup from an empty database, including the first admin.
   - **Decided (2026-12-09):** no Docker Compose. MongoDB installed locally is enough.
   - **Decided (2026-12-09):** re-seeding keeps giving records new ids. Once characters are real there is no more re-seeding: a renamed power is an edit to the same record, which keeps its id.
-- [ ] **27. Rename the `test` database.** (You're handling this.)
+- [ ] **27. Rename the `test` database.** (You're handling this, once the app's name is final.) Copy it with `mongodump` and `mongorestore --nsFrom/--nsTo`, then change `MONGODB_URI` on Railway and in `server/.env`.
 - [x] **28. Service layer for the older domains.** Articles, backgrounds, professions, species, characters, users and auth have no service. Move each one to the pattern in `domains/powers/`: the service owns the Mongoose calls and calls `logAction` on every write. Write each service out in full, with no generic CRUD service. Kept separate from item 2 so the crash fixes ship first.
   - [x] Auth (PR #22). `userMe` stays in `auth.controller.js`, which calls `authService.getCurrentUser`. Auth doesn't log logins or logouts.
   - [x] Articles, backgrounds, professions and species (2026-11-21). Each has a service with tests. Create now answers 201 with the bare record (it was 200 with a `{ success, message, ... }` wrapper, keyed `profession` for species). PATCH now returns the updated record and runs validators (it returned the old record and skipped them). The client didn't read either response, so it needed no change. Reads in all seven service domains now answer 400 for bad input and 500 for server failures (powers, items and conditions answered 400 for everything).

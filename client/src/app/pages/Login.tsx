@@ -52,6 +52,11 @@ export const Login = () => {
       ? from
       : "/";
 
+  // Set by the reset password page after the password was changed
+  const passwordReset =
+    (location.state as { passwordReset?: unknown } | null)?.passwordReset ===
+    true;
+
   // Already logged in: nothing to do here
   if (currentUser && !isSubmitting) return <Navigate to="/" replace />;
 
@@ -124,6 +129,11 @@ export const Login = () => {
           </div>
           <h1 className={formTitle}>Welcome Back</h1>
           <p className={`mt-2 ${inkMuted}`}>Log in to continue your journey</p>
+          {passwordReset && (
+            <p role="status" className={`mt-4 font-medium ${inkAccent}`}>
+              Password changed. Log in with your new password.
+            </p>
+          )}
         </div>
 
         <div className={`${card} p-6 sm:p-8 shadow-sm`}>
@@ -201,6 +211,10 @@ export const Login = () => {
             >
               Sign up
             </Link>
+          </p>
+          {/* No email service yet (ROADMAP item 17) */}
+          <p className={`mt-2 text-center text-sm ${inkMuted}`}>
+            Forgot your password? Ask an admin for a reset link.
           </p>
         </div>
       </div>

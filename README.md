@@ -220,7 +220,7 @@ _(Items, species, backgrounds, professions, and conditions follow the same patte
 
 ## Development Status
 
-Live and in active development. The library, auth, admin tooling and character builder are deployed, with rate limiting, server-side validation and CI in place. Next is password reset by email, then a live character tracker and character sharing. See [ROADMAP.md](ROADMAP.md).
+Live and in active development. The library, auth, admin tooling, character builder and live character tracker are deployed, with rate limiting, server-side validation and CI in place. Next are password reset by email and character sharing. See [ROADMAP.md](ROADMAP.md).
 
 ## Contributing
 

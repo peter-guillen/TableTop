@@ -56,6 +56,30 @@ export const userApi = baseApi.injectEndpoints({
       }),
     }),
 
+    // An admin makes a link for someone who forgot their password. The token
+    // comes back once. No tags: nothing cached changes
+    createPasswordReset: builder.mutation<
+      { token: string; expiresAt: string },
+      string
+    >({
+      query: (id) => ({
+        url: `/api/users/${id}/password-reset`,
+        method: "POST",
+      }),
+    }),
+
+    // Uses that link, without being logged in. The page clears every cache
+    resetPassword: builder.mutation<
+      { success: boolean },
+      { token: string; newPassword: string }
+    >({
+      query: (body) => ({
+        url: "/api/users/password-reset",
+        method: "POST",
+        body,
+      }),
+    }),
+
     // "Auth" refreshes the current user in case an admin deleted themselves.
     // Their next /me gets a 401, and baseApi then clears every cache
     deleteUser: builder.mutation<UserType, string>({
@@ -78,5 +102,7 @@ export const {
   useUpdateUserRoleMutation,
   useUpdateMyProfileMutation,
   useChangeMyPasswordMutation,
+  useCreatePasswordResetMutation,
+  useResetPasswordMutation,
   useDeleteUserMutation,
 } = userApi;
