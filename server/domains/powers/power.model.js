@@ -28,6 +28,9 @@ const PowerSchema = new mongoose.Schema(
       { type: mongoose.Schema.Types.ObjectId, ref: "Power", default: [] },
     ],
 
+    // Trait-only: extra skill ranks a character with this trait can spend
+    bonusSkillRanks: { type: Number, min: 0 },
+
     targeting: {
       targetCategory: { type: String, enum: ["creature", "object", "point"] },
       targetCount: { type: Number, default: 1 },
@@ -152,6 +155,12 @@ PowerSchema.pre("validate", function () {
   if (this.kind !== "trait" && this.grantedPowers?.length > 0) {
     throw Object.assign(
       new Error(`${this.kind} documents cannot declare grantedPowers`),
+      { status: 400 },
+    );
+  }
+  if (this.kind !== "trait" && this.bonusSkillRanks > 0) {
+    throw Object.assign(
+      new Error(`${this.kind} documents cannot declare bonusSkillRanks`),
       { status: 400 },
     );
   }

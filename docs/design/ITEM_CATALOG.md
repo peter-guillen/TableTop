@@ -62,7 +62,7 @@ The material's baseline is **free** (it costs no quality points) but needs at le
 
 | Key | Min rarity | Baseline | Identity |
 | --- | ---------- | -------- | -------- |
-| `wood` *(new)* | common | None. The only common material that can hold blessed. | Bows, staves, clubs |
+| `wood` | common | None. The only common material that can hold blessed. | Bows, staves, clubs |
 | `iron` | common | None. Holds at most 1 quality tag. | Cheap and crude |
 | `steel` | common | None | The standard |
 | `bone` | uncommon | +1 Dominance. Brittle: cracks on a natural 1. | Primal, frightening |
@@ -77,7 +77,7 @@ The material's baseline is **free** (it costs no quality points) but needs at le
 
 | Key | Min rarity | Baseline | Lane |
 | --- | ---------- | -------- | ---- |
-| `leather` *(new)* | common | Evasion +1 | Nimble |
+| `leather` | common | Evasion +1 | Nimble |
 | `iron` | common | Resilience +2, Evasion −1 | Cheap and heavy-handed |
 | `steel` | common | Resilience +1 | The standard |
 | `silver` | uncommon | Resolve +2 | Wards the mind and spirit |
@@ -331,3 +331,29 @@ Applied through a failed Dominance vs. Resolve save. Anything lasting more than 
 | `unconscious` | Harmful, can't act | Incapacitated and prone; above 0 HP, damage wakes you; at 0 HP, any hit kills |
 
 **Severity ladder:** stunned < incapacitated < temporary petrified < paralyzed < permanent petrified. Minimum tiers and max durations are in GAME_RULES section 12.
+
+## 12. Common and starting gear
+
+Approved by the user on 2026-12-09. All common, so no quality points. Dice follow the existing weapons.
+
+| Item | Handedness | Properties | Material | Damage or bonus |
+| ---- | ---------- | ---------- | -------- | --------------- |
+| Longsword | versatile | bladed, heavy | steel | 1d8 slashing |
+| Warhammer | one_handed | blunt, hafted | steel | 1d8 bludgeoning |
+| Dagger | one_handed | light, finesse, thrown, bladed | steel | 1d4 piercing |
+| Quarterstaff | versatile | polearm, blunt | wood | 1d6 bludgeoning |
+| Shortbow | two_handed | ranged | wood | 1d6 piercing |
+| Kite Shield | off_hand_only | shield | steel | 1d4 bludgeoning, no Evasion |
+| Steel Mail | armor | — | steel | +1 Resilience |
+| Leather Jerkin | armor | — | leather | +1 Evasion |
+
+| Profession | Starting gear | Skills |
+| ---------- | ------------- | ------ |
+| Warrior | Longsword, Warhammer, Steel Mail | athletics, intimidation, warfare |
+| Knight | Longsword, Kite Shield, Steel Mail | endurance, tactics, insight |
+| Paladin | Warhammer, Kite Shield, Steel Mail | religion, endurance, persuasion |
+| Rogue | Rapier, Dagger, Leather Jerkin | stealth, larceny, acrobatics |
+| Wizard | Quarterstaff, Leather Jerkin | arcana, history, investigation |
+| Witch | Dagger, Leather Jerkin | nature, medicine, deception |
+
+**Background items** are trinkets with no stats: Service Medal (Soldier), Annotated Journal (Scholar), Lockpicks (Criminal), Family Seal (Noble), Herb Pouch (Hermit), Artisan's Tools (Artisan).

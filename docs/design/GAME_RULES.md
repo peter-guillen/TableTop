@@ -364,6 +364,8 @@ Some traits let you take a **form** (the Wild Witch's beast shapes).
 | chained  | Flexible chain or cord | flail, kusarigama, whip |
 | shield   | A shield used as a weapon (user decision, 2026-11-28) | buckler, kite shield, tower shield |
 
+**A shield doesn't give Evasion** (user decision, 2026-12-09). It offers shield techniques and works with traits that need one.
+
 A weapon usually carries 2–3 properties (a halberd is heavy, reach, polearm, bladed), which lets it offer more techniques. Write technique requirements against these tags. Note that "light" the property and "light" the damage type share a name but are unrelated.
 - **Weapon riders** (`healthEffects` on a weapon) are optional bonus damage, usually from quality (runed, blessed, cursed). They apply only to techniques made with that weapon; spells are not weapon-based. Most common weapons have none.
 - **rarity:** common, uncommon, rare, heroic, epic, legendary, mythical.
@@ -413,8 +415,10 @@ Qualities that *are* a stat by identity keep it: blessed (Resolve), corrupted (M
 ## 11. Character Building
 
 - **Origin:**
-  - A **species** gives stat modifiers (section 2), affinities and traits.
+  - A **species** gives stat modifiers (section 2), affinities and a trait.
   - A **background** gives +1 to one combat stat (section 2), skill proficiencies, starting items and a trait.
+  - **Origin traits are free:** they use no trait slot, like class grants.
+- **Starting gear:** a new character gets the profession's gear, equipped, plus the background's item. A classless character picks any one profession's gear. Lists: [ITEM_CATALOG.md](ITEM_CATALOG.md) §12.
 - **Mode:**
   - `classed`: has a profession.
   - `classless`: no profession. It uses the classless base line (section 2) and follows `CLASSLESS_LEVEL_REWARDS`, with a free pick every level.
@@ -455,6 +459,7 @@ Qualities that *are* a stat by identity keep it: blessed (Resolve), corrupted (M
   - Background skill proficiencies add +1 rank.
   - Each level, **including level 1**, grants **1 rank** to spend on any skill (10 over a career).
   - A background proficiency in a skill your profession doesn't cover gives rank 1.
+  - A classless character gets 2 extra ranks to spend instead of profession skills. A trait can add ranks too (Versatile, TRT-273).
   - At level 1, no combination of sources can push a skill past the level-1 cap of 2 (GB-34).
 - **Rank caps by level:** 2 at L1–3, 3 at L4–6, 4 at L7–9, 5 at L10. Items that add +2 to a skill (B2) count as one rank toward the cap.
 - **Professions (12):** warrior, knight, rogue, ranger, paladin, warlock, witch, wizard, sorcerer, magician, summoner, psychic.
@@ -526,9 +531,8 @@ Rules decided in this doc that the code doesn't match yet. Each one is a contrac
 | ------ | ------ | ------ | ----------------------- |
 | Max 2 accessories | `character.model.js`: validate `equipment.accessories` length ≤ 2 | `CharacterDetails.tsx` equip UI blocks a third | None |
 | Remove armor weight and proficiencies (schema redesign) | `profession.model.js`: drop `armorProficiencies`; `constants.js` and `constants.controller.js`: drop `ARMOR` | `professionTypes.ts`, `professionDefaults.ts`, `ProfessionForm.tsx`, `ProfessionProficienciesSection.tsx`, `ProfessionPreview.tsx`, `ProfessionDetails.tsx`, `constantTypes.ts`, and a reference in `AdminRoutes.tsx` | 6 profession seeds list armor proficiencies |
-| New materials | `constants.js` `MATERIALS`: add spidersilk, nacre, leviathan hide, salamander hide, heartwood, leather, wood; merge silvered into silver | `itemTypes.ts` | 1 item uses silvered |
+| New materials | `constants.js` `MATERIALS`: add spidersilk, nacre, leviathan hide, salamander hide, heartwood; merge silvered into silver | `itemTypes.ts` | 1 item uses silvered |
 | Rename rarity mythic → mythical | `constants.js` `RARITY.MYTHIC` value | `itemTypes.ts`, rarity color maps in `ItemPreview.tsx`, `ItemDetails.tsx`, `ArmorsTab.tsx`, `WeaponsTab.tsx` | 1 item (`item.seed.js:496`) |
-| Skill ranks | `character.model.js`: `skills` changes from a string array to ranks per skill (0–5) | `charactersTypes.ts`, `characterDefaults.ts`, skills UI | Existing characters' skills migrate to rank 1 |
 | Enforce `requiredTraits` (path grants, OPEN-27) | When a level reward or power choice is applied, reject an option whose `requirements.requiredTraits` the character doesn't have (the field exists on `power.model.js`; nothing checks it today) | Level-up choice UI offers only options whose `requiredTraits` the character has, and auto-picks when only one qualifies | None (path grants aren't seeded yet) |
 | Spell flags are spell-only | `power.model.js` pre-validate: reject `ritual`, `concentration`, `channel`, `castTime > 0` on non-spells | power form hides them for non-spells | Check existing seeds |
 | Player rules page matches this doc | — | `Rules.tsx`: "Defense" → 10 + Evasion, "Presence" → Dominance, Might adds to damage, Momentum starts at 0 and resets after combat, Momentum action costs, crit examples, affinity damage types, successful save = no damage, save DC 11 + Dominance, natural 20/1, downed and rally rules (one rally per fight), movement +5 ft per point, damage types light/dark and blight/necrotic, minimum damage 1 | None |

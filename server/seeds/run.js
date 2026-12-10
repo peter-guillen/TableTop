@@ -22,10 +22,10 @@ import { seedProfessions } from "./profession.seed.js";
 const seeds = [
   { name: "conditions", run: seedConditions, uses: [] },
   { name: "powers", run: seedPowers, uses: ["conditions"] },
-  { name: "species", run: seedSpecies, uses: [] },
-  { name: "backgrounds", run: seedBackgrounds, uses: [] },
+  { name: "species", run: seedSpecies, uses: ["powers"] },
   { name: "items", run: seedItems, uses: ["powers"] },
-  { name: "professions", run: seedProfessions, uses: ["powers"] },
+  { name: "backgrounds", run: seedBackgrounds, uses: ["powers", "items"] },
+  { name: "professions", run: seedProfessions, uses: ["powers", "items"] },
 ];
 
 const args = process.argv.slice(2);

@@ -3,8 +3,12 @@ import {
   SKILLS,
   MAX_LEVEL,
   BASE_POWER_SLOTS,
+  SKILL_RANK_CAPS,
+  CLASSLESS_SKILL_RANKS,
 } from "../../shared/constants/constants.js";
 import Power from "../powers/power.model.js";
+import Background from "../backgrounds/background.model.js";
+import Species from "../species/species.model.js";
 import Profession from "../professions/profession.model.js";
 
 const characterSchema = new Schema(
@@ -79,10 +83,23 @@ const characterSchema = new Schema(
       traits: [{ type: Schema.Types.ObjectId, ref: "Power" }],
     },
 
-    skills: {
-      type: [{ type: String, enum: Object.values(SKILLS) }],
-      default: [],
-    },
+    // Only the ranks the player spent. Ranks from the class and background are
+    // added by getCharacterSkills in the client and by the check below.
+    skillRanks: [
+      {
+        _id: false,
+        skill: { type: String, enum: Object.values(SKILLS), required: true },
+        ranks: {
+          type: Number,
+          required: true,
+          min: 1,
+          validate: {
+            validator: Number.isInteger,
+            message: "Skill ranks must be whole numbers",
+          },
+        },
+      },
+    ],
   },
   // minimize: false keeps empty sections. By default Mongoose drops them on
   // save, and a classless character has an empty archetype, which the client
@@ -90,15 +107,19 @@ const characterSchema = new Schema(
   { timestamps: true, minimize: false },
 );
 
-// Game rules for a character's powers (ROADMAP item 21). They live here, not in
+// Game rules for a character's powers and skills (ROADMAP item 21). They live here, not in
 // the service, so create and update share one copy:
 // - each power is in the list for its kind (spells / traits)
 // - the character's level reaches the power's minLevel
 // - the character has every trait in the power's requiredTraits
 // - the powers in a list fit its powerSlots
+// - the skill ranks spent fit the ones available, and no skill is over the cap
+//   for the level
 // What the profession grants at levels already claimed is free: it uses no
 // slot. Automatic grants also skip the level and trait checks, because the
-// profession itself decides when they arrive.
+// profession itself decides when they arrive. Traits from the species and
+// background are free too. They aren't saved on the character, but they count
+// as traits it has.
 // Runs only when the build changes, so a character that already breaks a rule
 // can still save a new name or current HP.
 // Rule errors carry status 400 so the error handler in app.js sends their
@@ -109,6 +130,8 @@ characterSchema.pre("validate", async function () {
     !this.isModified("powers") &&
     !this.isModified("progression") &&
     !this.isModified("mode") &&
+    !this.isModified("origin") &&
+    !this.isModified("skillRanks") &&
     !this.isModified("archetype")
   ) {
     return;
@@ -117,25 +140,44 @@ characterSchema.pre("validate", async function () {
   const spellIds = (this.powers?.spells ?? []).map(String);
   const traitIds = (this.powers?.traits ?? []).map(String);
   const ownedIds = [...spellIds, ...traitIds];
-  if (ownedIds.length === 0) return;
+  const skillRanks = this.skillRanks ?? [];
+  if (ownedIds.length === 0 && skillRanks.length === 0) return;
 
   const level = this.progression?.level ?? 1;
+
+  const species = this.origin?.species
+    ? await Species.findById(this.origin.species).select("traits").lean()
+    : null;
+  const background = this.origin?.background
+    ? await Background.findById(this.origin.background)
+        .select("traits skillProficiencies")
+        .lean()
+    : null;
+  const originIds = [
+    ...(species?.traits ?? []),
+    ...(background?.traits ?? []),
+  ].map(String);
 
   // Powers deleted from the library aren't found, so they're ignored here: the
   // builder can't show them, and the player couldn't remove them. populate()
   // drops deleted required traits the same way.
-  const powers = await Power.find({ _id: { $in: ownedIds } })
-    .select("name kind requirements")
+  const powers = await Power.find({
+    _id: { $in: [...ownedIds, ...originIds] },
+  })
+    .select("name kind requirements bonusSkillRanks")
     .populate("requirements.requiredTraits", "name")
     .lean();
   const powersById = new Map(powers.map((p) => [String(p._id), p]));
 
   const autoIds = new Set();
-  const freeIds = new Set();
+  // A trait picked before its species or background granted it is free as well
+  const freeIds = new Set(originIds);
+  let classSkills = [];
   if (this.mode === "classed" && this.archetype?.profession) {
     const profession = await Profession.findById(this.archetype.profession)
-      .select("levelRewards")
+      .select("levelRewards skillProficiencies")
       .lean();
+    classSkills = profession?.skillProficiencies ?? [];
     // claimedLevel can't run ahead of level, or a level 1 character could
     // claim level 10 grants
     const claimedLevel = Math.min(this.progression?.claimedLevel ?? 0, level);
@@ -187,7 +229,9 @@ characterSchema.pre("validate", async function () {
       }
 
       const missing = (power.requirements?.requiredTraits ?? []).filter(
-        (trait) => !traitIds.includes(String(trait._id)),
+        (trait) =>
+          !traitIds.includes(String(trait._id)) &&
+          !originIds.includes(String(trait._id)),
       );
       if (missing.length > 0) {
         throw Object.assign(
@@ -203,6 +247,35 @@ characterSchema.pre("validate", async function () {
     if (used > slots) {
       throw Object.assign(
         new Error(`Too many ${group}: ${used} chosen for ${slots} slots`),
+        { status: 400 },
+      );
+    }
+  }
+
+  // One rank per level, plus the classless extra and what traits add
+  const available =
+    level +
+    (this.mode === "classless" ? CLASSLESS_SKILL_RANKS : 0) +
+    powers.reduce((sum, power) => sum + (power.bonusSkillRanks ?? 0), 0);
+  const spent = skillRanks.reduce((sum, { ranks }) => sum + ranks, 0);
+  if (spent > available) {
+    throw Object.assign(
+      new Error(`Too many skill ranks: ${spent} spent, ${available} available`),
+      { status: 400 },
+    );
+  }
+
+  const cap = SKILL_RANK_CAPS[level - 1];
+  for (const { skill } of skillRanks) {
+    const total =
+      (classSkills.includes(skill) ? 1 : 0) +
+      (background?.skillProficiencies?.includes(skill) ? 1 : 0) +
+      skillRanks
+        .filter((entry) => entry.skill === skill)
+        .reduce((sum, { ranks }) => sum + ranks, 0);
+    if (total > cap) {
+      throw Object.assign(
+        new Error(`${skill} can't go above rank ${cap} at level ${level}`),
         { status: 400 },
       );
     }

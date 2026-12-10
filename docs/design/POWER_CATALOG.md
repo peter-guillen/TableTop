@@ -664,6 +664,12 @@ Combined starting Momentum from every source is at most 2, or 3 with a capstone.
 | TRT-58 | Scholar        | Bg      | Once per session, ask the GM one factual question about history or lore                      |
 | TRT-59 | Temple Raised  | Bg      | `grantedPowers`: Mend (VIT-05) as a ritual only                                              |
 | TRT-60 | Wanderer       | Bg      | Your party can travel at a fast pace without penalties                                       |
+| TRT-273 | Versatile | Species | 1 extra skill rank to spend (`bonusSkillRanks`) |
+| TRT-274 | Dragon Breath | Species | Major. 15 ft cone, Save, 2d6 fire. Once per long rest. Above the tier 1 area dice (1d8) because of the long rest; for the power balancer to confirm. |
+| TRT-275 | Noble Bearing | Bg | Once per session, gain an audience or a night's lodging with someone of rank |
+| TRT-276 | Handy | Bg | Repair one broken nonmagical item during a short rest |
+
+**Who has which (user decision, 2026-12-09).** Species: Human Versatile, Elf Keen Senses, Dwarf Stonecunning, Orc Ancestral Fury, Dragonkin Dragon Breath. Backgrounds: Soldier Veteran, Scholar Scholar, Criminal Street Rat, Noble Noble Bearing, Hermit Wanderer, Artisan Handy.
 
 ### 4.6 Profession cores
 

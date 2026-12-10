@@ -67,6 +67,8 @@ export function PowerForm() {
     setFormData((prev) => ({ ...prev, recharge }));
   const handleGrantedPowersChange = (grantedPowers: Power["grantedPowers"]) =>
     setFormData((prev) => ({ ...prev, grantedPowers }));
+  const handleBonusSkillRanksChange = (bonusSkillRanks: number) =>
+    setFormData((prev) => ({ ...prev, bonusSkillRanks }));
 
   // Nested objects: one handler updates any field on that object
   const handleTargetingChange = <K extends keyof Power["targeting"]>(
@@ -117,6 +119,8 @@ export function PowerForm() {
         delete data.school;
       }
     }
+    // Same for skill ranks, which only a trait can give. 0 clears a saved value
+    if (data.kind !== "trait" && data.bonusSkillRanks) data.bonusSkillRanks = 0;
     const result = isEditing
       ? await updatePower({ id: id ?? "", data })
       : await createPower(data);
@@ -199,9 +203,11 @@ export function PowerForm() {
                 weaponTags={formData.requirements.properties ?? []}
                 weaponTagOptions={constants?.PROPERTIES ?? []}
                 grantedPowers={formData.grantedPowers}
+                bonusSkillRanks={formData.bonusSkillRanks ?? 0}
                 allPowers={otherPowers}
                 onRequirementsChange={handleRequirementsChange}
                 onGrantedPowersChange={handleGrantedPowersChange}
+                onBonusSkillRanksChange={handleBonusSkillRanksChange}
               />
 
               {/* Description */}

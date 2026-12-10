@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
+import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
+import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import type { CharacterSectionProps } from "../charactersTypes";
 import type { PowerGroup } from "../../../shared/constants/constantTypes";
 
@@ -35,10 +37,12 @@ export const CharacterProgression = ({
 }: CharacterSectionProps) => {
   const { data: professions = [] } = useGetAllProfessionsQuery();
   const { data: allPowers = [] } = useGetAllPowersQuery();
+  const { data: species = [] } = useGetAllSpeciesQuery();
+  const { data: backgrounds = [] } = useGetAllBackgroundsQuery();
   const [picks, setPicks] = useState<Record<number, string>>({});
   const [preview, setPreview] = useState<number | null>(null);
 
-  const { mode, archetype, progression, powers, stats } = formData;
+  const { mode, origin, archetype, progression, powers, stats } = formData;
   const { level, claimedLevel, powerSlots } = progression;
   const maxLevel = constants.MAX_LEVEL;
 
@@ -61,13 +65,18 @@ export const CharacterProgression = ({
   });
 
   const owned = [...powers.spells, ...powers.traits];
+  // Traits from the species and background: free, and not saved in powers
+  const originIds = [
+    ...(species.find((s) => s._id === origin.species)?.traits ?? []),
+    ...(backgrounds.find((b) => b._id === origin.background)?.traits ?? []),
+  ];
 
   // What the class granted at claimed levels uses no slot: automatic grants,
   // plus one option per class choice. Same rule as character.model.js.
   const claimedGrants = track
     .filter((r) => r.level <= Math.min(claimedLevel, level))
     .flatMap((r) => r.grants ?? []);
-  const freeIds = new Set<string>();
+  const freeIds = new Set<string>(originIds);
   claimedGrants.forEach((g) => {
     if (g.type === "auto" && g.trait) freeIds.add(g.trait);
   });
@@ -109,13 +118,19 @@ export const CharacterProgression = ({
       const options = candidates.filter((p) => {
         const group = KIND_TO_GROUP[p.kind];
         if (!p._id || !group) return false;
-        if (owned.includes(p._id) || otherIds.includes(p._id)) return false;
+        if (
+          owned.includes(p._id) ||
+          originIds.includes(p._id) ||
+          otherIds.includes(p._id)
+        )
+          return false;
         if ((p.requirements?.minLevel ?? 1) > nextLevel) return false;
         // Every required trait must be owned or granted at this level. One
         // deleted from the library is ignored, as on the server.
         const missingTrait = (p.requirements?.requiredTraits ?? []).some(
           (id) =>
             !powers.traits.includes(id) &&
+            !originIds.includes(id) &&
             !autoIds.includes(id) &&
             allPowers.some((o) => o._id === id),
         );
@@ -294,10 +309,10 @@ export const CharacterProgression = ({
               </span>
               {granted > 0 && (
                 <span
-                  title="Granted by your class; uses no slots"
+                  title="Granted by your class or origin; uses no slots"
                   className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400"
                 >
-                  +{granted} class
+                  +{granted} free
                 </span>
               )}
             </div>

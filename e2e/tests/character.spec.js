@@ -25,7 +25,7 @@ test("a player builds a character and levels it up", async ({ page }) => {
   await page.getByRole("button", { name: "Claim Rewards" }).click();
 
   await page.getByRole("button", { name: "Powers", exact: true }).click();
-  await expect(page.getByText("Traits (0/3, +2 from class)")).toBeVisible();
+  await expect(page.getByText("Traits (0/3, +2 from class, +1 from origin)")).toBeVisible();
   await page.getByText("Meteor", { exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Requires level 5" }),
@@ -33,6 +33,12 @@ test("a player builds a character and levels it up", async ({ page }) => {
   await page.getByText("Spark", { exact: true }).click();
   await page.getByRole("button", { name: "Select", exact: true }).click();
   await expect(page.getByText("Spells (1/3)")).toBeVisible();
+
+  // Level 1 gives one skill rank, on top of the class's and background's
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  await expect(page.getByText("1 of 1 rank left to spend")).toBeVisible();
+  await page.getByRole("button", { name: "Add a rank to survival" }).click();
+  await expect(page.getByText("0 of 1 rank left to spend")).toBeVisible();
 
   await page.getByRole("button", { name: "Create Character" }).click();
 
@@ -44,9 +50,13 @@ test("a player builds a character and levels it up", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText("Spells (1/3)")).toBeVisible();
   await expect(page.getByText("Traits (0/3, +2 from class)")).toBeVisible();
-  for (const name of [/^Spark/, /^Tough/, /^Swift/]) {
+  for (const name of [/^Spark/, /^Tough/, /^Swift/, /^Gills/, /^Brass Compass/]) {
     await expect(page.getByRole("link", { name })).toBeVisible();
   }
+  // Once in the inventory and once in the main hand
+  await expect(page.getByRole("link", { name: /Boat Spear/ })).toHaveCount(2);
+  await expect(page.getByText("survival +4")).toBeVisible();
+  await expect(page.getByText("nature +2")).toBeVisible();
 
   // Level 2 opens one more spell slot
   await page.getByRole("link", { name: "Edit" }).click();

@@ -1,3 +1,7 @@
+import type { Background } from "../backgrounds/backgroundTypes";
+import type { Item } from "../items/itemTypes";
+import type { Profession } from "../professions/professionTypes";
+import type { Species } from "../species/speciesTypes";
 import {
   Skills,
   Constants,
@@ -61,6 +65,11 @@ export interface Powers {
   traits: Id[];
 }
 
+export interface SkillRanks {
+  skill: Skills;
+  ranks: number;
+}
+
 export interface CharacterInput {
   identity: Identity;
   origin: Origin;
@@ -71,7 +80,8 @@ export interface CharacterInput {
   inventory: InventoryItem[];
   equipment: Equipment;
   powers: Powers;
-  skills: Skills[];
+  // Only ranks the player spent; getCharacterSkills adds the rest
+  skillRanks: SkillRanks[];
 }
 
 export interface Character extends CharacterInput {
@@ -92,13 +102,11 @@ export interface CharacterSectionProps extends CharacterBaseProps {
   constants: Constants;
 }
 
-export interface RefOption {
-  _id?: Id;
-  name: string;
-}
-
 export interface CharacterArchetypeProps extends CharacterBaseProps {
-  species: RefOption[];
-  backgrounds: RefOption[];
-  professions: RefOption[];
+  species: Species[];
+  backgrounds: Background[];
+  professions: Profession[];
+  items: Item[];
+  // A saved character keeps its gear when its class or background changes
+  isEditing: boolean;
 }

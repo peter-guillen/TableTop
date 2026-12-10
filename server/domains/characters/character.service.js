@@ -14,7 +14,7 @@ const ALLOWED_FIELDS = [
   "inventory",
   "equipment",
   "powers",
-  "skills",
+  "skillRanks",
 ];
 
 // Every query is scoped to the owner, so a player only ever sees or changes

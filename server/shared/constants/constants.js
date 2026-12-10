@@ -141,6 +141,8 @@ export const MATERIALS = {
   ORICHALCUM: "orichalcum",
   DRAGONSCALE: "dragonscale",
   BONE: "bone",
+  LEATHER: "leather",
+  WOOD: "wood",
   SILVER: "silver",
 };
 
@@ -200,6 +202,15 @@ export const BASE_POWER_SLOTS = 3;
 
 // No combat stat can be above this at level 1, gear included
 export const LEVEL_ONE_STAT_CAP = 5;
+
+// Skill ranks (docs/design/GAME_RULES.md section 11). Each rank adds this much
+// to a check, every level gives one rank to spend, and a skill can't go above
+// the cap for the character's level (the first entry is level 1).
+export const SKILL_RANK_BONUS = 2;
+export const SKILL_RANK_CAPS = [2, 2, 2, 3, 3, 3, 4, 4, 4, 5];
+
+// Extra ranks a classless character has to spend, in place of class skills
+export const CLASSLESS_SKILL_RANKS = 2;
 
 // Momentum maximum before any bonus. Current Momentum starts at 0.
 export const BASE_MOM_MAX = 5;

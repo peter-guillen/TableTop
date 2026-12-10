@@ -14,7 +14,7 @@ import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
 import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
-import { getCharacterStats } from "../characterStats";
+import { getCharacterSkills, getCharacterStats } from "../characterStats";
 import { defaultProgression } from "../characterDefaults";
 
 // Same resource colors as CharacterStats, so the sheet reads like the editor
@@ -89,7 +89,11 @@ export const CharacterDetails = () => {
     isLoading: itemsLoading,
     isError: itemsError,
   } = useGetAllItemsQuery();
-  const { data: powers = [] } = useGetAllPowersQuery();
+  const {
+    data: powers = [],
+    isLoading: powersLoading,
+    isError: powersError,
+  } = useGetAllPowersQuery();
   const [deleteCharacter, { isLoading: isDeleting }] =
     useDeleteCharacterMutation();
 
@@ -101,6 +105,7 @@ export const CharacterDetails = () => {
     backgroundsLoading ||
     professionsLoading ||
     itemsLoading ||
+    powersLoading ||
     constantsLoading
   )
     return <LoadingSpinner />;
@@ -115,6 +120,7 @@ export const CharacterDetails = () => {
     backgroundsError ||
     professionsError ||
     itemsError ||
+    powersError ||
     constantsError ||
     !constants
   )
@@ -136,6 +142,16 @@ export const CharacterDetails = () => {
   const progression = { ...defaultProgression, ...character.progression };
   // Classless characters saved before 2026-12-09 have no archetype
   const archetype = character.archetype ?? {};
+  const skills = getCharacterSkills(
+    {
+      ...character,
+      progression,
+      archetype,
+      // Characters saved before skill ranks have none
+      skillRanks: character.skillRanks ?? [],
+    },
+    { species, backgrounds, professions, items, powers, constants },
+  ).skills.filter(({ bonus }) => bonus !== 0);
   const totals = getCharacterStats(
     { ...character, progression, archetype },
     { species, backgrounds, professions, items, constants },
@@ -177,7 +193,18 @@ export const CharacterDetails = () => {
           )
           .flatMap((r) => r.grants ?? [])
       : [];
-  const freeIds = new Set<string>();
+  // Traits from the species and background: free, and not saved in powers
+  const originTraits = [
+    ...(speciesEntry?.traits ?? []).map((id) => ({
+      id,
+      source: speciesEntry?.name,
+    })),
+    ...(backgroundEntry?.traits ?? []).map((id) => ({
+      id,
+      source: backgroundEntry?.name,
+    })),
+  ];
+  const freeIds = new Set(originTraits.map(({ id }) => id));
   claimedGrants.forEach((g) => {
     if (g.type === "auto" && g.trait) freeIds.add(g.trait);
   });
@@ -369,8 +396,10 @@ export const CharacterDetails = () => {
                       !freeIds.has(powerId) &&
                       powers.some((p) => p._id === powerId),
                   ).length;
-                  const granted = selected.filter((powerId) =>
-                    freeIds.has(powerId),
+                  const granted = selected.filter(
+                    (powerId) =>
+                      freeIds.has(powerId) &&
+                      !originTraits.some(({ id }) => id === powerId),
                   ).length;
                   return (
                     <div key={key}>
@@ -410,6 +439,37 @@ export const CharacterDetails = () => {
                   );
                 })}
 
+                {originTraits.length > 0 && (
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-2">
+                      From your origin
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {originTraits.map(({ id: traitId, source }) => {
+                        const trait = powers.find((p) => p._id === traitId);
+                        if (!trait) return null;
+                        return (
+                          <Link
+                            key={traitId}
+                            to={`/powers/${traitId}`}
+                            className="group rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/60 px-4 py-3 transition-colors hover:border-emerald-600 dark:hover:border-emerald-500"
+                          >
+                            <p className="font-semibold text-stone-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                              {trait.name}{" "}
+                              <span className="text-xs font-normal text-stone-500 dark:text-stone-400">
+                                · {source}
+                              </span>
+                            </p>
+                            <p className="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
+                              {trait.description}
+                            </p>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {techniques.length > 0 && (
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-2">
@@ -436,18 +496,21 @@ export const CharacterDetails = () => {
               <h2 className="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-4">
                 Skills
               </h2>
-              {character.skills.length === 0 ? (
+              {skills.length === 0 ? (
                 <p className="text-sm italic text-stone-400 dark:text-stone-500">
-                  No skills chosen.
+                  No trained skills.
                 </p>
               ) : (
                 <div className="flex flex-wrap gap-2">
-                  {character.skills.map((skill) => (
+                  {skills.map(({ skill, bonus }) => (
                     <span
                       key={skill}
                       className="rounded-full border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 text-sm text-emerald-800 dark:text-emerald-300 capitalize"
                     >
-                      {skill}
+                      {skill}{" "}
+                      <span className="font-bold">
+                        {bonus > 0 ? `+${bonus}` : bonus}
+                      </span>
                     </span>
                   ))}
                 </div>
