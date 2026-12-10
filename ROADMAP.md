@@ -10,11 +10,10 @@ Check items off as they land; delete ones that become irrelevant.
 
 **Necessary**, in order:
 
-1. Item 34: README visuals.
-2. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
-3. Item 27 and the open housekeeping tasks (Peter).
+1. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
+2. Item 27 and the open housekeeping tasks (Peter).
 
-**On hold** (new features, nice to have): item 36 (character tracker) and item 37 (sharing).
+**On hold** (new features, nice to have): item 36 (character tracker), item 37 (sharing) and item 41 (conditions page).
 
 ## Baseline
 
@@ -183,8 +182,8 @@ Check items off as they land; delete ones that become irrelevant.
 
 ## 5. Polish
 
-- [x] **33. Site metadata.** A favicon (`client/public/favicon.svg`, replacing the Vite logo), a meta description and Open Graph tags. Done on `chore/quick-wins` (2026-11-27). There's no `og:image` yet; add one with the screenshots in item 34.
-- [ ] **34. README visuals.** Screenshots or a GIF, an architecture diagram, and short decision records about the embed vs. reference reasoning.
+- [x] **33. Site metadata.** A favicon (`client/public/favicon.svg`, replacing the Vite logo), a meta description and Open Graph tags. Done on `chore/quick-wins` (2026-11-27).
+- [x] **34. README visuals.** Done on `docs/readme-visuals` (2026-12-09): four screenshots (`docs/images/`), an architecture diagram, and the embed vs. reference reasoning in `docs/SCHEMA_DECISIONS.md`. The builder picture is also the link preview (`og:image`).
 - [x] **35. Repo files.** A `LICENSE` (MIT for the code; game content in `docs/design/` and `server/seeds/` all rights reserved) and a root `.gitignore`. Done on `chore/quick-wins` (2026-11-27).
 
 ## 6. On hold: new features
@@ -196,6 +195,7 @@ Check items off as they land; delete ones that become irrelevant.
   - The condition descriptions now match GAME_RULES section 12. `server/scripts/apply-condition-text.js` updates an existing database (dry run by default, `--apply` to write).
   - Not tracked: how often a once-per-rest power or item was used.
 - [ ] **37. Sharing.** A public read-only character link and a PDF export.
+- [ ] **41. Conditions page.** The server sends all 14 conditions (`GET /api/conditions`), but no page lists them.
 
 ## Housekeeping (not code)
 

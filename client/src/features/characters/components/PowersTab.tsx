@@ -178,7 +178,7 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                             {tooLow ? `Lv ${minLevel}` : "Needs trait"}
                           </span>
                         )}
-                        {power.kind !== "trait" && power.activation && (
+                        {power.kind !== "trait" && power.activation?.cost > 0 && (
                           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/40">
                             {power.activation.cost} {power.activation.resource}
                           </span>
