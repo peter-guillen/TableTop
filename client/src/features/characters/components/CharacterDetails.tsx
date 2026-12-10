@@ -282,11 +282,19 @@ export const CharacterDetails = () => {
     ({ id: weaponId }) =>
       (items.find((i) => i._id === weaponId)?.properties as string[]) ?? [],
   );
+  // Some techniques also have to be taught by a trait
+  const traitIds = [
+    ...character.powers.traits,
+    ...originTraits.map(({ id }) => id),
+  ];
   const techniques = powers.filter(
     (p) =>
       p.kind === "technique" &&
       (p.requirements?.properties ?? []).some((prop) =>
         weaponProperties.includes(prop),
+      ) &&
+      (p.requirements?.requiredTraits ?? []).every((trait) =>
+        traitIds.includes(trait),
       ),
   );
 

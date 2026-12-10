@@ -10,7 +10,7 @@ A full-stack TTRPG companion application for browsing, managing, and building ar
 
 | Character sheet | Powers library | Admin dashboard |
 | --- | --- | --- |
-| ![A finished character with powers and stats](docs/images/character-sheet.png) | ![The searchable list of powers](docs/images/powers.png) | ![Content totals, recent activity and users by role](docs/images/admin.png) |
+| ![A character during play: HP, MP and Momentum controls, rests, an active condition, and powers with Use buttons](docs/images/character-sheet.png) | ![The searchable list of powers](docs/images/powers.png) | ![Content totals, recent activity and users by role](docs/images/admin.png) |
 
 ## Why this project is more than a CRUD app
 

@@ -55,9 +55,44 @@ const library: Record<string, unknown> = {
       name: "Glow",
       activation: { ...defaultPowerFormData.activation, cost: 0 },
     },
+    {
+      ...defaultPowerFormData,
+      _id: "training",
+      name: "Training",
+      kind: "trait",
+    },
+    {
+      ...defaultPowerFormData,
+      _id: "bash",
+      name: "Bash",
+      kind: "technique",
+      requirements: { properties: ["shield"] },
+    },
+    {
+      ...defaultPowerFormData,
+      _id: "slam",
+      name: "Slam",
+      kind: "technique",
+      requirements: { properties: ["shield"], requiredTraits: ["training"] },
+    },
+  ],
+  "/api/items": [
+    {
+      _id: "shield",
+      name: "Shield",
+      properties: ["shield"],
+      healthEffects: [],
+      statModifiers: [],
+      resistances: [],
+      grantedPowers: [],
+    },
   ],
   "/api/conditions": [
-    { _id: "c1", name: "prone", description: "Standing costs half your speed." },
+    {
+      _id: "c1",
+      name: "prone",
+      description: "Standing costs half your speed.",
+    },
     { _id: "c2", name: "stunned", description: "You lose your Major Action." },
   ],
 };
@@ -200,5 +235,29 @@ describe("play mode", () => {
     await user.click(retry);
     await waitFor(() => expect(saved.stats.resources.hp).toBe(29));
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+});
+
+describe("techniques", () => {
+  const equipment = {
+    ...defaultCharacterFormData.equipment,
+    weapons: { mainHand: null, offHand: "shield" },
+  };
+
+  it("leaves out one whose trait the character doesn't have", async () => {
+    saved = { ...saved, equipment };
+    await openSheet();
+    expect(screen.getByRole("link", { name: "Bash" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Slam" })).toBeNull();
+  });
+
+  it("shows it once the trait is there", async () => {
+    saved = {
+      ...saved,
+      equipment,
+      powers: { spells: [], traits: ["training"] },
+    };
+    await openSheet();
+    expect(screen.getByRole("link", { name: "Slam" })).toBeTruthy();
   });
 });

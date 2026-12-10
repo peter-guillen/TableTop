@@ -47,6 +47,17 @@ describe("seedPowers", () => {
     }
   });
 
+  it("links every trait-only technique to the trait that teaches it", async () => {
+    await seedPowers();
+    const traitOnly = inserted.filter(
+      (doc) => doc.kind === "technique" && /trait-only/i.test(doc.description),
+    );
+    expect(traitOnly).toHaveLength(3);
+    for (const doc of traitOnly) {
+      expect(doc.requirements.requiredTraits, doc.name).toHaveLength(1);
+    }
+  });
+
   it("swaps linked power names for the linked power's _id", async () => {
     await seedPowers();
     const byName = new Map(inserted.map((doc) => [doc.name, doc]));

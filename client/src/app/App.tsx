@@ -119,6 +119,15 @@ const router = createBrowserRouter(
             }}
           />
           <Route
+            path="/conditions"
+            lazy={async () => {
+              const { ConditionPage } = await import(
+                "../features/conditions/pages/ConditionPage.tsx"
+              );
+              return { Component: ConditionPage };
+            }}
+          />
+          <Route
             path="/professions/*"
             lazy={async () => {
               const { ProfessionPage } = await import(

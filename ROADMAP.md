@@ -13,7 +13,7 @@ Check items off as they land; delete ones that become irrelevant.
 1. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
 2. Item 27 and the open housekeeping tasks (Peter).
 
-**On hold** (new features, nice to have): item 37 (sharing) and item 41 (conditions page). Item 36 (character tracker) was taken off hold and finished on 2026-12-09.
+**On hold** (new features, nice to have): item 37 (sharing). Items 36 (character tracker) and 41 (conditions page) were taken off hold and finished on 2026-12-09.
 
 ## Baseline
 
@@ -195,7 +195,7 @@ Check items off as they land; delete ones that become irrelevant.
   - The condition descriptions now match GAME_RULES section 12. `server/scripts/apply-condition-text.js` updates an existing database (dry run by default, `--apply` to write).
   - Not tracked: how often a once-per-rest power or item was used.
 - [ ] **37. Sharing.** A public read-only character link and a PDF export.
-- [ ] **41. Conditions page.** The server sends all 14 conditions (`GET /api/conditions`), but no page lists them.
+- [x] **41. Conditions page.** `/conditions` lists all 14 with their rules and a search, linked from the Game Resources menu. Done on `feat/demo-polish` (2026-12-09).
 
 ## Housekeeping (not code)
 
