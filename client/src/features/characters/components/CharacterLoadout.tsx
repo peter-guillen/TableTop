@@ -77,6 +77,17 @@ export const CharacterLoadout = ({ formData }: CharacterBaseProps) => {
           </p>
         )}
       </div>
+      <div className="flex justify-between items-start gap-3 py-1.5 border-b border-stone-100 dark:border-stone-800 last:border-0">
+        <span className="text-xs text-stone-500 dark:text-stone-400">
+          Accessories
+        </span>
+        <span className="text-xs font-semibold text-right text-stone-900 dark:text-white">
+          {items
+            .filter((i) => i._id && equipment.accessories.includes(i._id))
+            .map((i) => i.name)
+            .join(", ") || "—"}
+        </span>
+      </div>
       {formData.inventory.length > 0 && (
         <div className="py-1.5">
           <p className="text-xs text-stone-500 dark:text-stone-400">Carrying</p>

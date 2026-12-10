@@ -746,7 +746,9 @@ export const itemSeeds = [
         persistent: false,
       },
     ],
-    statModifiers: [],
+    statModifiers: [
+      { stat: STATS.EVASION, value: 1, durationType: "permanent" },
+    ],
     resistances: [],
     grantedPowers: [],
     uniqueSkills: [],

@@ -343,7 +343,7 @@ Approved by the user on 2026-12-09. All common, so no quality points. Dice follo
 | Dagger | one_handed | light, finesse, thrown, bladed | steel | 1d4 piercing |
 | Quarterstaff | versatile | polearm, blunt | wood | 1d6 bludgeoning |
 | Shortbow | two_handed | ranged | wood | 1d6 piercing |
-| Kite Shield | off_hand_only | shield | steel | 1d4 bludgeoning, no Evasion |
+| Kite Shield | off_hand_only | shield | steel | 1d4 bludgeoning, +1 Evasion |
 | Steel Mail | armor | — | steel | +1 Resilience |
 | Leather Jerkin | armor | — | leather | +1 Evasion |
 

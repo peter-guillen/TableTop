@@ -5,6 +5,7 @@ import {
   BASE_POWER_SLOTS,
   SKILL_RANK_CAPS,
   CLASSLESS_SKILL_RANKS,
+  MAX_ACCESSORIES,
 } from "../../shared/constants/constants.js";
 import Power from "../powers/power.model.js";
 import Background from "../backgrounds/background.model.js";
@@ -106,6 +107,43 @@ const characterSchema = new Schema(
   // reads.
   { timestamps: true, minimize: false },
 );
+
+// Gear rules: a character wears only what it carries, and at most
+// MAX_ACCESSORIES accessories. Like the rules below, they run only when the gear
+// changes, so a character saved before them can still be renamed.
+characterSchema.pre("validate", function () {
+  if (
+    !this.isNew &&
+    !this.isModified("inventory") &&
+    !this.isModified("equipment")
+  ) {
+    return;
+  }
+
+  const accessories = this.equipment?.accessories ?? [];
+  if (accessories.length > MAX_ACCESSORIES) {
+    throw Object.assign(
+      new Error(
+        `Too many accessories: ${accessories.length} equipped, ${MAX_ACCESSORIES} allowed`,
+      ),
+      { status: 400 },
+    );
+  }
+
+  const carried = this.inventory.map((entry) => String(entry.item));
+  const equipped = [
+    this.equipment?.weapons?.mainHand,
+    this.equipment?.weapons?.offHand,
+    this.equipment?.armor,
+    ...accessories,
+  ].filter(Boolean);
+  if (equipped.some((id) => !carried.includes(String(id)))) {
+    throw Object.assign(
+      new Error("Equipped items must be in the character's inventory"),
+      { status: 400 },
+    );
+  }
+});
 
 // Game rules for a character's powers and skills (ROADMAP item 21). They live here, not in
 // the service, so create and update share one copy:

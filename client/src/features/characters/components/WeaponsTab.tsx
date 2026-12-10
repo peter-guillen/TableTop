@@ -37,7 +37,12 @@ export const WeaponsTab = ({ formData, patchForm }: CharacterSectionProps) => {
   if (itemsError)
     return <p className="text-sm text-red-500">Failed to load weapons.</p>;
 
-  const weapons = items.filter((item) => item.category === "weapon");
+  // Only what the character carries can be equipped
+  const weapons = items.filter(
+    (item) =>
+      item.category === "weapon" &&
+      formData.inventory.some((entry) => entry.item === item._id),
+  );
   const { mainHand, offHand } = formData.equipment.weapons;
   const twoHandedEquipped = mainHand !== null && mainHand === offHand;
 
@@ -77,7 +82,7 @@ export const WeaponsTab = ({ formData, patchForm }: CharacterSectionProps) => {
     <div className="flex flex-col gap-2">
       {weapons.length === 0 && (
         <p className="text-sm italic text-stone-400 dark:text-stone-500">
-          No weapons available.
+          No weapons carried. Add some in the Inventory tab.
         </p>
       )}
       {weapons.map((weapon) => {

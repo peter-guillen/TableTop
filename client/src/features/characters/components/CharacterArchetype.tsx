@@ -28,17 +28,31 @@ export const CharacterArchetype = ({
       "Changing this resets level, powers, skills and stats back to the start. Continue?",
     );
 
-  // What a new character carries: the class's gear, then the background's. A
-  // saved character may have lost or sold some, so its gear is left alone.
+  // Swaps the old class's and background's gear for the new ones', and keeps
+  // what the player added. A saved character may have lost or sold some, so its
+  // gear is left alone.
   function startingInventory(classId?: Id, backgroundId?: Id) {
     if (isEditing) return {};
-    return {
-      inventory: [
-        ...(professions.find((p) => p._id === classId)?.startingItems ?? []),
-        ...(backgrounds.find((b) => b._id === backgroundId)?.startingItems ??
-          []),
-      ].map(({ item, quantity }) => ({ item, quantity })),
-    };
+    const inventory = formData.inventory.map((entry) => ({ ...entry }));
+    const oldClass = mode === "classless" ? gearClass : archetype.profession;
+    for (const { item, quantity } of [
+      ...(professions.find((p) => p._id === oldClass)?.startingItems ?? []),
+      ...(backgrounds.find((b) => b._id === origin.background)?.startingItems ??
+        []),
+    ]) {
+      const entry = inventory.find((e) => e.item === item);
+      if (entry) entry.quantity -= quantity;
+    }
+    const kept = inventory.filter((entry) => entry.quantity > 0);
+    for (const { item, quantity } of [
+      ...(professions.find((p) => p._id === classId)?.startingItems ?? []),
+      ...(backgrounds.find((b) => b._id === backgroundId)?.startingItems ?? []),
+    ]) {
+      const entry = kept.find((e) => e.item === item);
+      if (entry) entry.quantity += quantity;
+      else kept.push({ item, quantity });
+    }
+    return { inventory: kept };
   }
 
   // Equips the class's armor, its first weapon, and a shield or other
@@ -134,15 +148,28 @@ export const CharacterArchetype = ({
           required
           className={selectClasses}
           value={origin.background ?? ""}
-          onChange={(e) =>
+          onChange={(e) => {
+            const { inventory = formData.inventory } = startingInventory(
+              mode === "classless" ? gearClass : archetype.profession,
+              e.target.value,
+            );
+            const { weapons, armor, accessories } = formData.equipment;
+            const carries = (id: Id | null) =>
+              inventory.some((entry) => entry.item === id);
             patchForm({
               origin: { ...origin, background: e.target.value || undefined },
-              ...startingInventory(
-                mode === "classless" ? gearClass : archetype.profession,
-                e.target.value,
-              ),
-            })
-          }
+              inventory,
+              // The old background's item may have been equipped
+              equipment: {
+                weapons: {
+                  mainHand: carries(weapons.mainHand) ? weapons.mainHand : null,
+                  offHand: carries(weapons.offHand) ? weapons.offHand : null,
+                },
+                armor: carries(armor) ? armor : null,
+                accessories: accessories.filter(carries),
+              },
+            });
+          }}
         >
           <option value="">Select background</option>
           {backgrounds.map((b) => (

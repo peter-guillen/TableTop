@@ -399,3 +399,60 @@ describe("character stats", () => {
     expect(character.toObject().stats).toEqual({ resources: { mom: 0 } });
   });
 });
+
+describe("gear", () => {
+  const SWORD = id(801);
+  const RINGS = [id(802), id(803), id(804)];
+  const carry = (...items) => items.map((item) => ({ item, quantity: 1 }));
+
+  it("equips what the character carries", async () => {
+    await expect(
+      character({
+        inventory: carry(SWORD, ...RINGS),
+        equipment: {
+          weapons: { mainHand: SWORD, offHand: SWORD },
+          accessories: RINGS.slice(0, 2),
+        },
+      }).validate(),
+    ).resolves.not.toThrow();
+  });
+
+  it.each([
+    ["weapon", { weapons: { mainHand: SWORD } }],
+    ["off-hand weapon", { weapons: { offHand: SWORD } }],
+    ["armor", { armor: SWORD }],
+    ["accessory", { accessories: [SWORD] }],
+  ])("refuses an %s that isn't carried", async (_slot, equipment) => {
+    await expect(character({ equipment }).validate()).rejects.toMatchObject({
+      message: "Equipped items must be in the character's inventory",
+      status: 400,
+    });
+  });
+
+  it("refuses a third accessory", async () => {
+    await expect(
+      character({
+        inventory: carry(...RINGS),
+        equipment: { accessories: RINGS },
+      }).validate(),
+    ).rejects.toMatchObject({
+      message: "Too many accessories: 3 equipped, 2 allowed",
+      status: 400,
+    });
+  });
+
+  it("lets a character saved with uncarried gear be renamed", async () => {
+    const saved = Character.hydrate({
+      _id: id(850),
+      userId: id(900),
+      identity: { name: "Old" },
+      mode: "classed",
+      inventory: [],
+      equipment: { weapons: { mainHand: SWORD } },
+    });
+    saved.set("identity.name", "New");
+    await expect(saved.validate()).resolves.not.toThrow();
+    saved.set("equipment.armor", RINGS[0]);
+    await expect(saved.validate()).rejects.toMatchObject({ status: 400 });
+  });
+});

@@ -191,6 +191,8 @@ Check items off as they land; delete ones that become irrelevant.
 ## 6. On hold: new features
 
 - [ ] **36. Character tracker.** Finish the builder, then add a live tracker for HP, MP and conditions during play.
+  - [x] Finish the builder (2026-12-09): stats (PR #51), origin traits, starting gear and skill ranks (PR #54), then an inventory, accessories and a corrected rules page (`feat/builder-gear`). **Decided (2026-12-09):** characters equip only what they carry, and players can add any item at any time.
+  - [ ] Live tracker.
 - [ ] **37. Sharing.** A public read-only character link and a PDF export.
 
 ## Housekeeping (not code)

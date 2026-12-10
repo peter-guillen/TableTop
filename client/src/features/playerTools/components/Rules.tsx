@@ -144,9 +144,25 @@ export function Rules() {
                     <p>
                       Roll a twenty-sided die whenever you attempt an action
                       with an uncertain outcome. This includes attack rolls,
-                      ability checks, and saving throws. Add the relevant stat
-                      modifier to the roll and compare the total against the
-                      target's Defense, a Spell DC, or another threshold.
+                      ability checks, and saving throws. Add the relevant bonus
+                      and compare the total against a target number. Meeting the
+                      target number counts as a success.
+                    </p>
+                    <p className="mt-2">
+                      On an attack roll, save or skill check, a{" "}
+                      <strong>natural 20</strong> always succeeds and a{" "}
+                      <strong>natural 1</strong> always fails.
+                    </p>
+                  </div>
+                  <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 border-l-4 border-emerald-500">
+                    <h4 className="font-semibold text-emerald-700 dark:text-emerald-300 mb-2">
+                      Skill Checks
+                    </h4>
+                    <p>
+                      Roll d20 + your skill bonus against a DC. Each skill rank
+                      adds <strong>+2</strong>, and no combat stat is added.
+                      Typical DCs are 10 (easy), 15 (moderate), 20 (hard) and 25
+                      (heroic).
                     </p>
                   </div>
 
@@ -233,9 +249,9 @@ export function Rules() {
                       Initiative
                     </h4>
                     <p>
-                      At the start of combat, all participants roll initiative
-                      (d20 + relevant modifier) to determine turn order. Highest
-                      result goes first.
+                      At the start of combat, all participants roll d20 +
+                      Initiative to determine turn order. Highest result goes
+                      first.
                     </p>
                   </div>
                 </div>
@@ -257,15 +273,15 @@ export function Rules() {
                 <div className="space-y-4 text-stone-700 dark:text-stone-300 leading-relaxed">
                   <p>
                     Momentum represents the flow and intensity of combat — the
-                    pressure you build as a fight continues. It is a shared
-                    resource that fuels additional actions and powers certain
-                    abilities.
+                    pressure you build as a fight continues. You start every
+                    fight with none, gain it each turn, and spend it on extra
+                    actions. After combat it resets to 0.
                   </p>
 
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 text-center border border-emerald-500/20">
                       <div className="text-3xl font-bold text-emerald-700 dark:text-emerald-400 mb-1">
-                        3
+                        0
                       </div>
                       <div className="text-sm font-semibold text-stone-700 dark:text-stone-300">
                         Starting Momentum
@@ -294,11 +310,23 @@ export function Rules() {
                       Spending Momentum
                     </h4>
                     <p>
-                      Momentum can be spent to purchase additional Major or
-                      Minor Actions on your turn, letting you act more than
-                      once. Abilities and class features may also have their own
-                      Momentum costs or interactions — check each ability's
-                      description.
+                      Momentum buys extra actions and nothing else. No power
+                      costs Momentum.
+                    </p>
+                    <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
+                      <li>
+                        Extra Major Action: <strong>3 Momentum</strong>
+                      </li>
+                      <li>
+                        Extra Reaction: <strong>2 Momentum</strong>
+                      </li>
+                      <li>
+                        Extra Minor Action: <strong>1 Momentum</strong>
+                      </li>
+                    </ul>
+                    <p className="mt-2">
+                      If a trait lets you start a fight with Momentum, you can't
+                      spend it on an extra Major Action in round 1.
                     </p>
                   </div>
 
@@ -332,71 +360,74 @@ export function Rules() {
                 <div className="space-y-4 text-stone-700 dark:text-stone-300 leading-relaxed">
                   <p>
                     Offensive actions resolve through one of two tracks: attack
-                    rolls for targeted strikes, and saving throws for area
-                    effects and status abilities. Each track uses different
-                    stats on both sides of the exchange.
+                    rolls for single-target strikes, and saving throws for area,
+                    control and status effects. Each track uses different stats
+                    on both sides of the exchange.
                   </p>
 
                   <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 border-l-4 border-emerald-500">
                     <h4 className="font-semibold text-emerald-700 dark:text-emerald-300 mb-3">
-                      Attack Rolls — Accuracy vs. Defense
+                      Attack Rolls — Accuracy vs. Evasion
                     </h4>
                     <p className="mb-2">
                       Used for targeted attacks against a specific creature. The
                       attacker rolls using their <strong>Accuracy</strong>{" "}
-                      modifier against the target's <strong>Defense</strong>.
+                      against 10 + the target's <strong>Evasion</strong>.
                     </p>
                     <div className="bg-stone-200/70 dark:bg-stone-800/70 rounded p-3 font-mono text-sm text-emerald-700 dark:text-emerald-200 mt-2">
-                      d20 + Accuracy vs. Target's Defense
+                      d20 + Accuracy vs. 10 + target's Evasion
                     </div>
                     <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
-                      If the total meets or exceeds the target's Defense, the
-                      attack lands and damage is resolved.
+                      If the total meets or beats the target number, the attack
+                      hits and you roll damage. A natural 20 always hits and a
+                      natural 1 always misses.
                     </p>
                   </div>
 
                   <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 border-l-4 border-amber-500">
                     <h4 className="font-semibold text-amber-700 dark:text-amber-300 mb-3">
-                      Saving Throws — Presence DC vs. Resolve
+                      Saving Throws — Dominance vs. Resolve
                     </h4>
                     <p className="mb-2">
-                      Used for area-of-effect abilities, spells, and effects
-                      that creatures can attempt to resist. The ability's DC is
-                      set by the user's <strong>Presence</strong> stat (Presence
-                      + 10). All affected creatures roll their{" "}
-                      <strong>Resolve</strong> to resist.
+                      Used for area damage and for any control or status effect,
+                      even on a single target. The DC comes from the user's{" "}
+                      <strong>Dominance</strong>. Every affected creature rolls
+                      with its <strong>Resolve</strong> to resist.
                     </p>
                     <div className="bg-stone-200/70 dark:bg-stone-800/70 rounded p-3 font-mono text-sm text-amber-700 dark:text-amber-200 mt-2">
-                      DC = Presence + 10 &nbsp;|&nbsp; Target rolls d20 +
+                      DC = 11 + Dominance &nbsp;|&nbsp; Target rolls d20 +
                       Resolve
                     </div>
                     <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
-                      Creatures that meet or exceed the DC resist the effect,
-                      typically taking reduced damage or avoiding the status
-                      entirely. Those who fail suffer the full effect.
+                      Creatures that meet or beat the DC avoid the effect
+                      entirely: no damage and no status, unless the power says
+                      otherwise. An effect that lasts more than 1 turn lets the
+                      target save again at the end of each of its turns, with a
+                      bonus that grows by +2 each time.
                     </p>
                   </div>
 
                   <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 border-l-4 border-stone-400 dark:border-stone-500">
                     <h4 className="font-semibold text-stone-700 dark:text-stone-300 mb-3">
-                      Damage Mitigation — Resilience
+                      Damage — Might vs. Resilience
                     </h4>
                     <p>
-                      After an attack hits or a save is failed and damage is
-                      rolled, the target applies their{" "}
-                      <strong>Resilience</strong> as a flat reduction to the
-                      incoming damage. Resilience is subtracted after all damage
-                      dice and modifiers from the attacker have been resolved.
+                      Roll the power's damage dice and add your{" "}
+                      <strong>Might</strong>. Might adds to all damage, spells
+                      and techniques alike. The target then subtracts its{" "}
+                      <strong>Resilience</strong>. A hit always deals at least 1
+                      damage, unless an affinity cancels it.
                     </p>
                     <div className="bg-stone-200/70 dark:bg-stone-800/70 rounded p-3 font-mono text-sm text-stone-600 dark:text-stone-300 mt-3">
-                      Final Damage = Attack Damage − Resilience
+                      Final damage = dice + Might − target's Resilience
                     </div>
                   </div>
 
                   <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-lg p-4 border border-emerald-400/40 dark:border-emerald-500/30 mt-4">
                     <p className="text-emerald-800 dark:text-emerald-200 font-semibold">
-                      ⚔️ Rule of Thumb: Single target = Accuracy vs. Defense.
-                      Multiple targets = Presence DC vs. Resolve.
+                      ⚔️ Rule of Thumb: A strike on one target = Accuracy vs.
+                      Evasion. Area damage, control and status effects =
+                      Dominance vs. Resolve.
                     </p>
                   </div>
                 </div>
@@ -435,8 +466,8 @@ export function Rules() {
                       <strong className="text-stone-900 dark:text-white">
                         6 tiles
                       </strong>{" "}
-                      on a standard 5-foot grid. Movement is typically taken as
-                      a Minor Action.
+                      on a standard 5-foot grid. Each point of the Movement stat
+                      adds 5 feet. Moving uses your Minor Action.
                     </p>
                     <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
                       <li>
@@ -497,8 +528,9 @@ export function Rules() {
                     class or build.
                   </p>
                   <p>
-                    Cover grants a bonus to your <strong>Defense</strong> and to{" "}
-                    <strong>Resolve</strong> checks against effects originating
+                    Cover adds to the number an attacker needs to hit you (10 +{" "}
+                    <strong>Evasion</strong>) and to your{" "}
+                    <strong>Resolve</strong> saves against effects originating
                     from the opposite side of the obstacle.
                   </p>
 
@@ -508,7 +540,7 @@ export function Rules() {
                         Half Cover
                       </h4>
                       <div className="text-2xl font-bold text-stone-900 dark:text-white mb-2">
-                        +2 Defense
+                        +2
                       </div>
                       <p className="text-sm">
                         An obstacle covers at least half of your body — low
@@ -522,7 +554,7 @@ export function Rules() {
                         Three-Quarters Cover
                       </h4>
                       <div className="text-2xl font-bold text-stone-900 dark:text-white mb-2">
-                        +5 Defense
+                        +5
                       </div>
                       <p className="text-sm">
                         An obstacle blocks at least three-quarters of your body
@@ -569,8 +601,9 @@ export function Rules() {
                     <p className="mb-3">
                       This system uses a{" "}
                       <strong>threshold-based approach</strong> — a critical is
-                      triggered not by rolling a specific number, but by how
-                      much your attack exceeds your target's Defense.
+                      triggered not by rolling a specific number, but by how far
+                      your attack beats the target number (10 + Evasion). A{" "}
+                      <strong>natural 20</strong> is always a critical threat.
                     </p>
                     <div className="bg-stone-200/70 dark:bg-stone-800/70 rounded p-4 mt-3">
                       <p className="font-semibold text-stone-900 dark:text-white mb-2">
@@ -579,16 +612,15 @@ export function Rules() {
                       <ol className="list-decimal list-inside space-y-2 ml-4">
                         <li>Roll your attack normally (d20 + Accuracy)</li>
                         <li>
-                          If your <strong>total</strong> exceeds the target's
-                          Defense by <strong>10 or more</strong>, it's a
-                          critical threat
+                          If your <strong>total</strong> beats 10 + Evasion by{" "}
+                          <strong>10 or more</strong>, it's a critical threat
                         </li>
                         <li>
                           Roll a confirmation roll (another d20 + Accuracy)
                         </li>
                         <li>
-                          If the confirmation roll meets the target's Defense,
-                          the critical hit is confirmed
+                          If the confirmation roll meets 10 + Evasion, the
+                          critical hit is confirmed
                         </li>
                       </ol>
                     </div>
@@ -600,15 +632,15 @@ export function Rules() {
                     </h4>
                     <p className="text-emerald-800 dark:text-emerald-200 mb-2">
                       On a confirmed critical hit, roll all damage dice{" "}
-                      <strong>twice</strong> and add your normal modifiers only
-                      once.
+                      <strong>twice</strong> and add Might and other modifiers
+                      only once.
                     </p>
                     <div className="bg-stone-200/50 dark:bg-stone-800/50 rounded p-3 mt-3 font-mono text-sm">
                       <p className="text-stone-600 dark:text-stone-300">
-                        Normal Hit: 1d8 + 3 = 7 damage
+                        Normal hit with Might 3: 1d8 + 3
                       </p>
                       <p className="text-amber-700 dark:text-amber-300">
-                        Critical Hit: 2d8 + 3 = 15 damage
+                        Critical hit with Might 3: 2d8 + 3
                       </p>
                     </div>
                   </div>
@@ -620,7 +652,7 @@ export function Rules() {
                     <div className="space-y-3 text-sm">
                       <div className="bg-stone-100 dark:bg-stone-800/50 rounded p-3">
                         <p className="text-stone-500 dark:text-stone-400 mb-1">
-                          Target Defense: 15 | Attack Roll: 26 total
+                          Evasion 5 (needs 15) | Attack Roll: 26 total
                         </p>
                         <p className="text-stone-900 dark:text-white">
                           26 − 15 = 11 (exceeds by 10+) →{" "}
@@ -629,7 +661,7 @@ export function Rules() {
                           </span>
                         </p>
                         <p className="text-stone-500 dark:text-stone-400 mt-1">
-                          Confirmation Roll: 18 (meets Defense 15) →{" "}
+                          Confirmation Roll: 18 (meets 15) →{" "}
                           <span className="text-amber-700 dark:text-amber-300 font-semibold">
                             Confirmed Critical!
                           </span>
@@ -637,7 +669,7 @@ export function Rules() {
                       </div>
                       <div className="bg-stone-100 dark:bg-stone-800/50 rounded p-3">
                         <p className="text-stone-500 dark:text-stone-400 mb-1">
-                          Target Defense: 18 | Attack Roll: 27 total
+                          Evasion 8 (needs 18) | Attack Roll: 27 total
                         </p>
                         <p className="text-stone-900 dark:text-white">
                           27 − 18 = 9 (doesn't exceed by 10) →{" "}
@@ -688,9 +720,7 @@ export function Rules() {
                       <p className="text-sm">
                         HP represents your character's physical health and
                         capacity to absorb punishment. When you take damage, it
-                        comes off your HP. Reaching 0 HP removes you from the
-                        fight — the exact consequences depend on the situation
-                        and any relevant rules in play.
+                        comes off your HP. At 0 HP you're downed.
                       </p>
                     </div>
 
@@ -709,10 +739,50 @@ export function Rules() {
 
                   <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-lg p-4 border border-emerald-400/40 dark:border-emerald-500/30 mt-2">
                     <p className="text-emerald-800 dark:text-emerald-200 text-sm">
-                      Both pools are visible on your character sheet. Your
-                      maximum values are determined by your class and relevant
-                      stats, and may increase as you level up.
+                      Both pools are on your character sheet. Your maximums come
+                      from your class, species and gear, and grow every level.
                     </p>
+                  </div>
+                  <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 border-l-4 border-emerald-500">
+                    <h4 className="font-semibold text-emerald-700 dark:text-emerald-300 mb-2">
+                      Downed
+                    </h4>
+                    <p className="mb-2">
+                      At 0 HP you're downed and can't act. At the start of your
+                      next turn, choose one:
+                    </p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>
+                        <strong>Fall unconscious:</strong> you're out of the
+                        fight until someone revives you. Any hit while you're
+                        unconscious at 0 HP kills you.
+                      </li>
+                      <li>
+                        <strong>Rally:</strong> roll d20 + Resolve against DC
+                        10. On a success you're back up with a quarter of your
+                        maximum HP and take your turn. On a failure you fall
+                        unconscious. You can rally successfully once per fight.
+                      </li>
+                    </ul>
+                    <p className="mt-2">
+                      If the damage left over after you reach 0 HP is at least
+                      half your maximum HP, you die outright.
+                    </p>
+                  </div>
+                  <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 border-l-4 border-amber-500">
+                    <h4 className="font-semibold text-amber-700 dark:text-amber-300 mb-2">
+                      Resting
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>
+                        <strong>Short rest (about an hour):</strong> regain a
+                        quarter of your maximum HP and MP.
+                      </li>
+                      <li>
+                        <strong>Long rest (about 8 hours):</strong> regain all
+                        HP and MP. Once every 24 hours.
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -735,8 +805,8 @@ export function Rules() {
                     Affinities describe a creature's relationship to specific
                     damage types. They are rare — most creatures have none — but
                     when present they can dramatically change how combat plays
-                    out. Affinities are typically granted by traits, class
-                    features, or creature statblocks.
+                    out. They usually come from your species, your gear, or a
+                    creature's statblock.
                   </p>
 
                   <div className="grid md:grid-cols-2 gap-4">
@@ -782,12 +852,40 @@ export function Rules() {
                       <p className="text-sm">
                         Damage of the relevant type is converted to{" "}
                         <strong>healing</strong> instead. The creature recovers
-                        HP equal to the damage that would have been dealt.
-                        Absorption is the rarest affinity.
+                        HP equal to <strong>half</strong> the damage rolled,
+                        before Resilience. Absorption is the rarest affinity.
                       </p>
                     </div>
                   </div>
 
+                  <div className="bg-stone-50 dark:bg-stone-900/50 rounded-lg p-4 border-l-4 border-emerald-500">
+                    <h4 className="font-semibold text-emerald-700 dark:text-emerald-300 mb-2">
+                      Damage Types
+                    </h4>
+                    <ul className="space-y-1 text-sm">
+                      <li>
+                        <strong>Physical:</strong> slashing, piercing,
+                        bludgeoning
+                      </li>
+                      <li>
+                        <strong>Energy:</strong> fire, ice, lightning, light,
+                        dark
+                      </li>
+                      <li>
+                        <strong>Matter:</strong> earth, water, air, acid
+                      </li>
+                      <li>
+                        <strong>Life and death:</strong> necrotic, blight,
+                        poison
+                      </li>
+                      <li>
+                        <strong>Mind:</strong> psychic
+                      </li>
+                      <li>
+                        <strong>Space:</strong> force
+                      </li>
+                    </ul>
+                  </div>
                   <div className="bg-amber-50 dark:bg-amber-900/20 rounded-lg p-4 border border-amber-400/40 dark:border-amber-500/30 mt-2">
                     <p className="text-amber-800 dark:text-amber-200 text-sm">
                       <strong>Note:</strong> Affinities are listed on a
