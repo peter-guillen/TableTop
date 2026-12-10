@@ -275,3 +275,16 @@ describe("a stored character that breaks a rule", () => {
     expect(result.powers.spells.map(String)).toEqual([BOLT]);
   });
 });
+
+// Stats are added up by the client, so only current values are stored
+describe("character stats", () => {
+  it("starts at full HP and MP with no Momentum, and drops calculated stats", () => {
+    const character = new Character({
+      userId: USER,
+      mode: "classed",
+      identity: { name: "Maren" },
+      stats: { passive: { might: 99 }, resources: { hpMax: 999 } },
+    });
+    expect(character.toObject().stats).toEqual({ resources: { mom: 0 } });
+  });
+});

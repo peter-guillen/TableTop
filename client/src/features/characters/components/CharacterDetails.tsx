@@ -14,7 +14,7 @@ import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
 import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
-import type { PassiveStatKey } from "../charactersTypes";
+import { getCharacterStats } from "../characterStats";
 import { defaultProgression } from "../characterDefaults";
 
 // Same resource colors as CharacterStats, so the sheet reads like the editor
@@ -64,21 +64,61 @@ export const CharacterDetails = () => {
     isError,
     error,
   } = useGetCharacterByIdQuery(id ?? "", { skip: !id });
-  const { data: constants } = useGetConstantsQuery();
-  const { data: species = [] } = useGetAllSpeciesQuery();
-  const { data: backgrounds = [] } = useGetAllBackgroundsQuery();
-  const { data: professions = [] } = useGetAllProfessionsQuery();
-  const { data: items = [] } = useGetAllItemsQuery();
+  const {
+    data: constants,
+    isLoading: constantsLoading,
+    isError: constantsError,
+  } = useGetConstantsQuery();
+  const {
+    data: species = [],
+    isLoading: speciesLoading,
+    isError: speciesError,
+  } = useGetAllSpeciesQuery();
+  const {
+    data: backgrounds = [],
+    isLoading: backgroundsLoading,
+    isError: backgroundsError,
+  } = useGetAllBackgroundsQuery();
+  const {
+    data: professions = [],
+    isLoading: professionsLoading,
+    isError: professionsError,
+  } = useGetAllProfessionsQuery();
+  const {
+    data: items = [],
+    isLoading: itemsLoading,
+    isError: itemsError,
+  } = useGetAllItemsQuery();
   const { data: powers = [] } = useGetAllPowersQuery();
   const [deleteCharacter, { isLoading: isDeleting }] =
     useDeleteCharacterMutation();
 
-  if (isLoading) return <LoadingSpinner />;
+  // The stats are added up from these, so a sheet without one would show wrong
+  // numbers
+  if (
+    isLoading ||
+    speciesLoading ||
+    backgroundsLoading ||
+    professionsLoading ||
+    itemsLoading ||
+    constantsLoading
+  )
+    return <LoadingSpinner />;
   // The server answers 404 for a character that doesn't exist, someone else's,
   // or a malformed id. Anything else (server down, network) is a real failure.
   const isNotFound = error && "status" in error && error.status === 404;
   if (isNotFound || (!isError && !character)) return <NotFound />;
   if (isError || !character) return <ErrorMessage />;
+
+  if (
+    speciesError ||
+    backgroundsError ||
+    professionsError ||
+    itemsError ||
+    constantsError ||
+    !constants
+  )
+    return <ErrorMessage message="Error loading character options" />;
 
   const handleDelete = async () => {
     if (
@@ -91,12 +131,15 @@ export const CharacterDetails = () => {
     if (!("error" in result)) navigate("/characters");
   };
 
-  const { identity, origin, mode, stats, equipment } = character;
+  const { identity, origin, mode, equipment } = character;
   // Characters saved before leveling existed have no claimedLevel/powerSlots
   const progression = { ...defaultProgression, ...character.progression };
   // Classless characters saved before 2026-12-09 have no archetype
   const archetype = character.archetype ?? {};
-  const { passive, resources } = stats;
+  const totals = getCharacterStats(
+    { ...character, progression, archetype },
+    { species, backgrounds, professions, items, constants },
+  );
 
   const speciesEntry = species.find((s) => s._id === origin.species);
   const backgroundEntry = backgrounds.find((b) => b._id === origin.background);
@@ -464,8 +507,8 @@ export const CharacterDetails = () => {
                     labelColor,
                     barClasses,
                   }) => {
-                    const max = resources[maxKey] ?? 0;
-                    const current = resources[currentKey] ?? 0;
+                    const max = totals[maxKey];
+                    const current = totals[currentKey];
                     const percent = max > 0 ? (current / max) * 100 : 0;
                     return (
                       <div key={label}>
@@ -497,8 +540,7 @@ export const CharacterDetails = () => {
                 )}
               </div>
 
-              {constants &&
-                STAT_GROUPS.map((category) => {
+              {STAT_GROUPS.map((category) => {
                   const { label, stats: statKeys } =
                     constants.STAT_CATEGORIES[category];
                   return (
@@ -508,7 +550,7 @@ export const CharacterDetails = () => {
                       </p>
                       <div className="rounded-lg border px-3 py-1 bg-stone-50 dark:bg-stone-950/60 border-stone-200 dark:border-stone-800 divide-y divide-stone-100 dark:divide-stone-800">
                         {statKeys.map((key) => {
-                          const value = passive[key as PassiveStatKey] ?? 0;
+                          const value = totals[key];
                           const signed = SIGNED_STATS.includes(key);
                           return (
                             <div

@@ -46,24 +46,15 @@ const characterSchema = new Schema(
       },
     },
 
+    // Only what changes during play. Every other stat, the maximums included, is
+    // added up by the client from the class, species, background, claimed levels
+    // and gear (client/src/features/characters/characterStats.ts).
     stats: {
-      passive: {
-        might: { type: Number, default: 0 },
-        resilience: { type: Number, default: 0 },
-        accuracy: { type: Number, default: 0 },
-        evasion: { type: Number, default: 0 },
-        dominance: { type: Number, default: 0 },
-        resolve: { type: Number, default: 0 },
-        movement: { type: Number, default: 0 },
-        initiative: { type: Number, default: 0 },
-      },
       resources: {
+        // Missing means full, so a new character starts at its maximum
         hp: { type: Number, min: 0 },
-        hpMax: { type: Number, min: 0 },
         mp: { type: Number, min: 0 },
-        mpMax: { type: Number, min: 0 },
-        mom: { type: Number, default: 5, min: 0 },
-        momMax: { type: Number, default: 5, min: 0 },
+        mom: { type: Number, default: 0, min: 0 },
       },
     },
 

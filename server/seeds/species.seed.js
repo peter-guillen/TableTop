@@ -6,12 +6,17 @@ import { fileURLToPath } from "url";
 
 dotenv.config();
 
-const speciesSeeds = [
+// Every species gives +1 to two combat stats, or 10 points of HP and MP
+// (docs/design/GAME_RULES.md section 2)
+export const speciesSeeds = [
   {
     name: "Human",
     description:
       "Adaptable and ambitious, humans favor versatility over specialization.",
-    statModifiers: [],
+    statModifiers: [
+      { stat: STATS.HP_MAX, value: 5, description: "Human grit" },
+      { stat: STATS.MP_MAX, value: 5, description: "Human ambition" },
+    ],
     resistances: [],
     traits: [], // e.g. "Versatile" — extra talent point at creation
   },
@@ -30,7 +35,8 @@ const speciesSeeds = [
     name: "Dwarf",
     description: "Sturdy and resolute, dwarves are built to endure.",
     statModifiers: [
-      { stat: STATS.RESILIENCE, value: 2, description: "Dwarven toughness" },
+      { stat: STATS.RESILIENCE, value: 1, description: "Dwarven toughness" },
+      { stat: STATS.RESOLVE, value: 1, description: "Dwarven stubbornness" },
     ],
     resistances: [{ damageType: "poison", rule: "resistance" }],
     traits: [], // e.g. "Stonecunning"
@@ -39,7 +45,8 @@ const speciesSeeds = [
     name: "Orc",
     description: "Powerfully built, orcs hit hard and hit first.",
     statModifiers: [
-      { stat: STATS.MIGHT, value: 2, description: "Orcish strength" },
+      { stat: STATS.MIGHT, value: 1, description: "Orcish strength" },
+      { stat: STATS.RESILIENCE, value: 1, description: "Orcish hide" },
     ],
     resistances: [],
     traits: [], // e.g. "Relentless"
@@ -50,6 +57,7 @@ const speciesSeeds = [
       "Descended from draconic bloodlines, dragonkin carry an innate elemental affinity.",
     statModifiers: [
       { stat: STATS.DOMINANCE, value: 1, description: "Draconic presence" },
+      { stat: STATS.MIGHT, value: 1, description: "Draconic strength" },
     ],
     resistances: [{ damageType: "fire", rule: "resistance" }],
     traits: [], // e.g. "Draconic Breath" — likely grants a Power ref once Traits exist

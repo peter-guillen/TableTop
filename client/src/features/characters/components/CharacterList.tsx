@@ -6,6 +6,10 @@ import { useGetAllCharactersQuery } from "../api/characterApi.tsx";
 import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
 import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
+import { useGetAllItemsQuery } from "../../items/api/itemApi";
+import { useGetConstantsQuery } from "../../../shared/constants/api/constantsApi";
+import { defaultProgression } from "../characterDefaults";
+import { getCharacterStats } from "../characterStats";
 import { ErrorMessage } from "../../../shared/components/ErrorMessage.tsx";
 
 export const CharacterList = () => {
@@ -14,12 +18,51 @@ export const CharacterList = () => {
     isLoading,
     isError,
   } = useGetAllCharactersQuery();
-  const { data: species = [] } = useGetAllSpeciesQuery();
-  const { data: backgrounds = [] } = useGetAllBackgroundsQuery();
-  const { data: professions = [] } = useGetAllProfessionsQuery();
+  const {
+    data: items = [],
+    isLoading: itemsLoading,
+    isError: itemsError,
+  } = useGetAllItemsQuery();
+  const {
+    data: constants,
+    isLoading: constantsLoading,
+    isError: constantsError,
+  } = useGetConstantsQuery();
+  const {
+    data: species = [],
+    isLoading: speciesLoading,
+    isError: speciesError,
+  } = useGetAllSpeciesQuery();
+  const {
+    data: backgrounds = [],
+    isLoading: backgroundsLoading,
+    isError: backgroundsError,
+  } = useGetAllBackgroundsQuery();
+  const {
+    data: professions = [],
+    isLoading: professionsLoading,
+    isError: professionsError,
+  } = useGetAllProfessionsQuery();
 
-  if (isLoading) return <LoadingSpinner />;
-  if (isError) return <ErrorMessage message="Error fetching characters" />;
+  if (
+    isLoading ||
+    speciesLoading ||
+    backgroundsLoading ||
+    professionsLoading ||
+    itemsLoading ||
+    constantsLoading
+  )
+    return <LoadingSpinner />;
+  if (
+    isError ||
+    speciesError ||
+    backgroundsError ||
+    professionsError ||
+    itemsError ||
+    constantsError ||
+    !constants
+  )
+    return <ErrorMessage message="Error fetching characters" />;
 
   // Most recently touched first, so the character in play is at the top
   const sorted = [...characters].sort(
@@ -71,9 +114,17 @@ export const CharacterList = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {sorted.map((character) => {
-              const { identity, origin, archetype, mode, progression } =
-                character;
-              const { resources } = character.stats;
+              const { identity, origin, mode } = character;
+              // Older characters have no archetype or claimedLevel
+              const archetype = character.archetype ?? {};
+              const progression = {
+                ...defaultProgression,
+                ...character.progression,
+              };
+              const { hp, hpMax, mp, mpMax } = getCharacterStats(
+                { ...character, archetype, progression },
+                { species, backgrounds, professions, items, constants },
+              );
               const speciesName = species.find(
                 (s) => s._id === origin.species,
               )?.name;
@@ -88,8 +139,6 @@ export const CharacterList = () => {
               const rewardsPending =
                 (mode === "classless" || Boolean(archetype.profession)) &&
                 progression.claimedLevel < progression.level;
-              const hpMax = resources.hpMax ?? 0;
-              const mpMax = resources.mpMax ?? 0;
 
               return (
                 <NavLink
@@ -175,14 +224,14 @@ export const CharacterList = () => {
                             HP
                           </p>
                           <p className="text-xs text-stone-500 dark:text-stone-400">
-                            {resources.hp ?? 0} / {hpMax}
+                            {hp} / {hpMax}
                           </p>
                         </div>
                         <div className="h-1.5 w-full bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
                           <div
                             className="h-full rounded-full bg-red-500"
                             style={{
-                              width: `${hpMax > 0 ? ((resources.hp ?? 0) / hpMax) * 100 : 0}%`,
+                              width: `${hpMax > 0 ? (hp / hpMax) * 100 : 0}%`,
                             }}
                           />
                         </div>
@@ -193,14 +242,14 @@ export const CharacterList = () => {
                             MP
                           </p>
                           <p className="text-xs text-stone-500 dark:text-stone-400">
-                            {resources.mp ?? 0} / {mpMax}
+                            {mp} / {mpMax}
                           </p>
                         </div>
                         <div className="h-1.5 w-full bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
                           <div
                             className="h-full rounded-full bg-blue-500"
                             style={{
-                              width: `${mpMax > 0 ? ((resources.mp ?? 0) / mpMax) * 100 : 0}%`,
+                              width: `${mpMax > 0 ? (mp / mpMax) * 100 : 0}%`,
                             }}
                           />
                         </div>

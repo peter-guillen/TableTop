@@ -41,6 +41,11 @@ Verify changes with `npm test`, `npm run lint` and `npm run build` (which type-c
 - `src/shared/` holds the base API (`shared/api/baseApi.ts`), constants API, the theme, and the shared presentational components in `shared/components/`. Don't add to it without asking (see primary rule 2).
 - **Use the shared components instead of writing these by hand:** `LoadingSpinner` and `ErrorMessage` (optional `message`) for a page or list that's loading or failed, `EmptyState` for "nothing here", and in list pages `SearchInput`, `FilterDropdown` (the Filter button, count badge, Clear and popover) and `FilterCheckboxGroup` (one titled list of checkboxes). They only render. The list keeps its own filter state, the options to show and the filtering logic. On a details page, a 404 from the server shows `NotFound` and any other failure shows `ErrorMessage`. There is no shared list, form or detail component: those stay written out per domain.
 
+## Character stats
+
+- **A character's stats are never saved.** `getCharacterStats` in `features/characters/characterStats.ts` adds them up from the class (or the classless base line), species, background, claimed level rewards and equipped gear, then applies the level 1 cap. The builder, the sheet and the list all call it. It's an approved exception to primary rule 2: change the math there, never inline.
+- Only current values are saved: `stats.resources.mom`, plus `hp` and `mp` when they're below full. A missing `hp` or `mp` means full.
+
 ## State
 
 - **Server data goes through RTK Query.** Use local `useState` for UI and form state. Don't add Redux slices or context for something that is only needed locally. Ask first if global state seems necessary.

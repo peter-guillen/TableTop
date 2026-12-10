@@ -26,24 +26,7 @@ export const defaultProgression: Progression = {
 };
 
 export const defaultStats: Stats = {
-  passive: {
-    might: 0,
-    resilience: 0,
-    accuracy: 0,
-    evasion: 0,
-    dominance: 0,
-    resolve: 0,
-    movement: 0,
-    initiative: 0,
-  },
-  resources: {
-    hp: 10,
-    hpMax: 10,
-    mp: 20,
-    mpMax: 20,
-    mom: 5,
-    momMax: 5,
-  },
+  resources: { mom: 0 },
 };
 
 export const defaultCharacterFormData: CharacterInput = {

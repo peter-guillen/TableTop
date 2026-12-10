@@ -30,32 +30,16 @@ export interface Progression {
   powerSlots: Record<PowerGroup, number>;
 }
 
-export interface PassiveStats {
-  might: number;
-  resilience: number;
-  accuracy: number;
-  evasion: number;
-  dominance: number;
-  resolve: number;
-  movement: number;
-  initiative: number;
-}
-
-export interface Resources {
-  hp?: number;
-  hpMax?: number;
-  mp?: number;
-  mpMax?: number;
-  mom: number;
-  momMax: number;
-}
-
-export type PassiveStatKey = keyof PassiveStats;
 export type ResourceKey = "hp" | "mp" | "mom";
 
+// Current values only. Everything else is added up by getCharacterStats
+// (characterStats.ts). hp and mp are missing while the character is at full.
 export interface Stats {
-  passive: PassiveStats;
-  resources: Resources;
+  resources: {
+    hp?: number;
+    mp?: number;
+    mom: number;
+  };
 }
 
 export interface InventoryItem {

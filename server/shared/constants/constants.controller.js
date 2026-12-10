@@ -12,6 +12,9 @@ import {
   PROPERTIES,
   ARMOR,
   MAX_LEVEL,
+  LEVEL_ONE_STAT_CAP,
+  BASE_MOM_MAX,
+  CLASSLESS_BASE_STATS,
   CLASSLESS_LEVEL_REWARDS,
 } from "./constants.js";
 
@@ -32,6 +35,9 @@ export const getConstants = (req, res) => {
     PROPERTIES: Object.values(PROPERTIES),
     ARMOR,
     MAX_LEVEL,
+    LEVEL_ONE_STAT_CAP,
+    BASE_MOM_MAX,
+    CLASSLESS_BASE_STATS,
     CLASSLESS_LEVEL_REWARDS,
   });
 };
