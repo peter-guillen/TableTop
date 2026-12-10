@@ -13,7 +13,7 @@ Check items off as they land; delete ones that become irrelevant.
 1. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
 2. Item 27 and the open housekeeping tasks (Peter).
 
-**On hold** (new features, nice to have): item 36 (character tracker), item 37 (sharing) and item 41 (conditions page).
+**On hold** (new features, nice to have): item 37 (sharing) and item 41 (conditions page). Item 36 (character tracker) was taken off hold and finished on 2026-12-09.
 
 ## Baseline
 
