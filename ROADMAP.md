@@ -4,6 +4,19 @@ Cleanup goals from the full re-review (2026-11-07). Items are numbered in the or
 
 Check items off as they land; delete ones that become irrelevant.
 
+## What's left
+
+**Decided (2026-12-09):** finish the necessary work first. New features are on hold until it's done.
+
+**Necessary**, in order:
+
+1. Item 40: small fixes.
+2. Item 34: README visuals.
+3. Item 17: password reset and email verification. Waiting on an email service and a domain. Until then, someone who forgets their password can't get back in.
+4. Item 27 and the open housekeeping tasks (Peter).
+
+**On hold** (new features, nice to have): item 36 (character tracker) and item 37 (sharing).
+
 ## Baseline
 
 | Measure | 2026-11-07 | Now (2026-11-21, with PR #22) |
@@ -141,6 +154,11 @@ Check items off as they land; delete ones that become irrelevant.
   - `save()` validates the whole document, not just the changed fields. A stored record that already breaks the current schema (say, a missing `description`) answers 400 on every PATCH until the missing field is sent too.
   - Professions got their `pre("validate")` in item 20, and `updateProfession` switched the same way.
 
+- [ ] **40. Small fixes** found while writing the tests for item 18.
+  - [ ] Two conditions can have the same name. Every other content type has a unique index on `name`.
+  - [ ] Deleting a user leaves their characters in the database with no owner.
+  - [ ] nodemon brings the server's last two `npm audit` alerts. `node --watch` would replace it.
+
 ## 4. Architecture
 
 > **Decided (2026-11-08):** items 29–31 are allowed under the shared-infrastructure exception to primary rule 2. Share only the setup and policy (API base, 401 handling, permissions, small UI pieces). Endpoints, services and domain logic stay written out per domain.
@@ -170,7 +188,7 @@ Check items off as they land; delete ones that become irrelevant.
 - [ ] **34. README visuals.** Screenshots or a GIF, an architecture diagram, and short decision records about the embed vs. reference reasoning.
 - [x] **35. Repo files.** A `LICENSE` (MIT for the code; game content in `docs/design/` and `server/seeds/` all rights reserved) and a root `.gitignore`. Done on `chore/quick-wins` (2026-11-27).
 
-## 6. Product
+## 6. On hold: new features
 
 - [ ] **36. Character tracker.** Finish the builder, then add a live tracker for HP, MP and conditions during play.
 - [ ] **37. Sharing.** A public read-only character link and a PDF export.
@@ -180,4 +198,4 @@ Check items off as they land; delete ones that become irrelevant.
 - [x] Delete the stale branches (2026-11-15): `Testing`, `admin-features`, `weapons-features`, `login` and the merged PR branches, plus the old `login`/`Testing` stashes.
 - [ ] Rename the GitHub repo to RPGHub (then change `cd TableTop` in the README).
 - [ ] Move the repo out of `~/Documents` so iCloud stops making copies.
-- [ ] Recheck nodemon when it updates: 3.1.14 (the latest) pulls in minimatch 10, which has a DoS advisory fixed in 11.0.1+. It's dev-only and reads only local config, so no override was forced.
+- [ ] nodemon (now part of item 40): 3.1.14 pulls in minimatch 10, which has a DoS advisory fixed in 11.0.1+. It's dev-only and reads only local config, so no override was forced.
