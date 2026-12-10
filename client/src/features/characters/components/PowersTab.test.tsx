@@ -91,6 +91,40 @@ describe("PowersTab", () => {
     });
   });
 
+  it("shows a cost badge only for powers that cost something", async () => {
+    // Most seeded at-will spells have no cost at all; a form saves 0
+    const free = { ...defaultPowerFormData.activation, cost: undefined };
+    const zero = { ...defaultPowerFormData.activation, cost: 0 };
+    const paid = {
+      ...defaultPowerFormData.activation,
+      cost: 3,
+      resource: "mp",
+    };
+    vi.stubGlobal("fetch", async (request: Request) =>
+      Response.json(
+        request.url.endsWith("/api/powers")
+          ? [
+              { ...powers[0], activation: free },
+              { ...powers[1], activation: zero },
+              { ...powers[2], activation: paid },
+            ]
+          : professions,
+      ),
+    );
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={defaultCharacterFormData}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    expect(await screen.findByText("3 mp")).toBeDefined();
+    expect(screen.getAllByText(/\bmp$/)).toHaveLength(1);
+  });
+
   it("blocks another power when the slots are full, but allows deselecting", async () => {
     const patchForm = vi.fn();
     const formData: CharacterInput = {

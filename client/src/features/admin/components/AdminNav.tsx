@@ -190,7 +190,7 @@ export const AdminNav = () => {
               <LuSparkles className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-xl font-bold text-stone-900 dark:text-white">
-              D&D Admin
+              RPGHub Admin
             </h1>
           </div>
         </div>
