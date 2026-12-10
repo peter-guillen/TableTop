@@ -80,6 +80,12 @@ export default async function globalSetup() {
     category: "weapon",
     handedness: "one_handed",
   });
+  await post("/api/items", {
+    ...item,
+    name: "Tide Ring",
+    category: "accessory",
+    statModifiers: [{ stat: "evasion", value: 1, durationType: "permanent" }],
+  });
   const compass = await post("/api/items", {
     ...item,
     name: "Brass Compass",

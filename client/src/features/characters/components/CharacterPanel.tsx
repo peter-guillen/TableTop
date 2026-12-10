@@ -1,12 +1,13 @@
 import { useState } from "react";
 
 import { EquipmentTab } from "./EquipmentTab";
+import { InventoryTab } from "./InventoryTab";
 import { PowersTab } from "./PowersTab";
 import { SkillsTab } from "./SkillsTab";
 
 import type { CharacterSectionProps } from "../charactersTypes";
 
-const TABS = ["Equipment", "Powers", "Skills"] as const;
+const TABS = ["Equipment", "Inventory", "Powers", "Skills"] as const;
 type Tab = (typeof TABS)[number];
 
 export const CharacterPanel = ({
@@ -26,6 +27,8 @@ export const CharacterPanel = ({
             constants={constants}
           />
         );
+      case "Inventory":
+        return <InventoryTab formData={formData} patchForm={patchForm} />;
       case "Powers":
         return (
           <PowersTab

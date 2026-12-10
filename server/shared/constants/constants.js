@@ -212,6 +212,9 @@ export const SKILL_RANK_CAPS = [2, 2, 2, 3, 3, 3, 4, 4, 4, 5];
 // Extra ranks a classless character has to spend, in place of class skills
 export const CLASSLESS_SKILL_RANKS = 2;
 
+// How many accessories a character can wear at once
+export const MAX_ACCESSORIES = 2;
+
 // Momentum maximum before any bonus. Current Momentum starts at 0.
 export const BASE_MOM_MAX = 5;
 

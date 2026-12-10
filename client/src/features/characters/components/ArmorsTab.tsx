@@ -35,7 +35,12 @@ export const ArmorsTab = ({ formData, patchForm }: CharacterSectionProps) => {
   if (itemsError)
     return <p className="text-sm text-red-500">Failed to load armor.</p>;
 
-  const armors = items.filter((item) => item.category === "armor");
+  // Only what the character carries can be worn
+  const armors = items.filter(
+    (item) =>
+      item.category === "armor" &&
+      formData.inventory.some((entry) => entry.item === item._id),
+  );
   const equippedId = formData.equipment.armor;
 
   function toggleArmor(id: string) {
@@ -51,7 +56,7 @@ export const ArmorsTab = ({ formData, patchForm }: CharacterSectionProps) => {
     <div className="flex flex-col gap-2">
       {armors.length === 0 && (
         <p className="text-sm italic text-stone-400 dark:text-stone-500">
-          No armor available.
+          No armor carried. Add some in the Inventory tab.
         </p>
       )}
       {armors.map((armor) => {

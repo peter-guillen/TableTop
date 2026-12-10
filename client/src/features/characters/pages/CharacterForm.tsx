@@ -85,6 +85,15 @@ export const CharacterForm = () => {
 
   useEffect(() => {
     if (isEditing && character) {
+      // Gear equipped before the inventory existed wasn't in it
+      const { weapons, armor, accessories } = character.equipment;
+      const uncarried = [
+        ...new Set([weapons.mainHand, weapons.offHand, armor, ...accessories]),
+      ].filter(
+        (item): item is string =>
+          item !== null &&
+          !character.inventory.some((entry) => entry.item === item),
+      );
       // Characters saved before leveling existed have no claimedLevel/powerSlots
       setFormData({
         ...character,
@@ -93,6 +102,10 @@ export const CharacterForm = () => {
         progression: { ...defaultProgression, ...character.progression },
         // Characters saved before skill ranks have none
         skillRanks: character.skillRanks ?? [],
+        inventory: [
+          ...character.inventory,
+          ...uncarried.map((item) => ({ item, quantity: 1 })),
+        ],
       });
     }
   }, [isEditing, character]);

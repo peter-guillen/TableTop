@@ -166,6 +166,7 @@ export interface Constants {
   // One entry per level, starting at level 1
   SKILL_RANK_CAPS: number[];
   CLASSLESS_SKILL_RANKS: number;
+  MAX_ACCESSORIES: number;
   BASE_MOM_MAX: number;
   CLASSLESS_BASE_STATS: { stat: Stats; value: number }[];
   CLASSLESS_LEVEL_REWARDS: LevelReward[];

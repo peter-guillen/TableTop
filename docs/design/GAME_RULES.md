@@ -364,7 +364,7 @@ Some traits let you take a **form** (the Wild Witch's beast shapes).
 | chained  | Flexible chain or cord | flail, kusarigama, whip |
 | shield   | A shield used as a weapon (user decision, 2026-11-28) | buckler, kite shield, tower shield |
 
-**A shield doesn't give Evasion** (user decision, 2026-12-09). It offers shield techniques and works with traits that need one.
+**A shield can give Evasion** (user decision, 2026-12-09). The common Kite Shield gives +1. It offers shield techniques and works with traits that need one.
 
 A weapon usually carries 2–3 properties (a halberd is heavy, reach, polearm, bladed), which lets it offer more techniques. Write technique requirements against these tags. Note that "light" the property and "light" the damage type share a name but are unrelated.
 - **Weapon riders** (`healthEffects` on a weapon) are optional bonus damage, usually from quality (runed, blessed, cursed). They apply only to techniques made with that weapon; spells are not weapon-based. Most common weapons have none.
@@ -384,7 +384,8 @@ A weapon usually carries 2–3 properties (a halberd is heavy, reach, polearm, b
 Consumables sit at the low end of their band; weapons and armor at the high end. Iron is the cheapest in any band.
 - **quality** (tags): enchanted, blessed, cursed, divine, masterwork, runed, corrupted, sentient, unstable, ancestral, forbidden, relic.
 - **materials:** silvered, adamantine, steel, iron, mithril, orichalcum, dragonscale, bone, silver.
-- **Equipment slots:** main hand, off hand, one armor, and **up to 2 accessories**. That leaves room for choice without letting items crowd out everything else. *Pending code change.*
+- **Equipment slots:** main hand, off hand, one armor, and **up to 2 accessories**. That leaves room for choice without letting items crowd out everything else.
+- **Carried items only:** a character equips what's in its inventory. Players can add any item to it at any time; the table decides what's fair (user decision, 2026-12-09).
 - **Everything on an item is visible.** The app doesn't hide curses or drawbacks; keeping something secret is up to the GM at the table.
 - **No bestiary.** Enemies are the GM's job, outside the app. There is no creature or monster model, and none is planned. Affinities exist only on species and items.
 - Items can modify stats **and skills** (`statModifiers`), grant powers with their own uses and recharge, and carry `selfCharges`.
@@ -529,10 +530,8 @@ Rules decided in this doc that the code doesn't match yet. Each one is a contrac
 
 | Change | Server | Client | Existing seeds affected |
 | ------ | ------ | ------ | ----------------------- |
-| Max 2 accessories | `character.model.js`: validate `equipment.accessories` length ≤ 2 | `CharacterDetails.tsx` equip UI blocks a third | None |
 | Remove armor weight and proficiencies (schema redesign) | `profession.model.js`: drop `armorProficiencies`; `constants.js` and `constants.controller.js`: drop `ARMOR` | `professionTypes.ts`, `professionDefaults.ts`, `ProfessionForm.tsx`, `ProfessionProficienciesSection.tsx`, `ProfessionPreview.tsx`, `ProfessionDetails.tsx`, `constantTypes.ts`, and a reference in `AdminRoutes.tsx` | 6 profession seeds list armor proficiencies |
 | New materials | `constants.js` `MATERIALS`: add spidersilk, nacre, leviathan hide, salamander hide, heartwood; merge silvered into silver | `itemTypes.ts` | 1 item uses silvered |
 | Rename rarity mythic → mythical | `constants.js` `RARITY.MYTHIC` value | `itemTypes.ts`, rarity color maps in `ItemPreview.tsx`, `ItemDetails.tsx`, `ArmorsTab.tsx`, `WeaponsTab.tsx` | 1 item (`item.seed.js:496`) |
 | Enforce `requiredTraits` (path grants, OPEN-27) | When a level reward or power choice is applied, reject an option whose `requirements.requiredTraits` the character doesn't have (the field exists on `power.model.js`; nothing checks it today) | Level-up choice UI offers only options whose `requiredTraits` the character has, and auto-picks when only one qualifies | None (path grants aren't seeded yet) |
 | Spell flags are spell-only | `power.model.js` pre-validate: reject `ritual`, `concentration`, `channel`, `castTime > 0` on non-spells | power form hides them for non-spells | Check existing seeds |
-| Player rules page matches this doc | — | `Rules.tsx`: "Defense" → 10 + Evasion, "Presence" → Dominance, Might adds to damage, Momentum starts at 0 and resets after combat, Momentum action costs, crit examples, affinity damage types, successful save = no damage, save DC 11 + Dominance, natural 20/1, downed and rally rules (one rally per fight), movement +5 ft per point, damage types light/dark and blight/necrotic, minimum damage 1 | None |

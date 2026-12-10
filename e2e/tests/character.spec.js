@@ -25,7 +25,9 @@ test("a player builds a character and levels it up", async ({ page }) => {
   await page.getByRole("button", { name: "Claim Rewards" }).click();
 
   await page.getByRole("button", { name: "Powers", exact: true }).click();
-  await expect(page.getByText("Traits (0/3, +2 from class, +1 from origin)")).toBeVisible();
+  await expect(
+    page.getByText("Traits (0/3, +2 from class, +1 from origin)"),
+  ).toBeVisible();
   await page.getByText("Meteor", { exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Requires level 5" }),
@@ -40,6 +42,18 @@ test("a player builds a character and levels it up", async ({ page }) => {
   await page.getByRole("button", { name: "Add a rank to survival" }).click();
   await expect(page.getByText("0 of 1 rank left to spend")).toBeVisible();
 
+  // An item from the library has to be carried before it can be worn. Enter in
+  // the search box must not save the character
+  await page.getByRole("button", { name: "Inventory", exact: true }).click();
+  await page.getByLabel("Search items").fill("tide");
+  await page.getByLabel("Search items").press("Enter");
+  await page.getByRole("button", { name: "Add Tide Ring" }).click();
+  await page.getByRole("button", { name: "Equipment", exact: true }).click();
+  await expect(page.getByText("Accessories (0/2)")).toBeVisible();
+  await page.getByText("Tide Ring", { exact: true }).click();
+  await page.getByRole("button", { name: "Equip", exact: true }).click();
+  await expect(page.getByText("Accessories (1/2)")).toBeVisible();
+
   await page.getByRole("button", { name: "Create Character" }).click();
 
   // The sheet shows what the server saved
@@ -50,11 +64,18 @@ test("a player builds a character and levels it up", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText("Spells (1/3)")).toBeVisible();
   await expect(page.getByText("Traits (0/3, +2 from class)")).toBeVisible();
-  for (const name of [/^Spark/, /^Tough/, /^Swift/, /^Gills/, /^Brass Compass/]) {
+  for (const name of [
+    /^Spark/,
+    /^Tough/,
+    /^Swift/,
+    /^Gills/,
+    /^Brass Compass/,
+  ]) {
     await expect(page.getByRole("link", { name })).toBeVisible();
   }
   // Once in the inventory and once in the main hand
   await expect(page.getByRole("link", { name: /Boat Spear/ })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /Tide Ring/ })).toHaveCount(2);
   await expect(page.getByText("survival +4")).toBeVisible();
   await expect(page.getByText("nature +2")).toBeVisible();
 

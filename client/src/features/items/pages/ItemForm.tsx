@@ -103,7 +103,11 @@ export function ItemForm() {
 
   useEffect(() => {
     if (isEditing && item) {
-      setFormData({ ...item });
+      setFormData({
+        ...item,
+        // Items without charges, like most seeded ones, are stored without this
+        selfCharges: item.selfCharges ?? defaultItemFormData.selfCharges,
+      });
     }
   }, [isEditing, item]);
 
