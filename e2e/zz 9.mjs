@@ -1,4 +1,0 @@
-import { chromium } from "@playwright/test";
-const b=await chromium.launch({channel:"chrome"});const p=await (await b.newContext({viewport:{width:1280,height:800},baseURL:"http://localhost:5192"})).newPage();p.setDefaultTimeout(8000);p.on("pageerror",e=>console.log("PAGEERR",e.message));
-await p.goto("/");await p.getByRole("button",{name:"Game Resources"}).hover();await p.getByRole("link",{name:"Conditions"}).first().click();await p.getByRole("heading",{name:"blinded"}).waitFor();await p.mouse.move(5,700);await p.waitForTimeout(500);console.log(p.url());await p.screenshot({path:"/private/tmp/claude-501/s/923063530555/scratchpad/conditions.png",fullPage:true});
-await p.setViewportSize({width:390,height:844});await p.goto("/conditions");await p.getByRole("heading",{name:"blinded"}).waitFor();console.log("phone overflow:",await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await b.close();
