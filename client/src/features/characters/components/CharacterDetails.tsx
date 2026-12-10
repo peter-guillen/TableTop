@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { LuArrowLeft, LuPen, LuTrash2, LuSparkles } from "react-icons/lu";
 
@@ -7,6 +8,7 @@ import { LoadingSpinner } from "../../../shared/components/LoadingSpinner";
 import {
   useDeleteCharacterMutation,
   useGetCharacterByIdQuery,
+  useUpdateCharacterMutation,
 } from "../api/characterApi.tsx";
 import { useGetConstantsQuery } from "../../../shared/constants/api/constantsApi";
 import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
@@ -16,34 +18,9 @@ import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
 import { getCharacterSkills, getCharacterStats } from "../characterStats";
 import { defaultProgression } from "../characterDefaults";
-
-// Same resource colors as CharacterStats, so the sheet reads like the editor
-const RESOURCE_BARS = [
-  {
-    label: "HP",
-    currentKey: "hp",
-    maxKey: "hpMax",
-    color: "text-red-600 dark:text-red-400",
-    labelColor: "text-red-700 dark:text-red-400",
-    barClasses: "bg-red-500",
-  },
-  {
-    label: "MP",
-    currentKey: "mp",
-    maxKey: "mpMax",
-    color: "text-blue-600 dark:text-blue-400",
-    labelColor: "text-blue-700 dark:text-blue-400",
-    barClasses: "bg-blue-500",
-  },
-  {
-    label: "Momentum",
-    currentKey: "mom",
-    maxKey: "momMax",
-    color: "text-amber-700 dark:text-amber-400",
-    labelColor: "text-amber-700 dark:text-amber-400",
-    barClasses: "bg-amber-500",
-  },
-] as const;
+import { CharacterPlay } from "./CharacterPlay";
+import type { PlayState, ResourceKey } from "../charactersTypes";
+import type { Power } from "../../powers/powerTypes";
 
 const STAT_GROUPS = ["OFFENSIVE", "DEFENSIVE", "MOBILITY"] as const;
 
@@ -96,6 +73,33 @@ export const CharacterDetails = () => {
   } = useGetAllPowersQuery();
   const [deleteCharacter, { isLoading: isDeleting }] =
     useDeleteCharacterMutation();
+
+  // Play changes show at once and save in the background, one request at a
+  // time. Clicks made during a save go out together in the next one, so an
+  // older value can't overwrite a newer one. The loop keeps running if the
+  // player leaves the page.
+  const [updateCharacter] = useUpdateCharacterMutation();
+  const [play, setPlay] = useState<PlayState | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const unsaved = useRef<PlayState | null>(null);
+  const saving = useRef(false);
+
+  const savePlay = async () => {
+    if (saving.current) return;
+    saving.current = true;
+    while (unsaved.current) {
+      const data = unsaved.current;
+      unsaved.current = null;
+      const result = await updateCharacter({ id: id ?? "", data });
+      setSaveFailed("error" in result);
+      if ("error" in result) {
+        // Kept for "Try again" or the next change, whichever comes first
+        unsaved.current ??= data;
+        break;
+      }
+    }
+    saving.current = false;
+  };
 
   // The stats are added up from these, so a sheet without one would show wrong
   // numbers
@@ -153,9 +157,53 @@ export const CharacterDetails = () => {
     { species, backgrounds, professions, items, powers, constants },
   ).skills.filter(({ bonus }) => bonus !== 0);
   const totals = getCharacterStats(
-    { ...character, progression, archetype },
+    { ...character, ...play, progression, archetype },
     { species, backgrounds, professions, items, constants },
   );
+
+  // Characters saved before play mode have no conditions
+  const current: PlayState = play ?? {
+    stats: character.stats,
+    conditions: character.conditions ?? [],
+  };
+  const changePlay = (changes: Partial<PlayState>) => {
+    const next = { ...current, ...changes };
+    unsaved.current = next;
+    setPlay(next);
+    savePlay();
+  };
+  const changeResources = (changes: Partial<Record<ResourceKey, number>>) => {
+    const hp = Math.max(0, changes.hp ?? totals.hp);
+    const mp = Math.max(0, changes.mp ?? totals.mp);
+    const mom = Math.max(0, changes.mom ?? totals.mom);
+    changePlay({
+      stats: {
+        resources: {
+          // Full HP and MP are saved as nothing, so they stay full when the
+          // maximum goes up
+          hp: hp >= totals.hpMax ? undefined : hp,
+          mp: mp >= totals.mpMax ? undefined : mp,
+          mom: Math.min(mom, totals.momMax),
+        },
+      },
+    });
+  };
+  // Powers without a cost get no button
+  const renderUse = (power: Power) => {
+    const { resource, cost } = power.activation ?? {};
+    if (!resource || !cost) return null;
+    return (
+      <button
+        type="button"
+        aria-label={`Use ${power.name} for ${cost} ${resource.toUpperCase()}`}
+        disabled={totals[resource] < cost}
+        onClick={() => changeResources({ [resource]: totals[resource] - cost })}
+        className="shrink-0 rounded-lg border border-amber-500 bg-amber-500 px-2.5 py-1 text-xs font-bold text-stone-950 hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+      >
+        Use · {cost} {resource.toUpperCase()}
+      </button>
+    );
+  };
 
   const speciesEntry = species.find((s) => s._id === origin.species);
   const backgroundEntry = backgrounds.find((b) => b._id === origin.background);
@@ -384,9 +432,14 @@ export const CharacterDetails = () => {
           <div className="flex flex-col gap-4">
             {/* Powers */}
             <div className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm p-5 sm:p-6">
-              <h2 className="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-4">
-                Powers
-              </h2>
+              <div className="flex items-baseline justify-between gap-3 mb-4">
+                <h2 className="text-xl font-bold text-emerald-700 dark:text-emerald-400">
+                  Powers
+                </h2>
+                <p className="text-xs font-semibold text-stone-500 dark:text-stone-400">
+                  {totals.hp} HP · {totals.mp} MP left
+                </p>
+              </div>
               <div className="flex flex-col gap-5">
                 {POWER_GROUPS.map(({ label, key }) => {
                   const selected = character.powers[key];
@@ -417,20 +470,25 @@ export const CharacterDetails = () => {
                             const power = powers.find((p) => p._id === powerId);
                             if (!power) return null;
                             return (
-                              <Link
+                              <div
                                 key={powerId}
-                                to={`/powers/${powerId}`}
-                                className="group rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/60 px-4 py-3 transition-colors hover:border-emerald-600 dark:hover:border-emerald-500"
+                                className="flex items-center gap-3 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/60 px-4 py-3 transition-colors hover:border-emerald-600 dark:hover:border-emerald-500"
                               >
-                                <p className="font-semibold text-stone-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                                  {power.name}
-                                </p>
-                                {power.description && (
-                                  <p className="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
-                                    {power.description}
+                                <Link
+                                  to={`/powers/${powerId}`}
+                                  className="group flex-1 min-w-0"
+                                >
+                                  <p className="font-semibold text-stone-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                                    {power.name}
                                   </p>
-                                )}
-                              </Link>
+                                  {power.description && (
+                                    <p className="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
+                                      {power.description}
+                                    </p>
+                                  )}
+                                </Link>
+                                {renderUse(power)}
+                              </div>
                             );
                           })}
                         </div>
@@ -449,21 +507,26 @@ export const CharacterDetails = () => {
                         const trait = powers.find((p) => p._id === traitId);
                         if (!trait) return null;
                         return (
-                          <Link
+                          <div
                             key={traitId}
-                            to={`/powers/${traitId}`}
-                            className="group rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/60 px-4 py-3 transition-colors hover:border-emerald-600 dark:hover:border-emerald-500"
+                            className="flex items-center gap-3 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/60 px-4 py-3 transition-colors hover:border-emerald-600 dark:hover:border-emerald-500"
                           >
-                            <p className="font-semibold text-stone-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                              {trait.name}{" "}
-                              <span className="text-xs font-normal text-stone-500 dark:text-stone-400">
-                                · {source}
-                              </span>
-                            </p>
-                            <p className="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
-                              {trait.description}
-                            </p>
-                          </Link>
+                            <Link
+                              to={`/powers/${traitId}`}
+                              className="group flex-1 min-w-0"
+                            >
+                              <p className="font-semibold text-stone-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                                {trait.name}{" "}
+                                <span className="text-xs font-normal text-stone-500 dark:text-stone-400">
+                                  · {source}
+                                </span>
+                              </p>
+                              <p className="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">
+                                {trait.description}
+                              </p>
+                            </Link>
+                            {renderUse(trait)}
+                          </div>
                         );
                       })}
                     </div>
@@ -477,13 +540,27 @@ export const CharacterDetails = () => {
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {techniques.map((technique) => (
-                        <Link
+                        <span
                           key={technique._id}
-                          to={`/powers/${technique._id}`}
-                          className="rounded-full border border-stone-200 dark:border-stone-700 px-3 py-1 text-xs text-stone-600 dark:text-stone-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:border-emerald-500 dark:hover:text-emerald-400 transition-colors"
+                          className="inline-flex items-center gap-2 rounded-lg border border-stone-200 dark:border-stone-700 px-2.5 py-1 text-xs text-stone-600 dark:text-stone-300"
                         >
-                          {technique.name}
-                        </Link>
+                          <Link
+                            to={`/powers/${technique._id}`}
+                            className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+                          >
+                            {technique.name}
+                          </Link>
+                          {/* Equipping the weapon isn't enough below the
+                              technique's level */}
+                          {(technique.requirements?.minLevel ?? 1) >
+                          progression.level ? (
+                            <span className="text-stone-400 dark:text-stone-500">
+                              Lv {technique.requirements?.minLevel}
+                            </span>
+                          ) : (
+                            renderUse(technique)
+                          )}
+                        </span>
                       ))}
                     </div>
                   </div>
@@ -556,84 +633,64 @@ export const CharacterDetails = () => {
             </div>
           </div>
 
-          {/* Side column */}
-          <div className="flex flex-col gap-4">
+          {/* Side column. First on a phone, where HP matters most during play */}
+          <div className="flex flex-col gap-4 order-first lg:order-none">
             {/* Vitals */}
             <div className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm p-5 flex flex-col gap-4">
-              <div className="flex flex-col gap-3">
-                {RESOURCE_BARS.map(
-                  ({
-                    label,
-                    currentKey,
-                    maxKey,
-                    color,
-                    labelColor,
-                    barClasses,
-                  }) => {
-                    const max = totals[maxKey];
-                    const current = totals[currentKey];
-                    const percent = max > 0 ? (current / max) * 100 : 0;
-                    return (
-                      <div key={label}>
-                        <div className="flex justify-between items-baseline mb-1">
-                          <p
-                            className={`text-[10px] font-bold uppercase tracking-widest ${labelColor}`}
-                          >
-                            {label}
-                          </p>
-                          <p className="text-xs text-stone-400 dark:text-stone-500">
-                            <span
-                              className={`text-base font-extrabold ${color}`}
-                            >
-                              {current}
-                            </span>
-                            {" / "}
-                            {max}
-                          </p>
-                        </div>
-                        <div className="h-1.5 w-full bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${barClasses}`}
-                            style={{ width: `${percent}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  },
-                )}
-              </div>
+              <CharacterPlay
+                totals={totals}
+                conditions={current.conditions}
+                constants={constants}
+                onResources={changeResources}
+                onConditions={(conditions) => changePlay({ conditions })}
+              />
+              {saveFailed && (
+                <p
+                  role="alert"
+                  className="text-xs text-red-600 dark:text-red-400"
+                >
+                  Couldn&apos;t save your last change.{" "}
+                  <button
+                    type="button"
+                    onClick={savePlay}
+                    className="font-bold underline cursor-pointer"
+                  >
+                    Try again
+                  </button>
+                </p>
+              )}
 
               {STAT_GROUPS.map((category) => {
-                  const { label, stats: statKeys } =
-                    constants.STAT_CATEGORIES[category];
-                  return (
-                    <div key={category}>
-                      <p className="text-[10px] font-semibold uppercase tracking-widest mb-1 text-stone-500 dark:text-stone-400">
-                        {label}
-                      </p>
-                      <div className="rounded-lg border px-3 py-1 bg-stone-50 dark:bg-stone-950/60 border-stone-200 dark:border-stone-800 divide-y divide-stone-100 dark:divide-stone-800">
-                        {statKeys.map((key) => {
-                          const value = totals[key];
-                          const signed = SIGNED_STATS.includes(key);
-                          return (
-                            <div
-                              key={key}
-                              className="flex items-center justify-between py-1"
-                            >
-                              <span className="text-xs font-semibold text-stone-600 dark:text-stone-400">
-                                {key.charAt(0).toUpperCase() + key.slice(1)}
-                              </span>
-                              <span className="text-sm font-extrabold text-stone-900 dark:text-stone-100">
-                                {signed && value >= 0 ? "+" : ""}
-                                {value}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
+                const { label, stats: statKeys } =
+                  constants.STAT_CATEGORIES[category];
+                return (
+                  <div key={category}>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest mb-1 text-stone-500 dark:text-stone-400">
+                      {label}
+                    </p>
+                    <div className="rounded-lg border px-3 py-1 bg-stone-50 dark:bg-stone-950/60 border-stone-200 dark:border-stone-800 divide-y divide-stone-100 dark:divide-stone-800">
+                      {statKeys.map((key) => {
+                        const value = totals[key];
+                        const signed = SIGNED_STATS.includes(key);
+                        return (
+                          <div
+                            key={key}
+                            className="flex items-center justify-between py-1"
+                          >
+                            <span className="text-xs font-semibold text-stone-600 dark:text-stone-400">
+                              {key.charAt(0).toUpperCase() + key.slice(1)}
+                            </span>
+                            <span className="text-sm font-extrabold text-stone-900 dark:text-stone-100">
+                              {signed && value >= 0 ? "+" : ""}
+                              {value}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
-                  );
-                })}
+                  </div>
+                );
+              })}
             </div>
 
             {/* Loadout */}
@@ -707,7 +764,8 @@ export const CharacterDetails = () => {
                     <p className="text-xs text-right text-stone-500 dark:text-stone-400 mt-0.5">
                       {[
                         ...armor.statModifiers.map(
-                          (m) => `${m.stat} ${m.value > 0 ? "+" : ""}${m.value}`,
+                          (m) =>
+                            `${m.stat} ${m.value > 0 ? "+" : ""}${m.value}`,
                         ),
                         ...armor.resistances.map(
                           (r) => `${r.damageType} ${r.rule}`,

@@ -36,6 +36,7 @@ export const defaultCharacterFormData: CharacterInput = {
   archetype: defaultArchetype,
   progression: defaultProgression,
   stats: defaultStats,
+  conditions: [],
   inventory: [],
   equipment: {
     weapons: { mainHand: null, offHand: null },

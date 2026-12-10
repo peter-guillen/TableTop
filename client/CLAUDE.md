@@ -47,6 +47,7 @@ Verify changes with `npm test`, `npm run lint` and `npm run build` (which type-c
 - **Skills work the same way.** `getCharacterSkills`, in the same file, adds ranks from the class, background, gear and the player's own `skillRanks` (the only part that's saved). `character.model.js` checks the spent ranks with the same rules: change them together.
 - **Traits from the species and background aren't saved either.** They use no slot and count for `requiredTraits`. `PowersTab`, `CharacterProgression` and `CharacterDetails` read them from the species and background.
 - **Only carried items can be equipped.** The gear tabs list what's in `inventory`, and removing an item unequips it. `character.model.js` checks this and `MAX_ACCESSORIES`.
+- **Play mode saves on its own.** `CharacterDetails` sends only `stats` and `conditions`, one request at a time, so fast clicks can't save an older value last. The server doesn't log these saves.
 - Only current values are saved: `stats.resources.mom`, plus `hp` and `mp` when they're below full. A missing `hp` or `mp` means full.
 
 ## State

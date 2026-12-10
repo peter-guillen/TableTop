@@ -215,6 +215,10 @@ export const CLASSLESS_SKILL_RANKS = 2;
 // How many accessories a character can wear at once
 export const MAX_ACCESSORIES = 2;
 
+// The share of maximum HP and MP a short rest gives back, rounded down. A long
+// rest gives back everything.
+export const SHORT_REST_RECOVERY = 0.25;
+
 // Momentum maximum before any bonus. Current Momentum starts at 0.
 export const BASE_MOM_MAX = 5;
 

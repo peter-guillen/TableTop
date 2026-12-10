@@ -92,6 +92,11 @@ export default async function globalSetup() {
     category: "trinket",
   });
 
+  await post("/api/conditions", {
+    name: "prone",
+    description: "Standing up costs half your speed.",
+  });
+
   await post("/api/species", {
     name: "Riverfolk",
     description: "Test species.",
@@ -107,6 +112,10 @@ export default async function globalSetup() {
     name: "Warden",
     description: "Test class.",
     skillProficiencies: ["nature"],
+    statModifiers: [
+      { stat: "hpMax", value: 25 },
+      { stat: "mpMax", value: 10 },
+    ],
     startingItems: [{ item: spear._id, quantity: 1 }],
     levelRewards: [
       {

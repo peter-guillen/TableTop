@@ -456,3 +456,15 @@ describe("gear", () => {
     await expect(saved.validate()).rejects.toMatchObject({ status: 400 });
   });
 });
+
+describe("conditions", () => {
+  it("can each be active only once", async () => {
+    const [prone, stunned] = [id(701), id(702)];
+    await expect(
+      character({ conditions: [prone, stunned] }).validate(),
+    ).resolves.not.toThrow();
+    await expect(
+      character({ conditions: [prone, prone] }).validate(),
+    ).rejects.toThrow("A condition can only be listed once");
+  });
+});

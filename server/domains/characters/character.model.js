@@ -63,6 +63,15 @@ const characterSchema = new Schema(
       },
     },
 
+    // Active conditions. A condition never stacks with itself
+    conditions: {
+      type: [{ type: Schema.Types.ObjectId, ref: "Condition" }],
+      validate: {
+        validator: (ids) => new Set(ids.map(String)).size === ids.length,
+        message: "A condition can only be listed once",
+      },
+    },
+
     inventory: [
       {
         item: { type: Schema.Types.ObjectId, ref: "Item", required: true },

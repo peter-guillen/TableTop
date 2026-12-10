@@ -77,6 +77,8 @@ export interface CharacterInput {
   archetype: Archetype;
   progression: Progression;
   stats: Stats;
+  // Active conditions
+  conditions: Id[];
   inventory: InventoryItem[];
   equipment: Equipment;
   powers: Powers;
@@ -90,6 +92,9 @@ export interface Character extends CharacterInput {
   createdAt: string;
   updatedAt: string;
 }
+
+// What changes during play, saved from the sheet without the editor
+export type PlayState = Pick<CharacterInput, "stats" | "conditions">;
 
 export type PatchForm = (updated: Partial<CharacterInput>) => void;
 
