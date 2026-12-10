@@ -1,10 +1,5 @@
-import dotenv from "dotenv";
-import mongoose from "mongoose";
 import Species from "../domains/species/species.model.js";
 import { STATS } from "../shared/constants/constants.js";
-import { fileURLToPath } from "url";
-
-dotenv.config();
 
 // Every species gives +1 to two combat stats, or 10 points of HP and MP
 // (docs/design/GAME_RULES.md section 2)
@@ -70,24 +65,3 @@ export const seedSpecies = async () => {
   console.log(`Seeded ${created.length} species.`);
   return created;
 };
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const MONGODB_URI =
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rpghub";
-  console.log("Connecting to:", MONGODB_URI);
-  mongoose
-    .connect(MONGODB_URI)
-    .then(seedSpecies)
-    .then(() => {
-      console.log(
-        "Connected to:",
-        mongoose.connection.name,
-        mongoose.connection.host,
-      );
-      return mongoose.disconnect();
-    })
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
-}

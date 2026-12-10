@@ -77,7 +77,7 @@ describe("seedPowers", () => {
     );
 
     await expect(seedPowers()).rejects.toThrow(
-      "Conditions not found: restrained — run condition.seed.js first",
+      "Conditions not found: restrained — seed the conditions first (npm run seed)",
     );
     expect(Power.deleteMany).not.toHaveBeenCalled();
     expect(Power.insertMany).not.toHaveBeenCalled();

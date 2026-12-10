@@ -1,10 +1,5 @@
-import dotenv from "dotenv";
-import mongoose from "mongoose";
 import Backgrounds from "../domains/backgrounds/background.model.js";
 import { SKILLS, STATS } from "../shared/constants/constants.js";
-import { fileURLToPath } from "url";
-
-dotenv.config();
 
 const backgroundSeeds = [
   {
@@ -79,24 +74,3 @@ export const seedBackgrounds = async () => {
   console.log(`Seeded ${created.length} backgrounds.`);
   return created;
 };
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const MONGODB_URI =
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rpghub";
-  console.log("Connecting to:", MONGODB_URI);
-  mongoose
-    .connect(MONGODB_URI)
-    .then(seedBackgrounds)
-    .then(() => {
-      console.log(
-        "Connected to:",
-        mongoose.connection.name,
-        mongoose.connection.host,
-      );
-      return mongoose.disconnect();
-    })
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
-}

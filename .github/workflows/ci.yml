@@ -92,6 +92,11 @@ jobs:
       - run: npm ci
         working-directory: client
       - run: npm ci
+      # Into the empty database "rpghub" (the browser tests use their own).
+      # Fails when a seed breaks a model rule or names a power that is gone
+      - name: Load the game data
+        run: npm run seed
+        working-directory: server
       # Starts the server and the client itself (playwright.config.js), and uses
       # the Chrome that comes with the runner
       - name: Test
