@@ -5,8 +5,9 @@ interface FilterCheckboxGroupProps {
   onChange: (selected: string[]) => void;
 }
 
-// One titled list of checkboxes inside a FilterDropdown. Options show with
-// underscores as spaces ("short_rest" reads "short rest")
+// One titled list of checkboxes, in a FilterDropdown or a filter sidebar.
+// Options show with underscores as spaces ("short_rest" reads "short rest").
+// The group never scrolls on its own: the popover or panel around it does
 export const FilterCheckboxGroup = ({
   label,
   options,
@@ -23,7 +24,7 @@ export const FilterCheckboxGroup = ({
           No filters yet.
         </p>
       ) : (
-        <div className="flex flex-col gap-1 max-h-40 overflow-y-auto">
+        <div className="flex flex-col gap-1">
           {options.map((option) => (
             <label
               key={option}

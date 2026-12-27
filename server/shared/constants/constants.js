@@ -197,6 +197,10 @@ export const ARMOR = [
 
 export const MAX_LEVEL = 10;
 
+// A power's level (1-5) and the character level that unlocks it. Powers
+// unlock on odd levels: power level 3 needs character level 5
+export const POWER_LEVEL_UNLOCKS = { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 };
+
 // Each character group starts with this many power slots; levelRewards[].slotIncreases add to it
 export const BASE_POWER_SLOTS = 3;
 

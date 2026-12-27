@@ -111,7 +111,17 @@ const PowerSchema = new mongoose.Schema(
     offensiveStat: { type: String, enum: OFFENSIVE_STATS },
 
     requirements: {
-      minLevel: Number,
+      // 1-5. POWER_LEVEL_UNLOCKS gives the character level that unlocks it
+      powerLevel: {
+        type: Number,
+        required: true,
+        min: 1,
+        max: 5,
+        validate: {
+          validator: Number.isInteger,
+          message: "Power level must be a whole number",
+        },
+      },
       requiredTraits: [
         { type: mongoose.Schema.Types.ObjectId, ref: "Power", default: [] },
       ],

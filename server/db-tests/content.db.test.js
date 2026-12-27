@@ -58,6 +58,7 @@ const contentTypes = [
       kind: "spell",
       school: "manifestation",
       description: "A small flame.",
+      requirements: { powerLevel: 1 },
     },
     change: { name: "Bright Spark" },
     invalid: { kind: "song" },

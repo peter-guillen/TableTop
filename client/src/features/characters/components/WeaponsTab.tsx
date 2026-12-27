@@ -26,7 +26,11 @@ const RARITY_BADGE: Record<Rarity, string> = {
 
 type WeaponSlot = "mainHand" | "offHand";
 
-export const WeaponsTab = ({ formData, patchForm }: CharacterSectionProps) => {
+export const WeaponsTab = ({
+  formData,
+  patchForm,
+  constants,
+}: CharacterSectionProps) => {
   const {
     data: items = [],
     isLoading: itemsLoading,
@@ -130,10 +134,12 @@ export const WeaponsTab = ({ formData, patchForm }: CharacterSectionProps) => {
               ),
           )
           .map((p) => {
-            // What the character still needs: a level, or the trait teaching it
+            // What the character still needs: the level that unlocks the
+            // power's level, or the trait teaching it
+            const unlockLevel =
+              constants.POWER_LEVEL_UNLOCKS[p.requirements?.powerLevel ?? 1];
             const needs = [
-              (p.requirements?.minLevel ?? 1) > formData.progression.level &&
-                `Lv ${p.requirements.minLevel}`,
+              unlockLevel > formData.progression.level && `Lv ${unlockLevel}`,
               ...(p.requirements?.requiredTraits ?? [])
                 .filter((trait) => !traitIds.includes(trait))
                 .map((trait) => powers.find((t) => t._id === trait)?.name),

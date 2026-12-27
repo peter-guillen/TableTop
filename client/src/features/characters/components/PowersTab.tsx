@@ -6,7 +6,11 @@ import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
 import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import type { CharacterSectionProps, Powers } from "../charactersTypes";
 
-export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
+export const PowersTab = ({
+  formData,
+  patchForm,
+  constants,
+}: CharacterSectionProps) => {
   const { data: powers = [], isLoading, isError } = useGetAllPowersQuery();
   const { data: professions = [] } = useGetAllProfessionsQuery();
   const { data: species = [] } = useGetAllSpeciesQuery();
@@ -109,10 +113,14 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                     : null;
                 const picked = selected.includes(id);
                 const sel = picked || originLabel !== null;
-                const minLevel = power.requirements?.minLevel ?? 1;
+                // The character level that unlocks the power's level
+                const unlockLevel =
+                  constants.POWER_LEVEL_UNLOCKS[
+                    power.requirements?.powerLevel ?? 1
+                  ];
                 // Automatic grants skip the level and trait checks, as on the server
                 const isAuto = autoIds.includes(id);
-                const tooLow = minLevel > level && !sel && !isAuto;
+                const tooLow = unlockLevel > level && !sel && !isAuto;
                 const missingTraits = powers.filter(
                   (p) =>
                     p._id &&
@@ -175,7 +183,7 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                         )}
                         {locked && (
                           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 border-stone-200 dark:border-stone-700">
-                            {tooLow ? `Lv ${minLevel}` : "Needs trait"}
+                            {tooLow ? `Lv ${unlockLevel}` : "Needs trait"}
                           </span>
                         )}
                         {power.kind !== "trait" && power.activation?.cost > 0 && (
@@ -222,7 +230,7 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                               : sel
                                 ? "Deselect"
                                 : tooLow
-                                  ? `Requires level ${minLevel}`
+                                  ? `Requires level ${unlockLevel}`
                                   : missingTraits.length > 0
                                     ? `Requires ${missingTraits.map((p) => p.name).join(" and ")}`
                                     : maxed

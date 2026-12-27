@@ -25,7 +25,7 @@ export const defaultTargeting: Targeting = {
 };
 
 export const defaultRequirements: Requirements = {
-  minLevel: 1,
+  powerLevel: 1,
   requiredTraits: [],
   properties: [],
 };

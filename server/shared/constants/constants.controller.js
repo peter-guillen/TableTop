@@ -1,6 +1,7 @@
 import {
   PROFESSIONS,
   DAMAGE_TYPES,
+  EFFECT_TYPES,
   SPELL_SCHOOLS,
   STATS,
   OFFENSIVE_STATS,
@@ -12,6 +13,7 @@ import {
   PROPERTIES,
   ARMOR,
   MAX_LEVEL,
+  POWER_LEVEL_UNLOCKS,
   LEVEL_ONE_STAT_CAP,
   SKILL_RANK_BONUS,
   SKILL_RANK_CAPS,
@@ -29,6 +31,7 @@ export const getConstants = (req, res) => {
   res.json({
     PROFESSIONS,
     DAMAGE_TYPES: Object.values(DAMAGE_TYPES),
+    EFFECT_TYPES: Object.values(EFFECT_TYPES),
     SPELL_SCHOOLS: Object.values(SPELL_SCHOOLS),
     STATS,
     OFFENSIVE_STATS,
@@ -40,6 +43,7 @@ export const getConstants = (req, res) => {
     PROPERTIES: Object.values(PROPERTIES),
     ARMOR,
     MAX_LEVEL,
+    POWER_LEVEL_UNLOCKS,
     LEVEL_ONE_STAT_CAP,
     SKILL_RANK_BONUS,
     SKILL_RANK_CAPS,

@@ -49,7 +49,7 @@ describe("origins and starting gear", () => {
       expect(traits).toHaveLength(1);
       const trait = powerSeeds.find((power) => power.name === traits[0]);
       expect(trait?.kind).toBe("trait");
-      expect(trait.requirements?.minLevel ?? 1).toBe(1);
+      expect(trait.requirements?.powerLevel).toBe(1);
       expect(trait.requirements?.requiredTraits ?? []).toEqual([]);
     },
   );

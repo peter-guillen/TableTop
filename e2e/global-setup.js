@@ -55,16 +55,18 @@ export default async function globalSetup() {
     school: "manifestation",
     description: "A spell for the browser tests.",
     activation: { action: "major_action", resource: "mp", cost: 2 },
+    requirements: { powerLevel: 1 },
   };
   const trait = {
     kind: "trait",
     description: "A trait for the browser tests.",
+    requirements: { powerLevel: 1 },
   };
   await post("/api/powers", { ...spell, name: "Spark" });
   await post("/api/powers", {
     ...spell,
     name: "Meteor",
-    requirements: { minLevel: 5 },
+    requirements: { powerLevel: 3 },
   });
   // Only admin-edit.spec.js uses this one
   await post("/api/powers", { ...spell, name: "Dim Lantern" });

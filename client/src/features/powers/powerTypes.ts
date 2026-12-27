@@ -71,7 +71,9 @@ export interface Activation {
 
 /* ------------------------------ Requirements ------------------------------ */
 export interface Requirements {
-  minLevel?: number;
+  // 1-5. Constants.POWER_LEVEL_UNLOCKS gives the character level that
+  // unlocks it. Required on the server; optional here for older records
+  powerLevel?: number;
   requiredTraits?: string[];
   properties?: string[];
 }

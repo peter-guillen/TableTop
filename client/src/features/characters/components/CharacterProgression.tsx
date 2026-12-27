@@ -124,7 +124,11 @@ export const CharacterProgression = ({
           otherIds.includes(p._id)
         )
           return false;
-        if ((p.requirements?.minLevel ?? 1) > nextLevel) return false;
+        if (
+          constants.POWER_LEVEL_UNLOCKS[p.requirements?.powerLevel ?? 1] >
+          nextLevel
+        )
+          return false;
         // Every required trait must be owned or granted at this level. One
         // deleted from the library is ignored, as on the server.
         const missingTrait = (p.requirements?.requiredTraits ?? []).some(

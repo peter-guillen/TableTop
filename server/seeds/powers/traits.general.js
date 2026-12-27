@@ -22,7 +22,7 @@ export const traitsGeneral = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-02
@@ -31,7 +31,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Minor Action: mark one creature within 30 ft until you mark another. It takes −2 Accuracy against anyone but you. If it hits someone else, you can use your Reaction to make an at-will technique against it, if it's in your reach.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-03
@@ -40,7 +40,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Intercept: when an ally within 5 ft is hit, use your Reaction to take the hit instead. Your Resilience and affinities apply.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-04
@@ -49,7 +49,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "When an ally within 10 ft makes a save, use your Reaction to give it +2 Resolve",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-05
@@ -58,7 +58,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "When an enemy within 5 ft of you hits an ally, it takes −2 Evasion against you until the end of your next turn",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-06
@@ -67,7 +67,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "You can't be pushed, pulled or knocked prone against your will",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-07
@@ -76,7 +76,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "When you use Shield Wall, you take half the damage after Resilience",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRT-08
@@ -85,7 +85,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Start combat with 1 Momentum",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-09
@@ -94,7 +94,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Keep up to 1 Momentum after combat",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-10
@@ -103,7 +103,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Start combat with 2 Momentum",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-11
@@ -112,7 +112,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Keep up to 2 Momentum after combat",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-12
@@ -121,7 +121,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Start combat with 3 Momentum",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-13
@@ -130,7 +130,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+1 Momentum when you down a creature (once per round)",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-14
@@ -139,7 +139,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+1 Momentum on a confirmed crit (once per round)",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-15
@@ -148,7 +148,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+1 Momentum when you rally successfully",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-16
@@ -157,7 +157,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+1 Momentum when an enemy's attack misses you (once per round)",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-17
@@ -166,7 +166,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+1 Momentum when an enemy fails a save against your spell and is downed by it (once per round)",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-18
@@ -175,7 +175,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per fight, give 1 of your Momentum to an ally within 30 ft as a Minor Action",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-19
@@ -184,7 +184,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Threat margin 8 on attack rolls. Doesn't stack with Keen.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-20
@@ -193,7 +193,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "When an enemy within your reach is hit by an ally's melee attack, use your Reaction to make an at-will technique against it",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-21
@@ -202,7 +202,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "After a light technique, use your Minor Action for Twin Cut with your off-hand light weapon, at 1d4 once",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-22
@@ -211,7 +211,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your ranged techniques ignore half cover, and three-quarters cover counts as half",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-23
@@ -220,7 +220,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+2 Initiative. Drawing or stowing a weapon is free.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-24
@@ -229,7 +229,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+1 Resilience against persistent damage ticks (normally they ignore Resilience)",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-25
@@ -238,7 +238,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per round, when an attack would hit you, it must beat your Evasion by 2 instead (no Reaction needed)",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-26
@@ -247,7 +247,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "After you rally, +2 Might until the end of the fight",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-27
@@ -256,7 +256,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "You can rally twice per fight. Breaks GB-18 on purpose, so it's a capstone only.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // TRT-28
@@ -265,7 +265,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your single-target spells have double range and ignore half cover",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-29
@@ -274,7 +274,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+2 on concentration saves",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-30
@@ -283,7 +283,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your debuffs' repeat saves get +1 per repeat instead of +2",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
     },
   },
   // TRT-31
@@ -292,7 +292,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per round, the first creature to fail a save against you takes 1d4 psychic",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-32
@@ -301,7 +301,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your unarmed strikes count as a light, blunt weapon for techniques",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-33
@@ -310,7 +310,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Pick one damage type. Your spells of that type deal +1 damage per die.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-34
@@ -319,7 +319,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "When a target saves against your area spell, it takes 1 damage per die anyway (a chip, not half)",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
     },
   },
   // TRT-35
@@ -328,7 +328,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your Quarry can't benefit from invisible against you, and you always know its direction within 1 mile",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
   },
   // TRT-61
@@ -337,7 +337,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Pick one T0 or T1 technique you know. Once per round, you can use it as a Minor Action instead of a Major Action.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-62
@@ -346,7 +346,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per short rest, cast a T1 or T2 spell as a Minor Action instead of a Major Action",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRT-36
@@ -355,7 +355,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "You can pay any spell's MP cost with HP, 1 for 1",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-37
@@ -364,7 +364,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+5 mpMax",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-38
@@ -373,7 +373,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Rituals take 5 minutes instead of 10",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-39
@@ -382,7 +382,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your healing powers heal +1 per die",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-41
@@ -391,7 +391,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "grantedPowers: one pact spell of your choice: Pact Bolt, Patron's Wrath, Blood Price, Infernal Bargain or Ill Omen. You can swap it on a long rest.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-42
@@ -400,7 +400,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "grantedPowers: Familiar, cast for free once per long rest. You can deliver touch spells through it.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Familiar", "Familiar"],
   },
@@ -410,7 +410,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your summons use your Resolve for saves and gain +5 HP",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-44
@@ -419,7 +419,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "You can keep two summon spells' concentration up at once",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRT-45
@@ -428,7 +428,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per short rest, cast a T1 spell for 0 MP",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-46
@@ -437,7 +437,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "When you take damage, spend 2 MP to reduce it by 3",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-47
@@ -446,7 +446,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "The first time each fight you'd be targeted by an attack, the attacker takes −2 Accuracy on it",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-48
@@ -455,7 +455,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "See in darkness out to 60 ft",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-49
@@ -464,7 +464,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Breathe underwater and swim at normal speed (description-only, like flight)",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-50
@@ -473,7 +473,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+2 on checks about stonework and underground paths (counts as one skill rank toward the cap)",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-51
@@ -482,7 +482,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "grantedPowers: Fold Step, once per short rest, free",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Fold Step"],
   },
@@ -492,7 +492,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per fight, when you're hit, your next damaging power deals +1d6",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-53
@@ -501,7 +501,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "+2 on saves against poisoned",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-54
@@ -510,7 +510,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Hold your breath for 10 minutes. Gases and clouds affect you on a natural 1 only.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-55
@@ -519,7 +519,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "You can't be surprised while conscious",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-56
@@ -528,7 +528,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per day, find a safe place to hide or sleep in any town",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-57
@@ -537,7 +537,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per fight, reroll your Initiative and use either roll",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-58
@@ -546,7 +546,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Once per session, ask the GM one factual question about history or lore",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-59
@@ -555,7 +555,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "grantedPowers: Mend as a ritual only",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Mend"],
   },
@@ -565,7 +565,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Your party can travel at a fast pace without penalties",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-260
@@ -580,7 +580,7 @@ export const traitsGeneral = [
       action: "major_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-261
@@ -595,7 +595,7 @@ export const traitsGeneral = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-262
@@ -619,7 +619,7 @@ export const traitsGeneral = [
     },
     recharge: "short_rest",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-263
@@ -634,7 +634,7 @@ export const traitsGeneral = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-264
@@ -649,7 +649,7 @@ export const traitsGeneral = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-265
@@ -666,7 +666,7 @@ export const traitsGeneral = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-266
@@ -683,7 +683,7 @@ export const traitsGeneral = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-267
@@ -700,7 +700,7 @@ export const traitsGeneral = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-268
@@ -715,7 +715,7 @@ export const traitsGeneral = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-269
@@ -731,7 +731,7 @@ export const traitsGeneral = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRT-270
@@ -747,7 +747,7 @@ export const traitsGeneral = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-271
@@ -764,7 +764,7 @@ export const traitsGeneral = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRT-272
@@ -781,7 +781,7 @@ export const traitsGeneral = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-273
@@ -791,7 +791,7 @@ export const traitsGeneral = [
     description: "You have 1 extra skill rank to spend",
     bonusSkillRanks: 1,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-274
@@ -820,7 +820,7 @@ export const traitsGeneral = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-275
@@ -830,7 +830,7 @@ export const traitsGeneral = [
     description:
       "Once per session, gain an audience or a night's lodging with someone of rank",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-276
@@ -839,7 +839,7 @@ export const traitsGeneral = [
     kind: "trait",
     description: "Repair one broken nonmagical item during a short rest",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
 ];

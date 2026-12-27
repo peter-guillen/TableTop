@@ -34,7 +34,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-02
@@ -62,7 +62,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-03
@@ -89,7 +89,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-04
@@ -116,7 +116,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-05
@@ -134,7 +134,7 @@ export const spellsManifestation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-06
@@ -163,7 +163,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-07
@@ -193,7 +193,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-08
@@ -222,7 +222,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-09
@@ -260,7 +260,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-10
@@ -297,7 +297,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-11
@@ -333,7 +333,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-12
@@ -362,7 +362,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-13
@@ -393,7 +393,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-14
@@ -423,7 +423,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-15
@@ -460,7 +460,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-16
@@ -498,7 +498,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-17
@@ -522,7 +522,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-18
@@ -552,7 +552,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-19
@@ -582,7 +582,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-20
@@ -615,7 +615,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-21
@@ -645,7 +645,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-22
@@ -675,7 +675,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-23
@@ -713,7 +713,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MAN-24
@@ -745,7 +745,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MAN-25
@@ -777,7 +777,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MAN-26
@@ -815,7 +815,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // WAR-05
@@ -833,7 +833,7 @@ export const spellsManifestation = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-27
@@ -854,7 +854,7 @@ export const spellsManifestation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-28
@@ -882,7 +882,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-29
@@ -906,7 +906,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-30
@@ -927,7 +927,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-31
@@ -948,7 +948,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-32
@@ -969,7 +969,7 @@ export const spellsManifestation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-33
@@ -1002,7 +1002,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-34
@@ -1025,7 +1025,7 @@ export const spellsManifestation = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-35
@@ -1043,7 +1043,7 @@ export const spellsManifestation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-36
@@ -1061,7 +1061,7 @@ export const spellsManifestation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-37
@@ -1082,7 +1082,7 @@ export const spellsManifestation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-38
@@ -1114,7 +1114,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-39
@@ -1143,7 +1143,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-40
@@ -1173,7 +1173,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-41
@@ -1203,7 +1203,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-42
@@ -1222,7 +1222,7 @@ export const spellsManifestation = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-43
@@ -1260,7 +1260,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-44
@@ -1296,7 +1296,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-45
@@ -1327,7 +1327,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-46
@@ -1355,7 +1355,7 @@ export const spellsManifestation = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-47
@@ -1379,7 +1379,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-48
@@ -1411,7 +1411,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-49
@@ -1432,7 +1432,7 @@ export const spellsManifestation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-50
@@ -1471,7 +1471,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-51
@@ -1509,7 +1509,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-52
@@ -1542,7 +1542,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MAN-53
@@ -1575,7 +1575,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MAN-54
@@ -1615,7 +1615,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MAN-55
@@ -1645,7 +1645,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-56
@@ -1672,7 +1672,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MAN-57
@@ -1702,7 +1702,7 @@ export const spellsManifestation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MAN-58
@@ -1729,7 +1729,7 @@ export const spellsManifestation = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
 ];

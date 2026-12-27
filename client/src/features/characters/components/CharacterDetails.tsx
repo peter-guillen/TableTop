@@ -560,10 +560,16 @@ export const CharacterDetails = () => {
                           </Link>
                           {/* Equipping the weapon isn't enough below the
                               technique's level */}
-                          {(technique.requirements?.minLevel ?? 1) >
-                          progression.level ? (
+                          {constants.POWER_LEVEL_UNLOCKS[
+                            technique.requirements?.powerLevel ?? 1
+                          ] > progression.level ? (
                             <span className="text-stone-400 dark:text-stone-500">
-                              Lv {technique.requirements?.minLevel}
+                              Lv{" "}
+                              {
+                                constants.POWER_LEVEL_UNLOCKS[
+                                  technique.requirements?.powerLevel ?? 1
+                                ]
+                              }
                             </span>
                           ) : (
                             renderUse(technique)

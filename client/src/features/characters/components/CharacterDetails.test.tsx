@@ -20,6 +20,7 @@ const library: Record<string, unknown> = {
       MOBILITY: { label: "Mobility", stats: ["movement"] },
     },
     SKILLS: {},
+    POWER_LEVEL_UNLOCKS: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 },
     SKILL_RANK_BONUS: 2,
     SKILL_RANK_CAPS: [2],
     LEVEL_ONE_STAT_CAP: 5,

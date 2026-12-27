@@ -2,6 +2,7 @@ import mongoose, { Schema } from "mongoose";
 import {
   SKILLS,
   MAX_LEVEL,
+  POWER_LEVEL_UNLOCKS,
   BASE_POWER_SLOTS,
   SKILL_RANK_CAPS,
   CLASSLESS_SKILL_RANKS,
@@ -157,7 +158,8 @@ characterSchema.pre("validate", function () {
 // Game rules for a character's powers and skills (ROADMAP item 21). They live here, not in
 // the service, so create and update share one copy:
 // - each power is in the list for its kind (spells / traits)
-// - the character's level reaches the power's minLevel
+// - the character's level reaches the one that unlocks the power's level
+//   (POWER_LEVEL_UNLOCKS)
 // - the character has every trait in the power's requiredTraits
 // - the powers in a list fit its powerSlots
 // - the skill ranks spent fit the ones available, and no skill is over the cap
@@ -267,10 +269,11 @@ characterSchema.pre("validate", async function () {
       if (!freeIds.has(id)) used += 1;
       if (autoIds.has(id)) continue;
 
-      const minLevel = power.requirements?.minLevel ?? 1;
-      if (minLevel > level) {
+      const unlockLevel =
+        POWER_LEVEL_UNLOCKS[power.requirements?.powerLevel ?? 1];
+      if (unlockLevel > level) {
         throw Object.assign(
-          new Error(`${power.name} requires level ${minLevel}`),
+          new Error(`${power.name} requires level ${unlockLevel}`),
           { status: 400 },
         );
       }

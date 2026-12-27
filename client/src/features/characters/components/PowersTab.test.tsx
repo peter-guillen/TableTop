@@ -12,8 +12,10 @@ import { defaultCharacterFormData } from "../characterDefaults";
 import type { CharacterInput } from "../charactersTypes";
 import { PowersTab } from "./PowersTab";
 
-// The tab doesn't read the constants
-const constants = {} as Constants;
+// The tab reads only the power level unlocks
+const constants = {
+  POWER_LEVEL_UNLOCKS: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 },
+} as unknown as Constants;
 
 const powers = [
   { ...defaultPowerFormData, _id: "spark", name: "Spark" },
@@ -22,7 +24,7 @@ const powers = [
     ...defaultPowerFormData,
     _id: "meteor",
     name: "Meteor",
-    requirements: { minLevel: 5 },
+    requirements: { powerLevel: 3 },
   },
   {
     ...defaultPowerFormData,

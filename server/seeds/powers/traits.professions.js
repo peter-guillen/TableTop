@@ -15,7 +15,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You can keep up to 3 weapons ready (held, sheathed or slung). Once per turn, swapping your held weapon for a ready one is free. You're proficient with every weapon property.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-64
@@ -24,7 +24,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When you use a technique with a different weapon than the last technique you used this fight, gain 1 Momentum. Once per round.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-65
@@ -33,7 +33,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You catch your breath mid-fight, and your fists are weapons too.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Second Wind", "Brawler"],
   },
@@ -43,7 +43,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Weapon Flow also triggers on Reaction techniques (still once per round). Swapping to a ready weapon as part of a Reaction is free.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-67
@@ -52,7 +52,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When you use a technique, your held weapon also counts as having one property of another weapon you have ready, for deciding which techniques it offers. Riders still come from the held weapon only.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-68
@@ -68,7 +68,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-69
@@ -77,7 +77,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Anyone can bash with a shield; you're trained to fight with one.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Shield Slam", "Challenge"],
   },
@@ -87,7 +87,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your Formation grows to 10 ft. The first ally hit inside it each round takes 2 less damage from that hit.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-71
@@ -96,7 +96,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Allies in your Formation can't be moved or knocked prone against their will. Once per round, a Formation Reaction doesn't spend your Reaction.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-72
@@ -108,7 +108,7 @@ export const traitsProfessions = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-73
@@ -117,7 +117,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "At the start of each fight, swear one vow you know (table below). While it's unbroken, you get its boon. If you break it, you lose the boon and take its penalty for the rest of the fight. You know the first three vows.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-74
@@ -126,7 +126,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "At the start of your turn, you can spend 1 Conviction to end one condition on yourself.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
   },
   // TRT-75
@@ -135,7 +135,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Bear the Burden reaches 30 ft (the burden passes to you; you don't move). Conviction max 5. You learn the last two vows.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-76
@@ -144,7 +144,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "At the start of each of your turns, if your vow is unbroken, gain 1 Conviction. Once per fight, if you're downed while carrying a burden (a condition you took with Bear the Burden, or a hit you took with it this round), your rally roll succeeds automatically. It still counts as your one rally (GB-18).",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-77
@@ -153,7 +153,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Once per round, draw on your broken oath for one of these and add 1 Debt: +1d6 damage on a damaging power you're using; +2 on a d20 roll you just made, before the result is known; reduce damage you're about to take by 1d6; or the creature you just hit saves or is frightened of you for 1 turn. Max Debt 3. At the end of the fight, lose 1d6 HP per Debt (no Resilience). This can drop you to 0 HP but never kills you. Then Debt resets.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-78
@@ -162,7 +162,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Creatures frightened of you take −1 on saves against your powers.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-79
@@ -174,7 +174,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Blood Price"],
   },
@@ -184,7 +184,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Max Debt 5. Two new draws: your power ignores the target's resistance to its damage type (not immunity); or, once per fight, take an extra Minor Action.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-81
@@ -193,7 +193,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When a creature frightened of you is downed, cancel 2 Debt.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-82
@@ -202,7 +202,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Once per turn, when you hit with a technique a target that has any condition (from any source), choose one effect: the hit threatens a crit if it beats the target by 8 (doesn't stack with Keen or Improved Critical); the target saves or drops one held weapon, which lands within 5 ft; you take one small item it carries that isn't held; its movement is −10 ft until the end of its next turn; or it bleeds for 1d4 persistent for 2 turns.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Feint"],
   },
@@ -212,7 +212,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You can move through enemies' spaces (you can't end your move in one). Climbing costs no extra movement.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
   },
   // TRT-84
@@ -221,7 +221,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Once per turn, pick two different Opening effects on one hit.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-85
@@ -230,7 +230,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "A creature an ally has hit since the end of your last turn counts as having a condition for Openings.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-86
@@ -239,7 +239,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "At the end of each of your turns that your Quarry is in sight, you learn the next of these: (1) its Evasion, Resilience and Resolve; (2) its affinities; (3) its weak point: your powers deal +1d6 damage to it (once per turn) for the rest of the fight. Moving the mark starts over.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Quarry"],
   },
@@ -249,7 +249,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When a fight starts, before Initiative, prepare one feature within 30 ft of you: cover (a 5 ft spot that gives half cover; you built it, so it's terrain under §6), a snare (a 5 ft square; the first enemy to enter it saves or is restrained 1 turn), or a perch (a 5 ft spot; your ranged powers used from it get +30 ft range). With 10 minutes out of combat, you can prepare it ahead of time.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-88
@@ -258,7 +258,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "+2 on checks to track creatures (counts as one skill rank toward the cap).",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Relentless Pursuit"],
   },
@@ -268,7 +268,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Prepare two Fieldcraft features. What you learn about a Quarry carries into later fights against that same creature.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-90
@@ -277,7 +277,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When your Quarry is downed, mark a new one with no action and no cost. You already know step 1 about it.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-91
@@ -286,7 +286,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your spellbook holds every spell you have slotted, plus 2 more. It grows by 1 at L3, L5 and L8 (when you gain spell slots). After a long rest, choose which book spells fill your slots. Out of combat, you can cast a book spell with the Ritual flag as a ritual even if it isn't slotted.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-92
@@ -295,7 +295,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When you cast a spell, you can write one glyph into it (table below). Each glyph adds its MP to the spell's cost, so a glyph on an at-will spell makes it a costed spell. The same glyph can't go into one spell twice. You know Extend and Widen.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-93
@@ -304,7 +304,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Copy a spell into your book from a scroll or a willing caster, 1 hour per tier. You can copy only spells of a tier you could learn.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Ritualist"],
   },
@@ -314,7 +314,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Two glyphs per spell. You learn Split and Shift.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-95
@@ -323,7 +323,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Three glyphs per spell. On a short rest, you can swap one slotted spell. You learn Delay and Seal; if you already know both (Warden), you can keep one more sealed spell active.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-96
@@ -335,7 +335,7 @@ export const traitsProfessions = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-97
@@ -347,7 +347,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-98
@@ -356,7 +356,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When you roll a natural 1 or 20 on a spell's attack, or a creature rolls a natural 1 or 20 on a save against your spell, roll on the fate table below. Replaces Wild Magic.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Nudge Fate"],
   },
@@ -366,7 +366,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Roll two foresight dice each turn. You still use only one per Reaction. Unused dice are lost at the start of your next turn.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-100
@@ -375,7 +375,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Once per round, using a foresight die doesn't spend your Reaction.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-101
@@ -387,7 +387,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-102
@@ -396,7 +396,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "During a long rest, brew 2 brews (3 from L5, 4 from L9) from the list below. Brews last until your next long rest. Anyone can use one as a Minor Action.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
   },
   // TRT-103
@@ -405,7 +405,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When the phase changes, the previous phase's bonuses last until the end of your next turn. The cauldron brews one more.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-104
@@ -417,7 +417,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-105
@@ -426,7 +426,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Minor: create an illusory double of yourself in a space within 30 ft (max 1). It lasts the fight, has your Evasion, and is destroyed by any hit or failed save. When you move, you can move it the same distance. Enemies can't tell which is real until one is hit. Reaction: when you're targeted by an attack or a single-target power, swap places with a double within 60 ft. The attack or power targets the double instead.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-106
@@ -435,7 +435,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your spells can start from a double's space (range and line of sight count from there).",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Sleight"],
   },
@@ -445,7 +445,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Up to two doubles at once.",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-108
@@ -457,7 +457,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-109
@@ -466,7 +466,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You know two spirits' true names: two spells of your choice from the spirits table (1.5) that you're high enough level to cast. They don't use spell slots. On a long rest, you can trade one name for another.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Spirit Wolf", "Spirit Spark"],
   },
@@ -492,7 +492,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-111
@@ -501,7 +501,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You learn a third name.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Spirit Hand"],
   },
@@ -518,7 +518,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Whisper"],
   },
@@ -528,7 +528,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "At the start of a linked enemy's turn, the GM tells you who or what it means to target first.",
     requirements: {
-      minLevel: 2,
+      powerLevel: 2,
     },
     grantedPowers: ["Sense Thoughts"],
   },
@@ -538,7 +538,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Up to 4 links. Once per round, a linked ally can give 1 of its Momentum to another linked ally (no action).",
     requirements: {
-      minLevel: 5,
+      powerLevel: 3,
     },
   },
   // TRT-115
@@ -547,7 +547,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Up to 6 links. Once per round, when a single-target power of yours hits a linked enemy (or it fails the save), the power also affects another linked enemy within 30 ft of it, which rolls separately.",
     requirements: {
-      minLevel: 9,
+      powerLevel: 5,
     },
   },
   // TRT-116
@@ -556,7 +556,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Combination training: you learn combo techniques, which work only after a technique with a different property.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Haul and Hammer"],
   },
@@ -566,7 +566,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Unyielding: you can't be disarmed. Being hit by a melee attack also triggers Weapon Flow (still once per round).",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-118
@@ -575,7 +575,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Returning Throw: weapons you throw return to your hand (or a ready slot) at the end of your turn.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-119
@@ -584,7 +584,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Iron Shell: while you hold a shield, the first hit you take each round deals 2 less damage.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Shield Wall"],
   },
@@ -594,7 +594,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Bonded Steed: a warhorse, a lasting companion mount with speed 50 ft. While mounted, your Formation moves with you and you can still use its Reaction.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-121
@@ -606,7 +606,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Battle Cry"],
   },
@@ -627,7 +627,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-123
@@ -643,7 +643,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-124
@@ -652,7 +652,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Aura of Endurance: allies within 10 ft of you get +1 Resolve, or +2 while you carry a burden (a condition or hit you took with Bear the Burden this round).",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-125
@@ -661,7 +661,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Steal the Crown: a new Debt draw. When you hit a creature, end one of its active buffs and gain it yourself for the time it had left. If its caster's concentration ends, so does yours.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-126
@@ -670,7 +670,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Black Steel: your techniques can deal dark damage instead of their physical type (choose each time).",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-127
@@ -679,7 +679,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Soul Collateral: your soul is already sold, so you borrow deeper: max Debt +2, and at the end of a fight you lose 1d4 HP per Debt instead of 1d6.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Patron's Gift"],
   },
@@ -689,7 +689,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "En Garde: +1 Evasion while only one enemy is within your reach. You can use Riposte with any melee weapon, not only finesse or bladed ones.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Riposte"],
   },
@@ -714,7 +714,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-130
@@ -746,7 +746,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Smoke Bomb"],
   },
@@ -759,7 +759,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Deadeye"],
   },
@@ -769,7 +769,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Animal Companion: a lasting companion. Pick one. Wolf: its command can trip instead of biting (Save, prone 1 turn). Hawk: flies (description-only, like flight); its command can harry instead of attacking (the next attack against the target before your next turn gets +2). Bear: its HP is ¾ of your hpMax instead of half.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-133
@@ -793,7 +793,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-134
@@ -802,7 +802,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Vast Library: +1 spell slot, and your spellbook holds 2 more spells.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-135
@@ -811,7 +811,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Glyph Fluency: learn Split or Shift now. The first glyph you write each turn costs 1 less MP.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-136
@@ -820,7 +820,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Sealed Words: learn Delay and Seal now. You can keep 2 sealed spells active.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-137
@@ -829,7 +829,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Pronounce Doom: your mark takes −1 on every d20 roll per omen it carries (max −3).",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-138
@@ -838,7 +838,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Borrowed Seconds: +2 Initiative, and you win Initiative ties.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-139
@@ -847,7 +847,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Black Sky: each omen on your mark adds another +1 damage to your lightning and force spells against it (+2 per omen with the core bonus).",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-140
@@ -856,7 +856,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Bloom: in the waxing and full moon, your healing heals +1 per die (doesn't stack with Healer's Hands, Healer's Hands). Your familiar is a hare or an owl.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Mend"],
   },
@@ -866,7 +866,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Curse Craft: in the new moon, creatures take −1 on saves against your debuffs. Your familiar is a raven or a toad.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Hex"],
   },
@@ -879,7 +879,7 @@ export const traitsProfessions = [
       action: "major_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-143
@@ -891,7 +891,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-144
@@ -900,7 +900,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Escape Artist: +2 on saves against grappled and restrained, and Fold Step ends both on you.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Fold Step"],
   },
@@ -910,7 +910,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Wrong Target: an attack you redirect (with Misdirection or a double) can't crit, and the next attack against the attacker before its next turn gets +2.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Misdirection"],
   },
@@ -934,7 +934,7 @@ export const traitsProfessions = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-147
@@ -948,7 +948,7 @@ export const traitsProfessions = [
       cost: 4,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-148
@@ -962,7 +962,7 @@ export const traitsProfessions = [
       cost: 3,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-149
@@ -971,7 +971,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Hold Fast: your charm doesn't end when your allies harm the target. Instead, it makes a repeat save at once.",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Beguile"],
   },
@@ -984,7 +984,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
     grantedPowers: ["Hurl"],
   },
@@ -997,7 +997,7 @@ export const traitsProfessions = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRT-152
@@ -1006,7 +1006,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You learn a second combo.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Armsmaster"],
     },
     grantedPowers: ["Sweep and Crush"],
@@ -1017,7 +1017,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Two free weapon swaps per turn instead of one.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Armsmaster"],
     },
   },
@@ -1031,7 +1031,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Armsmaster"],
     },
   },
@@ -1044,7 +1044,7 @@ export const traitsProfessions = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Juggernaut"],
     },
     grantedPowers: ["Brace"],
@@ -1059,7 +1059,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Juggernaut"],
     },
   },
@@ -1073,7 +1073,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Juggernaut"],
     },
   },
@@ -1083,7 +1083,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "After you use a technique, move 10 ft. This doesn't use your Minor Action.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Skirmisher"],
     },
   },
@@ -1097,7 +1097,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Skirmisher"],
     },
   },
@@ -1115,7 +1115,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Skirmisher"],
     },
   },
@@ -1125,7 +1125,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Nothing moves you.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Bulwark"],
     },
     grantedPowers: ["Immovable"],
@@ -1136,7 +1136,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Shield Wall reaches allies within 10 ft, and you move to a space next to the ally as part of the Reaction.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Bulwark"],
     },
   },
@@ -1146,7 +1146,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "The final stand.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Bulwark"],
     },
     grantedPowers: ["Last Bastion"],
@@ -1157,7 +1157,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "While mounted, once per turn, a technique made right after your mount moves at least 20 ft in a straight line deals +1d8, and that movement doesn't use your Minor Action.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Cavalier"],
     },
   },
@@ -1171,7 +1171,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Cavalier"],
     },
   },
@@ -1189,7 +1189,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Cavalier"],
     },
   },
@@ -1199,7 +1199,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your word moves the line.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Banneret"],
     },
     grantedPowers: ["Warlord's Order"],
@@ -1210,7 +1210,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Tactical Mind works once per round instead of once per fight.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Banneret"],
     },
     grantedPowers: ["Tactical Mind"],
@@ -1225,7 +1225,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Banneret"],
     },
   },
@@ -1235,7 +1235,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Lay Down Burdens healing can be split, a whole die at a time, among allies within 30 ft.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Martyr"],
     },
   },
@@ -1245,7 +1245,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Hold the line together.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Martyr"],
     },
     grantedPowers: ["Rally the Line"],
@@ -1260,7 +1260,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Martyr"],
     },
   },
@@ -1273,7 +1273,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Inquisitor"],
     },
   },
@@ -1287,7 +1287,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Inquisitor"],
     },
   },
@@ -1305,7 +1305,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Inquisitor"],
     },
   },
@@ -1315,7 +1315,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Steady the ones beside you.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Pilgrim"],
     },
     grantedPowers: ["Oathbound Guard"],
@@ -1326,7 +1326,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your Aura of Endurance grows to 20 ft. Allies in it take 1 less from each persistent damage tick (minimum 0).",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Pilgrim"],
     },
   },
@@ -1340,7 +1340,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Pilgrim"],
     },
   },
@@ -1357,7 +1357,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Usurper"],
     },
   },
@@ -1367,7 +1367,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When you down a foe, gain +1 to one combat stat of your choice for the rest of the fight. A new one replaces the old.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Usurper"],
     },
   },
@@ -1385,7 +1385,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Usurper"],
     },
   },
@@ -1407,7 +1407,7 @@ export const traitsProfessions = [
     ],
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Fallen Knight"],
     },
   },
@@ -1417,7 +1417,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "A Debt draw made on a technique adds no Debt.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Fallen Knight"],
     },
   },
@@ -1431,7 +1431,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Fallen Knight"],
     },
   },
@@ -1441,7 +1441,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Pay in blood.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Pactbound"],
     },
     grantedPowers: ["Blood Magic"],
@@ -1452,7 +1452,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "The patron raises the stakes.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Pactbound"],
     },
     grantedPowers: ["Infernal Bargain"],
@@ -1467,7 +1467,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Pactbound"],
     },
   },
@@ -1477,7 +1477,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "A target that fails its save against your Feint counts as having a condition for Openings until the end of your turn.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Duelist"],
     },
   },
@@ -1491,7 +1491,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Duelist"],
     },
   },
@@ -1509,7 +1509,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Duelist"],
     },
   },
@@ -1519,7 +1519,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Attacking a creature that can't see you counts as an opening.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Assassin"],
     },
   },
@@ -1529,7 +1529,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Choose your mark.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Assassin"],
     },
     grantedPowers: ["Death Mark"],
@@ -1541,7 +1541,7 @@ export const traitsProfessions = [
     description: "LR. When you hit a target with an opening and the hit leaves it below ¼ of its hpMax, it's downed.",
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Assassin"],
     },
   },
@@ -1555,7 +1555,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Saboteur"],
     },
   },
@@ -1565,7 +1565,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Allies' hits on a creature affected by one of your tricks (Bag of Tricks, Smoke Bomb, Cut the Straps) deal +1d4 (once per ally per turn).",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Saboteur"],
     },
   },
@@ -1583,7 +1583,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Saboteur"],
     },
   },
@@ -1597,7 +1597,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Marksman"],
     },
   },
@@ -1607,7 +1607,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your ranged techniques have double range.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Marksman"],
     },
   },
@@ -1622,7 +1622,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Marksman"],
     },
   },
@@ -1632,7 +1632,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You and your companion each get +1 Accuracy against a target the other hit this round.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Beastmaster"],
     },
   },
@@ -1642,7 +1642,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Once per round, your companion acts without a command, at the end of your turn.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Beastmaster"],
     },
   },
@@ -1656,7 +1656,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Beastmaster"],
     },
   },
@@ -1666,7 +1666,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Difficult terrain doesn't slow you. Prepare one more Fieldcraft feature.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Trapper"],
     },
   },
@@ -1676,7 +1676,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Enemies within 10 ft of a Fieldcraft feature or snare you placed take −2 on saves against your traps.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Trapper"],
     },
   },
@@ -1715,7 +1715,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Trapper"],
     },
   },
@@ -1725,7 +1725,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Once per long rest, cast a spell from your book that isn't slotted.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Scholar"],
     },
   },
@@ -1738,7 +1738,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Scholar"],
     },
   },
@@ -1752,7 +1752,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Scholar"],
     },
   },
@@ -1762,7 +1762,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Invent one new glyph with the GM. Examples: Echo (+3 MP, the spell repeats at the start of your next turn at half dice) or Linger (+2 MP, an area lasts one more turn).",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Glyphwright"],
     },
   },
@@ -1772,7 +1772,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "+1 glyph per spell.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Glyphwright"],
     },
   },
@@ -1783,7 +1783,7 @@ export const traitsProfessions = [
     description: "LR. Write every glyph you know into one spell, and the glyphs cost no MP.",
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Glyphwright"],
     },
   },
@@ -1793,7 +1793,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "You sense glyphs, magical traps and sealed spells within 30 ft.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Warden"],
     },
     grantedPowers: ["Sentinel Thread"],
@@ -1804,7 +1804,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "A sealed spell can instead be a 10 ft protective circle: allies inside get +1 Resolve. It lasts until your next long rest.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Warden"],
     },
   },
@@ -1817,7 +1817,7 @@ export const traitsProfessions = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Warden"],
     },
   },
@@ -1827,7 +1827,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Lend luck, or take it away.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Doomsayer"],
     },
     grantedPowers: ["Bend Luck"],
@@ -1841,7 +1841,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Doomsayer"],
     },
   },
@@ -1851,7 +1851,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Once per fight, when your mark gains its third omen, it automatically fails its next save against you.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Doomsayer"],
     },
   },
@@ -1864,7 +1864,7 @@ export const traitsProfessions = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Chronomancer"],
     },
   },
@@ -1881,7 +1881,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Chronomancer"],
     },
     grantedPowers: ["Heavy Hours"],
@@ -1892,7 +1892,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Steal a moment from time.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Chronomancer"],
     },
     grantedPowers: ["Stolen Moment"],
@@ -1903,7 +1903,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "The storm answers.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Stormcaller"],
     },
     grantedPowers: ["Elemental Focus"],
@@ -1914,7 +1914,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Nothing escapes untouched.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Stormcaller"],
     },
     grantedPowers: ["Overwhelm"],
@@ -1925,7 +1925,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Become the storm.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Stormcaller"],
     },
     grantedPowers: ["Living Storm"],
@@ -1936,7 +1936,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "In the waxing moon, creatures take −1 on saves against your restrained, grappled and prone effects.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of Life"],
     },
   },
@@ -1946,7 +1946,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "In the full moon, at the start of each of your turns, one ally within 10 ft of your familiar heals 1d4. At most 3 times per fight (healing is never at-will).",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of Life"],
     },
   },
@@ -1968,7 +1968,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of Life"],
     },
   },
@@ -1978,7 +1978,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your curses hang on.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of Death"],
     },
     grantedPowers: ["Lingering Hex"],
@@ -1993,7 +1993,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of Death"],
     },
   },
@@ -2011,7 +2011,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of Death"],
     },
   },
@@ -2021,7 +2021,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your familiar becomes a lasting companion (GAME_RULES §9) that can fight. It can still scout.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Wild"],
     },
   },
@@ -2031,7 +2031,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Learn a second beast form. Switching between forms is a Minor Action.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Wild"],
     },
   },
@@ -2045,7 +2045,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Wild"],
     },
   },
@@ -2059,7 +2059,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Illusionist"],
     },
   },
@@ -2069,7 +2069,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "More of you.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Illusionist"],
     },
     grantedPowers: ["Many Selves"],
@@ -2088,7 +2088,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Illusionist"],
     },
   },
@@ -2101,7 +2101,7 @@ export const traitsProfessions = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Escapist"],
     },
   },
@@ -2111,7 +2111,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Gone.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Escapist"],
     },
     grantedPowers: ["Disappearing Act"],
@@ -2122,7 +2122,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "While Vanishing Trick keeps you invisible, your doubles can still act (Which One Is Real), and that doesn't end your invisibility.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Escapist"],
     },
     grantedPowers: ["Vanishing Trick"],
@@ -2140,7 +2140,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Misdirector"],
     },
   },
@@ -2150,7 +2150,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Swap them.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Misdirector"],
     },
     grantedPowers: ["Swap"],
@@ -2169,7 +2169,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Misdirector"],
     },
   },
@@ -2179,7 +2179,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "One Minor Action commands two of your T1 or tiny spirits.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Legion"],
     },
   },
@@ -2189,7 +2189,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When you summon a T1 spirit, two of it appear (one Minor still commands one).",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Legion"],
     },
   },
@@ -2203,7 +2203,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Legion"],
     },
   },
@@ -2213,7 +2213,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your Bound Spirit gains one: wings (flies), armor (+1 Resilience), reach (10 ft), or menace (its hit makes the target save or be frightened 1 turn).",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Binder"],
     },
   },
@@ -2223,7 +2223,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Your Bound Spirit uses your Resolve, not 0, and you can see and hear through it at any distance with no action.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Binder"],
     },
   },
@@ -2233,7 +2233,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "When you cast Call the Host, it's your Bound Spirit's true form: no concentration, and it keeps your Evolve choice.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Binder"],
     },
     grantedPowers: ["Call the Host"],
@@ -2244,7 +2244,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Possession can target a willing ally within 30 ft instead of you.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Medium"],
     },
   },
@@ -2254,7 +2254,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "A creature can hold two Possession gifts at once.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Medium"],
     },
   },
@@ -2268,7 +2268,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Medium"],
     },
   },
@@ -2278,7 +2278,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Linked enemies take −1 on saves against your powers.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Dominator"],
     },
   },
@@ -2288,7 +2288,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Seize them.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Dominator"],
     },
     grantedPowers: ["Mind Lock"],
@@ -2299,7 +2299,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Their will is yours.",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Dominator"],
     },
     grantedPowers: ["Seize the Will"],
@@ -2319,7 +2319,7 @@ export const traitsProfessions = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Telekinetic"],
     },
   },
@@ -2334,7 +2334,7 @@ export const traitsProfessions = [
       cost: 2,
     },
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Telekinetic"],
     },
   },
@@ -2361,7 +2361,7 @@ export const traitsProfessions = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Telekinetic"],
     },
   },
@@ -2371,7 +2371,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Hold them together.",
     requirements: {
-      minLevel: 3,
+      powerLevel: 2,
       requiredTraits: ["Path of the Empath"],
     },
     grantedPowers: ["Mental Fortress"],
@@ -2382,7 +2382,7 @@ export const traitsProfessions = [
     kind: "trait",
     description: "Linked allies roll saves with the best Resolve among linked creatures.",
     requirements: {
-      minLevel: 6,
+      powerLevel: 4,
       requiredTraits: ["Path of the Empath"],
     },
   },
@@ -2396,7 +2396,7 @@ export const traitsProfessions = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: ["Path of the Empath"],
     },
   },

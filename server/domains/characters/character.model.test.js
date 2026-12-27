@@ -17,14 +17,14 @@ const PROFESSION = id(901);
 const BOLT = id(1);
 const WARD = id(2);
 const KNIT = id(3);
-const FIREBALL = id(4); // level 4
+const FIREBALL = id(4); // power level 3: unlocks at level 5
 const GLOW = id(5);
 const BRACE = id(11);
 const PATH = id(12);
 const PATH_TWO = id(13);
 const PATH_GRANT = id(14); // needs PATH
 const GRIT = id(15);
-const CAPSTONE = id(16); // level 10, needs PATH
+const CAPSTONE = id(16); // power level 5 (level 9), needs PATH
 const VERSATILE = id(17); // 1 extra skill rank
 const CLEAVE = id(21);
 const SPECIES = id(902);
@@ -36,7 +36,7 @@ const library = [
   { _id: WARD, name: "Ward", kind: "spell" },
   { _id: KNIT, name: "Knit Flesh", kind: "spell" },
   { _id: GLOW, name: "Glow", kind: "spell" },
-  { _id: FIREBALL, name: "Fireball", kind: "spell", requirements: { minLevel: 4 } },
+  { _id: FIREBALL, name: "Fireball", kind: "spell", requirements: { powerLevel: 3 } },
   { _id: BRACE, name: "Brace", kind: "trait" },
   { _id: PATH, name: "Path One", kind: "trait" },
   { _id: PATH_TWO, name: "Path Two", kind: "trait" },
@@ -52,7 +52,7 @@ const library = [
     name: "Capstone",
     kind: "trait",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       requiredTraits: [{ _id: PATH, name: "Path One" }],
     },
   },
@@ -111,13 +111,13 @@ describe("level, traits and lists", () => {
 
   it("refuses a power above the character's level, and allows it at that level", async () => {
     await expect(
-      character({ spells: [FIREBALL], progression: { level: 3 } }).validate(),
+      character({ spells: [FIREBALL], progression: { level: 4 } }).validate(),
     ).rejects.toMatchObject({
-      message: "Fireball requires level 4",
+      message: "Fireball requires level 5",
       status: 400,
     });
     await expect(
-      character({ spells: [FIREBALL], progression: { level: 4 } }).validate(),
+      character({ spells: [FIREBALL], progression: { level: 5 } }).validate(),
     ).resolves.not.toThrow();
   });
 
@@ -188,7 +188,7 @@ describe("slots", () => {
     levelRewards = [
       { level: 1, grants: [{ type: "professionChoice", options: [WARD, KNIT] }] },
     ];
-    const progression = { level: 4, claimedLevel: 1 };
+    const progression = { level: 5, claimedLevel: 1 };
     await expect(
       character({ spells: [BOLT, GLOW, FIREBALL, WARD], progression }).validate(),
     ).resolves.not.toThrow();
@@ -220,7 +220,7 @@ describe("slots", () => {
         traits: [PATH, CAPSTONE],
         progression: { level: 1, claimedLevel: 10 },
       }).validate(),
-    ).rejects.toMatchObject({ message: "Capstone requires level 10" });
+    ).rejects.toMatchObject({ message: "Capstone requires level 9" });
   });
 
   it("lets an automatic grant skip the level and trait checks", async () => {
@@ -377,7 +377,7 @@ describe("a stored character that breaks a rule", () => {
     const changed = form();
     changed.powers.spells.push(BOLT);
     await expect(updateCharacter(id(500), changed, USER)).rejects.toMatchObject({
-      message: "Fireball requires level 4",
+      message: "Fireball requires level 5",
       status: 400,
     });
 

@@ -54,11 +54,16 @@ beforeAll(async () => {
       .send({ email: `${name}@example.com`, password: "a-good-password" });
   }
 
-  const trait = { kind: "trait", description: "A trait." };
+  const trait = {
+    kind: "trait",
+    description: "A trait.",
+    requirements: { powerLevel: 1 },
+  };
   const spell = {
     kind: "spell",
     school: "manifestation",
     description: "A spell.",
+    requirements: { powerLevel: 1 },
   };
   for (const power of [
     { ...trait, name: "Oath" },
@@ -66,14 +71,14 @@ beforeAll(async () => {
     { ...trait, name: "Swift" },
     { ...trait, name: "Calm" },
     { ...spell, name: "Spark" },
-    { ...spell, name: "Meteor", requirements: { minLevel: 5 } },
+    { ...spell, name: "Meteor", requirements: { powerLevel: 3 } },
   ]) {
     ids[power.name] = String((await Power.create(power))._id);
   }
   const smite = await Power.create({
     ...spell,
     name: "Smite",
-    requirements: { requiredTraits: [ids.Oath] },
+    requirements: { powerLevel: 1, requiredTraits: [ids.Oath] },
   });
   ids.Smite = String(smite._id);
   // Level 1 grants Tough, and a choice between Swift and Calm
@@ -305,7 +310,7 @@ describe("the power rules, with saved powers and classes", () => {
     const url = `/api/characters/${created.body._id}`;
     await Power.updateOne(
       { _id: ids.Spark },
-      { $set: { "requirements.minLevel": 3 } },
+      { $set: { "requirements.powerLevel": 2 } },
     );
 
     // The form sends everything back, the powers unchanged
@@ -324,7 +329,7 @@ describe("the power rules, with saved powers and classes", () => {
 
     await Power.updateOne(
       { _id: ids.Spark },
-      { $set: { "requirements.minLevel": 1 } },
+      { $set: { "requirements.powerLevel": 1 } },
     );
   });
 });

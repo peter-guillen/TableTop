@@ -34,7 +34,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-02
@@ -51,7 +51,7 @@ export const spellsManipulation = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-03
@@ -69,7 +69,7 @@ export const spellsManipulation = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-04
@@ -98,7 +98,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-05
@@ -117,7 +117,7 @@ export const spellsManipulation = [
     },
     recharge: "short_rest",
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-06
@@ -137,7 +137,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-07
@@ -155,7 +155,7 @@ export const spellsManipulation = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-08
@@ -175,7 +175,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-09
@@ -197,7 +197,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-10
@@ -217,7 +217,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-11
@@ -237,7 +237,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-12
@@ -273,7 +273,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-13
@@ -292,7 +292,7 @@ export const spellsManipulation = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-14
@@ -310,7 +310,7 @@ export const spellsManipulation = [
       cost: 8,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-15
@@ -339,7 +339,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-16
@@ -368,7 +368,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-17
@@ -387,7 +387,7 @@ export const spellsManipulation = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-18
@@ -416,7 +416,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-19
@@ -447,7 +447,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-20
@@ -465,7 +465,7 @@ export const spellsManipulation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // CON-05
@@ -493,7 +493,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // WAR-01
@@ -511,7 +511,7 @@ export const spellsManipulation = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // WAR-02
@@ -532,7 +532,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // WAR-06
@@ -552,7 +552,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // WAR-08
@@ -572,7 +572,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // WAR-09
@@ -595,7 +595,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // WAR-10
@@ -618,7 +618,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // WAR-11
@@ -640,7 +640,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-21
@@ -657,7 +657,7 @@ export const spellsManipulation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-22
@@ -684,7 +684,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-23
@@ -704,7 +704,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-24
@@ -724,7 +724,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-25
@@ -744,7 +744,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-26
@@ -765,7 +765,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-27
@@ -783,7 +783,7 @@ export const spellsManipulation = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-28
@@ -812,7 +812,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-29
@@ -840,7 +840,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-30
@@ -864,7 +864,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-31
@@ -893,7 +893,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-32
@@ -912,7 +912,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-33
@@ -943,7 +943,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-34
@@ -960,7 +960,7 @@ export const spellsManipulation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-35
@@ -981,7 +981,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-36
@@ -1000,7 +1000,7 @@ export const spellsManipulation = [
       cost: 3,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-37
@@ -1029,7 +1029,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-38
@@ -1048,7 +1048,7 @@ export const spellsManipulation = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-39
@@ -1070,7 +1070,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-40
@@ -1099,7 +1099,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-41
@@ -1118,7 +1118,7 @@ export const spellsManipulation = [
     },
     recharge: "short_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-42
@@ -1156,7 +1156,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-43
@@ -1177,7 +1177,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-44
@@ -1194,7 +1194,7 @@ export const spellsManipulation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-45
@@ -1214,7 +1214,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-46
@@ -1234,7 +1234,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-47
@@ -1263,7 +1263,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-48
@@ -1283,7 +1283,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-49
@@ -1300,7 +1300,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-50
@@ -1320,7 +1320,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-51
@@ -1340,7 +1340,7 @@ export const spellsManipulation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-52
@@ -1361,7 +1361,7 @@ export const spellsManipulation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-53
@@ -1381,7 +1381,7 @@ export const spellsManipulation = [
     },
     recharge: "daily",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-54
@@ -1401,7 +1401,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-55
@@ -1420,7 +1420,7 @@ export const spellsManipulation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-56
@@ -1442,7 +1442,7 @@ export const spellsManipulation = [
     },
     recharge: "daily",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-57
@@ -1460,7 +1460,7 @@ export const spellsManipulation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-58
@@ -1479,7 +1479,7 @@ export const spellsManipulation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-59
@@ -1500,7 +1500,7 @@ export const spellsManipulation = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // MNP-60
@@ -1517,7 +1517,7 @@ export const spellsManipulation = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // MNP-61
@@ -1535,7 +1535,7 @@ export const spellsManipulation = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-62
@@ -1553,7 +1553,7 @@ export const spellsManipulation = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-63
@@ -1580,7 +1580,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // MNP-64
@@ -1611,7 +1611,7 @@ export const spellsManipulation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // MNP-65
@@ -1630,7 +1630,7 @@ export const spellsManipulation = [
     },
     recharge: "short_rest",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
 ];

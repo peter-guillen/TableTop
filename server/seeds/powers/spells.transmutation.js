@@ -34,7 +34,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-02
@@ -61,7 +61,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-03
@@ -80,7 +80,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-04
@@ -97,7 +97,7 @@ export const spellsTransmutation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-05
@@ -126,7 +126,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-06
@@ -146,7 +146,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-07
@@ -174,7 +174,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-08
@@ -210,7 +210,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-09
@@ -230,7 +230,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-10
@@ -260,7 +260,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-11
@@ -295,7 +295,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-12
@@ -318,7 +318,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-13
@@ -338,7 +338,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-14
@@ -359,7 +359,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-15
@@ -379,7 +379,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-16
@@ -399,7 +399,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-17
@@ -431,7 +431,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRA-18
@@ -460,7 +460,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRA-19
@@ -492,7 +492,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRA-20
@@ -528,7 +528,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // TRA-21
@@ -556,7 +556,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // TRA-22
@@ -586,7 +586,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // WAR-12
@@ -606,7 +606,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // TRA-23
@@ -623,7 +623,7 @@ export const spellsTransmutation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-24
@@ -650,7 +650,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-25
@@ -670,7 +670,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-26
@@ -692,7 +692,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-27
@@ -720,7 +720,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-28
@@ -739,7 +739,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-29
@@ -759,7 +759,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-30
@@ -788,7 +788,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-31
@@ -817,7 +817,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRA-32
@@ -837,7 +837,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRA-33
@@ -856,7 +856,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // TRA-34
@@ -885,7 +885,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // TRA-35
@@ -902,7 +902,7 @@ export const spellsTransmutation = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-36
@@ -919,7 +919,7 @@ export const spellsTransmutation = [
       action: "major_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-37
@@ -939,7 +939,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-38
@@ -959,7 +959,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-39
@@ -978,7 +978,7 @@ export const spellsTransmutation = [
       cost: 3,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-40
@@ -1001,7 +1001,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-41
@@ -1020,7 +1020,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // TRA-42
@@ -1041,7 +1041,7 @@ export const spellsTransmutation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-43
@@ -1061,7 +1061,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-44
@@ -1091,7 +1091,7 @@ export const spellsTransmutation = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-45
@@ -1111,7 +1111,7 @@ export const spellsTransmutation = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-46
@@ -1132,7 +1132,7 @@ export const spellsTransmutation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // TRA-47
@@ -1160,7 +1160,7 @@ export const spellsTransmutation = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRA-48
@@ -1184,7 +1184,7 @@ export const spellsTransmutation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // TRA-49
@@ -1202,7 +1202,7 @@ export const spellsTransmutation = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
 ];
