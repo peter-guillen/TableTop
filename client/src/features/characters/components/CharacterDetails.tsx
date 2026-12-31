@@ -258,9 +258,13 @@ export const CharacterDetails = () => {
   });
   claimedGrants.forEach((g) => {
     if (g.type !== "professionChoice") return;
-    const chosen = g.options?.find(
-      (powerId) => owned.includes(powerId) && !freeIds.has(powerId),
-    );
+    const [chosen] = (g.options ?? [])
+      .filter((powerId) => owned.includes(powerId) && !freeIds.has(powerId))
+      .sort(
+        (a, b) =>
+          (powers.find((p) => p._id === b)?.requirements?.powerLevel ?? 1) -
+          (powers.find((p) => p._id === a)?.requirements?.powerLevel ?? 1),
+      );
     if (chosen) freeIds.add(chosen);
   });
 
@@ -560,10 +564,16 @@ export const CharacterDetails = () => {
                           </Link>
                           {/* Equipping the weapon isn't enough below the
                               technique's level */}
-                          {(technique.requirements?.minLevel ?? 1) >
-                          progression.level ? (
+                          {constants.POWER_LEVEL_UNLOCKS[
+                            technique.requirements?.powerLevel ?? 1
+                          ] > progression.level ? (
                             <span className="text-stone-400 dark:text-stone-500">
-                              Lv {technique.requirements?.minLevel}
+                              Lv{" "}
+                              {
+                                constants.POWER_LEVEL_UNLOCKS[
+                                  technique.requirements?.powerLevel ?? 1
+                                ]
+                              }
                             </span>
                           ) : (
                             renderUse(technique)

@@ -34,7 +34,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-02
@@ -68,7 +68,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-03
@@ -85,7 +85,7 @@ export const spellsNoetics = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-04
@@ -102,7 +102,7 @@ export const spellsNoetics = [
       action: "major_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-05
@@ -131,7 +131,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-06
@@ -160,7 +160,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-07
@@ -188,7 +188,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-08
@@ -216,7 +216,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-09
@@ -235,7 +235,7 @@ export const spellsNoetics = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-10
@@ -264,7 +264,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-11
@@ -293,7 +293,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-12
@@ -323,7 +323,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-13
@@ -360,7 +360,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-14
@@ -386,7 +386,7 @@ export const spellsNoetics = [
       cost: 6,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-15
@@ -406,7 +406,7 @@ export const spellsNoetics = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-16
@@ -423,7 +423,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-17
@@ -461,7 +461,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-18
@@ -490,7 +490,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-19
@@ -516,7 +516,7 @@ export const spellsNoetics = [
       cost: 9,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-20
@@ -545,7 +545,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-21
@@ -566,7 +566,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // NOE-22
@@ -597,7 +597,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // NOE-23
@@ -635,7 +635,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // CON-01
@@ -652,7 +652,7 @@ export const spellsNoetics = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // WAR-04
@@ -674,7 +674,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // WAR-07
@@ -697,7 +697,7 @@ export const spellsNoetics = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-24
@@ -714,7 +714,7 @@ export const spellsNoetics = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-25
@@ -741,7 +741,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-26
@@ -761,7 +761,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-27
@@ -790,7 +790,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-28
@@ -813,7 +813,7 @@ export const spellsNoetics = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-29
@@ -833,7 +833,7 @@ export const spellsNoetics = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-30
@@ -864,7 +864,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-31
@@ -888,7 +888,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-32
@@ -909,7 +909,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-33
@@ -946,7 +946,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-34
@@ -973,7 +973,7 @@ export const spellsNoetics = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-35
@@ -993,7 +993,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-36
@@ -1031,7 +1031,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // NOE-37
@@ -1055,7 +1055,7 @@ export const spellsNoetics = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // NOE-38
@@ -1072,7 +1072,7 @@ export const spellsNoetics = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-39
@@ -1090,7 +1090,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-40
@@ -1111,7 +1111,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-41
@@ -1131,7 +1131,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-42
@@ -1149,7 +1149,7 @@ export const spellsNoetics = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-43
@@ -1186,7 +1186,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-44
@@ -1217,7 +1217,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-45
@@ -1251,7 +1251,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-46
@@ -1270,7 +1270,7 @@ export const spellsNoetics = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-47
@@ -1306,7 +1306,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-48
@@ -1343,7 +1343,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-49
@@ -1382,7 +1382,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // NOE-50
@@ -1411,7 +1411,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // NOE-51
@@ -1428,7 +1428,7 @@ export const spellsNoetics = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-52
@@ -1445,7 +1445,7 @@ export const spellsNoetics = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-53
@@ -1465,7 +1465,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-54
@@ -1485,7 +1485,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-55
@@ -1505,7 +1505,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-56
@@ -1526,7 +1526,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-57
@@ -1546,7 +1546,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-58
@@ -1566,7 +1566,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-59
@@ -1586,7 +1586,7 @@ export const spellsNoetics = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-60
@@ -1604,7 +1604,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-61
@@ -1625,7 +1625,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-62
@@ -1647,7 +1647,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-63
@@ -1667,7 +1667,7 @@ export const spellsNoetics = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-64
@@ -1691,7 +1691,7 @@ export const spellsNoetics = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-65
@@ -1713,7 +1713,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-66
@@ -1732,7 +1732,7 @@ export const spellsNoetics = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // NOE-67
@@ -1749,7 +1749,7 @@ export const spellsNoetics = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-68
@@ -1771,7 +1771,7 @@ export const spellsNoetics = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-69
@@ -1800,7 +1800,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-70
@@ -1820,7 +1820,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-71
@@ -1842,7 +1842,7 @@ export const spellsNoetics = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-72
@@ -1860,7 +1860,7 @@ export const spellsNoetics = [
       cost: 3,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-73
@@ -1891,7 +1891,7 @@ export const spellsNoetics = [
     recharge: "short_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-74
@@ -1909,7 +1909,7 @@ export const spellsNoetics = [
       cost: 2,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-75
@@ -1930,7 +1930,7 @@ export const spellsNoetics = [
     recharge: "short_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-76
@@ -1957,7 +1957,7 @@ export const spellsNoetics = [
     },
     recharge: "short_rest",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-77
@@ -1984,7 +1984,7 @@ export const spellsNoetics = [
     },
     recharge: "short_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // NOE-78
@@ -2005,7 +2005,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // NOE-79
@@ -2032,7 +2032,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-80
@@ -2060,7 +2060,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // NOE-81
@@ -2089,7 +2089,7 @@ export const spellsNoetics = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
 ];

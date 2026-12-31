@@ -74,6 +74,19 @@ export const SPELL_SCHOOLS = {
   VITALISM: "vitalism",
 };
 
+// What a trait is about. Only a label for browsing: it has no effect in play,
+// and a trait that fits none of these has no discipline
+// (docs/design/POWER_CATALOG.md section 4)
+export const TRAIT_DISCIPLINES = {
+  PROTECTION: "protection",
+  FORTITUDE: "fortitude",
+  FURY: "fury",
+  PRECISION: "precision",
+  CUNNING: "cunning",
+  SPELLCRAFT: "spellcraft",
+  BINDING: "binding",
+};
+
 export const STATS = {
   MIGHT: "might",
   ACCURACY: "accuracy",
@@ -196,6 +209,10 @@ export const ARMOR = [
 ];
 
 export const MAX_LEVEL = 10;
+
+// A power's level (1-5) and the character level that unlocks it. Powers
+// unlock on odd levels: power level 3 needs character level 5
+export const POWER_LEVEL_UNLOCKS = { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 };
 
 // Each character group starts with this many power slots; levelRewards[].slotIncreases add to it
 export const BASE_POWER_SLOTS = 3;

@@ -2,7 +2,12 @@
 // server/shared/constants/constants.js and the sub-documents several models
 // repeat. Types used by only one domain live in that domain's <x>Types.ts.
 import type { Rarity, Quality, Materials } from "../../features/items/itemTypes";
-import type { OffensiveStat, SpellSchool } from "../../features/powers/powerTypes";
+import type {
+  EffectType,
+  OffensiveStat,
+  SpellSchool,
+  TraitDiscipline,
+} from "../../features/powers/powerTypes";
 import type { Armor } from "../../features/professions/professionTypes";
 
 export type DamageType =
@@ -150,7 +155,9 @@ export interface Constants {
   >;
 
   DAMAGE_TYPES: DamageType[];
+  EFFECT_TYPES: EffectType[];
   SPELL_SCHOOLS: SpellSchool[];
+  TRAIT_DISCIPLINES: TraitDiscipline[];
   SKILLS: Record<string, Skills>;
 
   RARITY: Rarity[];
@@ -161,6 +168,8 @@ export interface Constants {
   ARMOR: Armor[];
 
   MAX_LEVEL: number;
+  // Power level (1-5) → the character level that unlocks it
+  POWER_LEVEL_UNLOCKS: Record<number, number>;
   LEVEL_ONE_STAT_CAP: number;
   SKILL_RANK_BONUS: number;
   // One entry per level, starting at level 1

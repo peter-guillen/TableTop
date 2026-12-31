@@ -31,7 +31,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["bladed"],
     },
   },
@@ -57,7 +57,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["blunt", "hafted"],
     },
   },
@@ -83,7 +83,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["polearm", "finesse"],
     },
   },
@@ -110,7 +110,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["ranged"],
     },
   },
@@ -137,7 +137,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["thrown"],
     },
   },
@@ -163,7 +163,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["chained", "reach"],
     },
   },
@@ -188,7 +188,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["light"],
     },
   },
@@ -213,7 +213,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["heavy"],
     },
   },
@@ -245,7 +245,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["chained", "polearm", "reach"],
     },
   },
@@ -262,7 +262,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["blunt", "heavy", "polearm"],
     },
   },
@@ -295,7 +295,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["bladed", "hafted"],
     },
   },
@@ -321,7 +321,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["shield"],
     },
   },
@@ -338,7 +338,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["finesse", "light"],
     },
   },
@@ -365,7 +365,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["heavy", "blunt", "bladed", "hafted"],
     },
   },
@@ -392,7 +392,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["ranged", "thrown"],
     },
   },
@@ -419,7 +419,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["finesse"],
     },
   },
@@ -446,7 +446,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["heavy", "bladed"],
     },
   },
@@ -473,7 +473,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["finesse", "polearm"],
     },
   },
@@ -508,7 +508,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["bladed", "finesse", "light"],
     },
   },
@@ -535,7 +535,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["heavy", "hafted", "blunt"],
     },
   },
@@ -570,7 +570,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["ranged", "thrown"],
     },
   },
@@ -597,7 +597,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["finesse", "chained"],
     },
   },
@@ -624,7 +624,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["chained", "reach"],
     },
   },
@@ -651,7 +651,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["hafted", "heavy"],
     },
   },
@@ -678,7 +678,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["finesse", "bladed"],
     },
   },
@@ -705,7 +705,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["polearm", "reach"],
     },
   },
@@ -732,7 +732,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["heavy", "blunt", "bladed"],
     },
   },
@@ -759,7 +759,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["ranged"],
     },
   },
@@ -786,7 +786,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["bladed", "blunt", "hafted", "polearm"],
     },
   },
@@ -814,7 +814,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["bladed"],
     },
   },
@@ -842,7 +842,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["heavy", "blunt"],
     },
   },
@@ -869,7 +869,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["heavy", "bladed", "polearm"],
     },
   },
@@ -898,7 +898,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["ranged"],
     },
   },
@@ -927,7 +927,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["ranged", "thrown"],
     },
   },
@@ -962,7 +962,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["blunt", "hafted"],
     },
   },
@@ -997,7 +997,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["polearm", "bladed"],
     },
   },
@@ -1025,7 +1025,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["thrown"],
     },
   },
@@ -1052,7 +1052,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["light", "finesse"],
     },
   },
@@ -1084,7 +1084,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["reach", "polearm", "chained"],
     },
   },
@@ -1111,7 +1111,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["finesse", "light"],
     },
   },
@@ -1146,7 +1146,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["blunt"],
     },
   },
@@ -1175,7 +1175,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["bladed"],
     },
   },
@@ -1207,7 +1207,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["heavy", "polearm"],
     },
   },
@@ -1234,7 +1234,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
       properties: ["bladed", "blunt", "hafted", "polearm"],
     },
   },
@@ -1260,7 +1260,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["heavy", "bladed"],
     },
   },
@@ -1292,7 +1292,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["heavy", "blunt"],
     },
   },
@@ -1318,7 +1318,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["light", "finesse"],
     },
   },
@@ -1346,7 +1346,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["ranged"],
     },
   },
@@ -1373,7 +1373,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["polearm", "reach", "bladed"],
     },
   },
@@ -1399,7 +1399,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["ranged", "finesse"],
     },
   },
@@ -1432,7 +1432,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["chained"],
     },
   },
@@ -1458,7 +1458,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["heavy"],
     },
   },
@@ -1484,7 +1484,7 @@ export const techniques = [
     recharge: "short_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
       properties: ["bladed", "blunt", "hafted", "polearm"],
     },
   },
@@ -1510,7 +1510,7 @@ export const techniques = [
     recharge: "long_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       properties: ["heavy", "hafted", "blunt"],
     },
   },
@@ -1536,7 +1536,7 @@ export const techniques = [
     recharge: "long_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       properties: ["light", "finesse", "bladed"],
     },
   },
@@ -1564,7 +1564,7 @@ export const techniques = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       properties: ["ranged", "thrown"],
     },
   },
@@ -1597,7 +1597,7 @@ export const techniques = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       properties: ["chained", "reach"],
     },
   },
@@ -1623,7 +1623,7 @@ export const techniques = [
     recharge: "long_rest",
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       properties: ["polearm", "reach"],
     },
   },
@@ -1650,7 +1650,7 @@ export const techniques = [
     recharge: "long_rest",
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
       properties: ["heavy", "bladed"],
     },
   },
@@ -1683,7 +1683,7 @@ export const techniques = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["shield"],
       requiredTraits: ["Shield Training"],
     },
@@ -1711,7 +1711,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["heavy"],
       requiredTraits: ["Path of the Armsmaster"],
     },
@@ -1739,7 +1739,7 @@ export const techniques = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
       properties: ["blunt"],
       requiredTraits: ["Second Combination"],
     },

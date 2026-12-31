@@ -248,19 +248,61 @@ export function ProfessionDetails() {
                         >
                           {GRANT_LABELS[grant.type] || grant.type}
                         </span>
-                        {grant.type === "auto" && grant.trait && (
-                          <span className="text-stone-700 dark:text-stone-200 text-sm">
-                            {powerById[grant.trait]?.name || grant.trait}
-                          </span>
-                        )}
-                        {grant.type === "professionChoice" &&
-                          (grant.options?.length ?? 0) > 0 && (
-                            <span className="text-stone-700 dark:text-stone-200 text-sm">
-                              {(grant.options ?? [])
-                                .map((o) => powerById[o]?.name || o)
-                                .join(" / ")}
+                        {/* Each granted power links to its page and shows
+                            a summary on hover or keyboard focus. An auto
+                            grant has one power, a choice has 2+ */}
+                        {(grant.type === "auto"
+                          ? grant.trait
+                            ? [grant.trait]
+                            : []
+                          : grant.type === "professionChoice"
+                            ? (grant.options ?? [])
+                            : []
+                        ).map((powerId, pi) => {
+                          const power = powerById[powerId];
+                          return (
+                            <span
+                              key={powerId}
+                              className="flex items-center gap-2"
+                            >
+                              {pi > 0 && (
+                                <span className="text-stone-400 dark:text-stone-500 text-sm">
+                                  /
+                                </span>
+                              )}
+                              <span className="relative group">
+                                <Link
+                                  to={`/powers/${powerId}`}
+                                  aria-describedby={
+                                    power ? `power-tip-${reward.level}-${gi}-${pi}` : undefined
+                                  }
+                                  className="text-stone-700 dark:text-stone-200 text-sm underline decoration-dotted underline-offset-4 hover:text-emerald-700 dark:hover:text-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+                                >
+                                  {power?.name || powerId}
+                                </Link>
+                                {power && (
+                                  <span
+                                    id={`power-tip-${reward.level}-${gi}-${pi}`}
+                                    role="tooltip"
+                                    className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute left-0 top-full mt-2 z-20 w-64 rounded-lg border border-stone-200 dark:border-emerald-500/30 bg-white dark:bg-stone-900 shadow-lg p-3 text-left pointer-events-none"
+                                  >
+                                    <span className="block text-sm font-semibold text-stone-800 dark:text-white">
+                                      {power.name}
+                                    </span>
+                                    <span className="block text-xs capitalize text-stone-500 dark:text-stone-400 mb-1">
+                                      {power.kind}
+                                      {power.activation?.action &&
+                                        ` · ${power.activation.action.replace(/_/g, " ")}`}
+                                    </span>
+                                    <span className="block text-sm text-stone-600 dark:text-stone-300">
+                                      {power.description || "No description."}
+                                    </span>
+                                  </span>
+                                )}
+                              </span>
                             </span>
-                          )}
+                          );
+                        })}
                         {grant.type === "playerChoice" && (
                           <span className="text-stone-400 dark:text-stone-500 text-sm italic">
                             Free pick, any trait

@@ -1,4 +1,9 @@
-import { SpellSchool, PowerKind, OffensiveStat } from "../powerTypes";
+import {
+  SpellSchool,
+  TraitDiscipline,
+  PowerKind,
+  OffensiveStat,
+} from "../powerTypes";
 import { LuBookOpen } from "react-icons/lu";
 import {
   formHeading,
@@ -10,9 +15,11 @@ interface PowerBasicInfoProps {
   name: string;
   kind: PowerKind;
   school: SpellSchool | "";
+  discipline: TraitDiscipline | "";
   offensiveStat: OffensiveStat;
   offensiveStatOptions: OffensiveStat[];
   schoolOptions: SpellSchool[];
+  disciplineOptions: TraitDiscipline[];
 
   onInputChange: (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -23,9 +30,11 @@ export const PowerBasicInfoSection = ({
   name,
   kind,
   school,
+  discipline,
   offensiveStat,
   offensiveStatOptions,
   schoolOptions,
+  disciplineOptions,
   onInputChange,
 }: PowerBasicInfoProps) => {
   return (
@@ -87,6 +96,29 @@ export const PowerBasicInfoSection = ({
                 Select School
               </option>
               {schoolOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* Only traits have a discipline, and it's optional */}
+        {kind === "trait" && (
+          <div>
+            <label htmlFor="power-discipline" className={`${formLabel} mb-2`}>
+              Discipline
+            </label>
+            <select
+              id="power-discipline"
+              name="discipline"
+              onChange={onInputChange}
+              value={discipline}
+              className={`${formInput} capitalize`}
+            >
+              <option value="">None</option>
+              {disciplineOptions.map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>

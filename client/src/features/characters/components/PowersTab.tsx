@@ -6,7 +6,11 @@ import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
 import { useGetAllBackgroundsQuery } from "../../backgrounds/api/backgroundApi";
 import type { CharacterSectionProps, Powers } from "../charactersTypes";
 
-export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
+export const PowersTab = ({
+  formData,
+  patchForm,
+  constants,
+}: CharacterSectionProps) => {
   const { data: powers = [], isLoading, isError } = useGetAllPowersQuery();
   const { data: professions = [] } = useGetAllProfessionsQuery();
   const { data: species = [] } = useGetAllSpeciesQuery();
@@ -34,7 +38,8 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
   const originIds = [...speciesTraits, ...backgroundTraits];
 
   // What the class granted at claimed levels uses no slot: automatic grants,
-  // plus one option per class choice. Same rule as character.model.js.
+  // plus one option per class choice (the highest power level, if several are
+  // owned). Same rule as character.model.js.
   const profession =
     formData.mode === "classed"
       ? professions.find((p) => p._id === formData.archetype.profession)
@@ -46,13 +51,18 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
     g.type === "auto" && g.trait ? [g.trait] : [],
   );
   const freeIds = new Set([...autoIds, ...originIds]);
-  // Options of a class choice whose free pick was deselected: taking one back is free
+  // Options of a class choice whose free pick was deselected: taking one back
+  // is free, and skips the level check
   const openChoiceIds: string[] = [];
   claimedGrants.forEach((g) => {
     if (g.type !== "professionChoice") return;
-    const chosen = g.options?.find(
-      (id) => owned.includes(id) && !freeIds.has(id),
-    );
+    const [chosen] = (g.options ?? [])
+      .filter((id) => owned.includes(id) && !freeIds.has(id))
+      .sort(
+        (a, b) =>
+          (powers.find((p) => p._id === b)?.requirements?.powerLevel ?? 1) -
+          (powers.find((p) => p._id === a)?.requirements?.powerLevel ?? 1),
+      );
     if (chosen) freeIds.add(chosen);
     else openChoiceIds.push(...(g.options ?? []));
   });
@@ -109,10 +119,18 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                     : null;
                 const picked = selected.includes(id);
                 const sel = picked || originLabel !== null;
-                const minLevel = power.requirements?.minLevel ?? 1;
+                // The character level that unlocks the power's level
+                const unlockLevel =
+                  constants.POWER_LEVEL_UNLOCKS[
+                    power.requirements?.powerLevel ?? 1
+                  ];
                 // Automatic grants skip the level and trait checks, as on the server
                 const isAuto = autoIds.includes(id);
-                const tooLow = minLevel > level && !sel && !isAuto;
+                const tooLow =
+                  unlockLevel > level &&
+                  !sel &&
+                  !isAuto &&
+                  !openChoiceIds.includes(id);
                 const missingTraits = powers.filter(
                   (p) =>
                     p._id &&
@@ -168,6 +186,11 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                             {power.school}
                           </span>
                         )}
+                        {power.discipline && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 border-stone-200 dark:border-stone-700">
+                            {power.discipline}
+                          </span>
+                        )}
                         {originLabel && (
                           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40">
                             {originLabel}
@@ -175,7 +198,7 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                         )}
                         {locked && (
                           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 border-stone-200 dark:border-stone-700">
-                            {tooLow ? `Lv ${minLevel}` : "Needs trait"}
+                            {tooLow ? `Lv ${unlockLevel}` : "Needs trait"}
                           </span>
                         )}
                         {power.kind !== "trait" && power.activation?.cost > 0 && (
@@ -222,7 +245,7 @@ export const PowersTab = ({ formData, patchForm }: CharacterSectionProps) => {
                               : sel
                                 ? "Deselect"
                                 : tooLow
-                                  ? `Requires level ${minLevel}`
+                                  ? `Requires level ${unlockLevel}`
                                   : missingTraits.length > 0
                                     ? `Requires ${missingTraits.map((p) => p.name).join(" and ")}`
                                     : maxed

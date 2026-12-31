@@ -16,7 +16,9 @@ interface PowerOption {
 
 interface PowerRequirementsSectionProps {
   kind: PowerKind;
-  minLevel: number;
+  // Undefined for a record saved before power levels existed
+  powerLevel: number | undefined;
+  powerLevelUnlocks: Record<number, number> | undefined;
   requiredTraits: string[];
   weaponTags: string[];
   weaponTagOptions: string[];
@@ -34,7 +36,8 @@ interface PowerRequirementsSectionProps {
 
 export const PowerRequirementsSection = ({
   kind,
-  minLevel,
+  powerLevel,
+  powerLevelUnlocks,
   requiredTraits,
   weaponTags,
   weaponTagOptions,
@@ -57,19 +60,34 @@ export const PowerRequirementsSection = ({
 
       <div className="space-y-6">
         <div>
-          <label className={`${formLabel} mb-2`}>
-            Minimum Level
+          <label htmlFor="power-level" className={`${formLabel} mb-2`}>
+            Power level
           </label>
-          <input
-            type="number"
-            placeholder="0"
-            value={minLevel || 0}
-            min="0"
+          <select
+            id="power-level"
+            value={powerLevel ?? ""}
             onChange={(e) =>
-              onRequirementsChange("minLevel", Number(e.target.value))
+              onRequirementsChange("powerLevel", Number(e.target.value))
             }
-            className="w-full md:w-1/3 px-4 py-3 bg-white dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-lg text-stone-900 dark:text-white placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:focus:ring-emerald-400 focus:border-transparent transition-all"
-          />
+            className="w-full md:w-1/3 px-4 py-3 bg-white dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-lg text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600 dark:focus:ring-emerald-400 focus:border-transparent transition-all"
+          >
+            {/* Only a record saved before power levels has none */}
+            {powerLevel == null && (
+              <option value="" disabled>
+                Select power level
+              </option>
+            )}
+            {Object.keys(powerLevelUnlocks ?? {}).map((level) => (
+              <option key={level} value={level}>
+                {level}
+              </option>
+            ))}
+          </select>
+          {powerLevel != null && powerLevelUnlocks?.[powerLevel] != null && (
+            <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+              Unlocks at character level {powerLevelUnlocks[powerLevel]}
+            </p>
+          )}
         </div>
 
         {/* Required Traits — any kind can require a trait as a prerequisite */}

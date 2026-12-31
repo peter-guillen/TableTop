@@ -2,6 +2,7 @@ import mongoose, { Schema } from "mongoose";
 import {
   SKILLS,
   MAX_LEVEL,
+  POWER_LEVEL_UNLOCKS,
   BASE_POWER_SLOTS,
   SKILL_RANK_CAPS,
   CLASSLESS_SKILL_RANKS,
@@ -157,7 +158,8 @@ characterSchema.pre("validate", function () {
 // Game rules for a character's powers and skills (ROADMAP item 21). They live here, not in
 // the service, so create and update share one copy:
 // - each power is in the list for its kind (spells / traits)
-// - the character's level reaches the power's minLevel
+// - the character's level reaches the one that unlocks the power's level
+//   (POWER_LEVEL_UNLOCKS)
 // - the character has every trait in the power's requiredTraits
 // - the powers in a list fit its powerSlots
 // - the skill ranks spent fit the ones available, and no skill is over the cap
@@ -217,6 +219,7 @@ characterSchema.pre("validate", async function () {
   const powersById = new Map(powers.map((p) => [String(p._id), p]));
 
   const autoIds = new Set();
+  const choiceIds = new Set();
   // A trait picked before its species or background granted it is free as well
   const freeIds = new Set(originIds);
   let classSkills = [];
@@ -238,13 +241,23 @@ characterSchema.pre("validate", async function () {
         freeIds.add(String(grant.trait));
       }
     }
-    // A class choice makes one of its options free, not all of them
+    // A class choice makes one of its options free, not all of them. With
+    // several owned it's the one with the highest power level, since that one
+    // may only be allowed because the class offered it
     for (const grant of grants) {
       if (grant.type !== "professionChoice") continue;
-      const chosen = (grant.options ?? [])
+      const [chosen] = (grant.options ?? [])
         .map(String)
-        .find((id) => ownedIds.includes(id) && !freeIds.has(id));
-      if (chosen) freeIds.add(chosen);
+        .filter((id) => ownedIds.includes(id) && !freeIds.has(id))
+        .sort(
+          (a, b) =>
+            (powersById.get(b)?.requirements?.powerLevel ?? 1) -
+            (powersById.get(a)?.requirements?.powerLevel ?? 1),
+        );
+      if (chosen) {
+        freeIds.add(chosen);
+        choiceIds.add(chosen);
+      }
     }
   }
 
@@ -267,10 +280,13 @@ characterSchema.pre("validate", async function () {
       if (!freeIds.has(id)) used += 1;
       if (autoIds.has(id)) continue;
 
-      const minLevel = power.requirements?.minLevel ?? 1;
-      if (minLevel > level) {
+      const unlockLevel =
+        POWER_LEVEL_UNLOCKS[power.requirements?.powerLevel ?? 1];
+      // The class can offer a choice before the level that unlocks it. Its
+      // required traits still apply
+      if (unlockLevel > level && !choiceIds.has(id)) {
         throw Object.assign(
-          new Error(`${power.name} requires level ${minLevel}`),
+          new Error(`${power.name} requires level ${unlockLevel}`),
           { status: 400 },
         );
       }

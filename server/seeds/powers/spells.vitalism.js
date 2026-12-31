@@ -34,7 +34,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-02
@@ -61,7 +61,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-03
@@ -88,7 +88,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-04
@@ -105,7 +105,7 @@ export const spellsVitalism = [
       action: "major_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-05
@@ -132,7 +132,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-06
@@ -158,7 +158,7 @@ export const spellsVitalism = [
       cost: 4,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-07
@@ -177,7 +177,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-08
@@ -207,7 +207,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-09
@@ -243,7 +243,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-10
@@ -261,7 +261,7 @@ export const spellsVitalism = [
       cost: 4,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-11
@@ -290,7 +290,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-12
@@ -321,7 +321,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-13
@@ -348,7 +348,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-14
@@ -369,7 +369,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-15
@@ -389,7 +389,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-16
@@ -427,7 +427,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-17
@@ -455,7 +455,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-18
@@ -475,7 +475,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-19
@@ -504,7 +504,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-20
@@ -523,7 +523,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-21
@@ -553,7 +553,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // VIT-22
@@ -592,7 +592,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // VIT-23
@@ -621,7 +621,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // VIT-24
@@ -641,7 +641,7 @@ export const spellsVitalism = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // WAR-03
@@ -660,7 +660,7 @@ export const spellsVitalism = [
       cost: 3,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-25
@@ -677,7 +677,7 @@ export const spellsVitalism = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-26
@@ -711,7 +711,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-27
@@ -737,7 +737,7 @@ export const spellsVitalism = [
       cost: 3,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-28
@@ -765,7 +765,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-29
@@ -781,7 +781,7 @@ export const spellsVitalism = [
       action: "reaction",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-30
@@ -810,7 +810,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-31
@@ -839,7 +839,7 @@ export const spellsVitalism = [
       cost: 7,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-32
@@ -859,7 +859,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-33
@@ -896,7 +896,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-34
@@ -915,7 +915,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-35
@@ -934,7 +934,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-36
@@ -964,7 +964,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-37
@@ -991,7 +991,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-38
@@ -1021,7 +1021,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // VIT-39
@@ -1038,7 +1038,7 @@ export const spellsVitalism = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-66
@@ -1056,7 +1056,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-67
@@ -1077,7 +1077,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-68
@@ -1095,7 +1095,7 @@ export const spellsVitalism = [
       cost: 4,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-69
@@ -1131,7 +1131,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-70
@@ -1150,7 +1150,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-71
@@ -1171,7 +1171,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // CON-02
@@ -1198,7 +1198,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // CON-03
@@ -1218,7 +1218,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // CON-04
@@ -1251,7 +1251,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // CON-06
@@ -1287,7 +1287,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // CON-07
@@ -1327,7 +1327,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // CON-08
@@ -1347,7 +1347,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // CON-09
@@ -1367,7 +1367,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // CON-10
@@ -1387,7 +1387,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // CON-11
@@ -1407,7 +1407,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // CON-12
@@ -1436,7 +1436,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // CON-13
@@ -1457,7 +1457,7 @@ export const spellsVitalism = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // CON-14
@@ -1478,7 +1478,7 @@ export const spellsVitalism = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // VIT-40
@@ -1512,7 +1512,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-41
@@ -1548,7 +1548,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-42
@@ -1577,7 +1577,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-43
@@ -1598,7 +1598,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-44
@@ -1619,7 +1619,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-45
@@ -1658,7 +1658,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // VIT-46
@@ -1675,7 +1675,7 @@ export const spellsVitalism = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-47
@@ -1692,7 +1692,7 @@ export const spellsVitalism = [
       action: "major_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-48
@@ -1712,7 +1712,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-49
@@ -1747,7 +1747,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-50
@@ -1776,7 +1776,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-51
@@ -1796,7 +1796,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-52
@@ -1815,7 +1815,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-53
@@ -1844,7 +1844,7 @@ export const spellsVitalism = [
       castTime: 1,
     },
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
   // VIT-54
@@ -1861,7 +1861,7 @@ export const spellsVitalism = [
       action: "minor_action",
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-55
@@ -1888,7 +1888,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-56
@@ -1908,7 +1908,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 1,
+      powerLevel: 1,
     },
   },
   // VIT-57
@@ -1929,7 +1929,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-58
@@ -1966,7 +1966,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-59
@@ -1984,7 +1984,7 @@ export const spellsVitalism = [
       cost: 5,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-60
@@ -2004,7 +2004,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-61
@@ -2024,7 +2024,7 @@ export const spellsVitalism = [
       ritual: true,
     },
     requirements: {
-      minLevel: 4,
+      powerLevel: 3,
     },
   },
   // VIT-62
@@ -2043,7 +2043,7 @@ export const spellsVitalism = [
     },
     recharge: "long_rest",
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-63
@@ -2063,7 +2063,7 @@ export const spellsVitalism = [
       concentration: true,
     },
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-64
@@ -2101,7 +2101,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.DOMINANCE,
     requirements: {
-      minLevel: 7,
+      powerLevel: 4,
     },
   },
   // VIT-65
@@ -2130,7 +2130,7 @@ export const spellsVitalism = [
     },
     offensiveStat: STATS.ACCURACY,
     requirements: {
-      minLevel: 10,
+      powerLevel: 5,
     },
   },
 ];

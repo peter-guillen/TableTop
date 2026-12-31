@@ -18,6 +18,7 @@ None open.
 Raised by the rules lead ([PROFESSION_CATALOG.md](PROFESSION_CATALOG.md) §3).
 
 - **`[OPEN-29]` Warlock base line.** The Warlock is now an oathbreaker black knight, and its Fallen Knight path fights on the front line. Its base (24 HP / 16 MP, HP 5 per level) is a fragile caster line. **For the balancer:** should it move toward the Warrior and Paladin lines?
+- **`[OPEN-30]` Class powers and slots.** Every level now grants a class power (PROFESSION_CATALOG §3.2). Does it need a slot? Recommended: **yes, it uses a slot like any other spell or trait.** The class power then widens what a class can choose from without raising how much it can field at once, so the power budget barely moves. If it doesn't need a slot, every character gains 10 extra ready powers by L10. **For the balancer:** check the budget either way, starting with the L10 options (Stolen Moment, Undying, the five new TRT-286 to TRT-290).
 
 ## Classless
 

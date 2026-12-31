@@ -36,6 +36,28 @@ describe("seedPowers", () => {
     }
   });
 
+  // A new trait changes these counts: give it a discipline, or leave it out on
+  // purpose (docs/design/POWER_CATALOG.md section 4)
+  it("sorts the traits into disciplines", async () => {
+    await seedPowers();
+    const counts = {};
+    for (const doc of inserted.filter((d) => d.kind === "trait")) {
+      const discipline = doc.discipline ?? "none";
+      counts[discipline] = (counts[discipline] ?? 0) + 1;
+    }
+
+    expect(counts).toEqual({
+      protection: 35,
+      fortitude: 18,
+      fury: 24,
+      precision: 25,
+      cunning: 42,
+      spellcraft: 46,
+      binding: 28,
+      none: 57,
+    });
+  });
+
   it("gives every technique only weapon tags from PROPERTIES", async () => {
     await seedPowers();
     const tags = Object.values(PROPERTIES);

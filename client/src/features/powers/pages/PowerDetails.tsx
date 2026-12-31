@@ -123,6 +123,9 @@ export function PowerDetails() {
               <p className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400">
                 {power.kind}
                 {isSpell && <> &middot; {power.school}</>}
+                {power.kind === "trait" && power.discipline && (
+                  <> &middot; {power.discipline}</>
+                )}
               </p>
             </div>
           </div>

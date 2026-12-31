@@ -12,8 +12,10 @@ import { defaultCharacterFormData } from "../characterDefaults";
 import type { CharacterInput } from "../charactersTypes";
 import { PowersTab } from "./PowersTab";
 
-// The tab doesn't read the constants
-const constants = {} as Constants;
+// The tab reads only the power level unlocks
+const constants = {
+  POWER_LEVEL_UNLOCKS: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 },
+} as unknown as Constants;
 
 const powers = [
   { ...defaultPowerFormData, _id: "spark", name: "Spark" },
@@ -22,7 +24,7 @@ const powers = [
     ...defaultPowerFormData,
     _id: "meteor",
     name: "Meteor",
-    requirements: { minLevel: 5 },
+    requirements: { powerLevel: 3 },
   },
   {
     ...defaultPowerFormData,
@@ -291,6 +293,51 @@ describe("PowersTab", () => {
     await userEvent.click(screen.getByRole("button", { name: "Select" }));
     expect(patchForm).toHaveBeenCalledWith({
       powers: { spells: [], traits: ["tough", "oath", "calm"] },
+    });
+  });
+
+  it("lets a deselected class choice be taken back below its unlock level", async () => {
+    const patchForm = vi.fn();
+    vi.stubGlobal("fetch", async (request: Request) =>
+      Response.json(
+        request.url.endsWith("/api/powers")
+          ? powers
+          : professions.map((profession) => ({
+            ...profession,
+            levelRewards: [
+              {
+                level: 1,
+                grants: [
+                  { type: "professionChoice", options: ["meteor", "smite"] },
+                ],
+              },
+            ],
+          })),
+      ),
+    );
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={{
+            ...defaultCharacterFormData,
+            archetype: { profession: "warden" },
+            progression: {
+              level: 1,
+              claimedLevel: 1,
+              powerSlots: { spells: 0, traits: 0 },
+            },
+          }}
+          patchForm={patchForm}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await userEvent.click(await screen.findByText("Meteor"));
+    await userEvent.click(await screen.findByRole("button", { name: "Select" }));
+
+    expect(patchForm).toHaveBeenCalledWith({
+      powers: { spells: ["meteor"], traits: [] },
     });
   });
 });

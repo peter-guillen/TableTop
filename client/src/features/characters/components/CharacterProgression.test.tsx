@@ -17,6 +17,7 @@ import { CharacterProgression } from "./CharacterProgression";
 // Only what the component reads
 const constants = {
   MAX_LEVEL: 10,
+  POWER_LEVEL_UNLOCKS: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 },
   CLASSLESS_LEVEL_REWARDS: [
     {
       level: 1,
@@ -32,7 +33,7 @@ const powers = [
     ...defaultPowerFormData,
     _id: "meteor",
     name: "Meteor",
-    requirements: { minLevel: 5 },
+    requirements: { powerLevel: 3 },
   },
   {
     ...defaultPowerFormData,
@@ -198,11 +199,51 @@ describe("CharacterProgression", () => {
     );
 
     await screen.findByRole("option", { name: "Spark" });
-    // Left out: Meteor (level 5), Smite (needs Oath), Slash (a technique),
+    // Left out: Meteor (power level 3: level 5), Smite (needs Oath), Slash (a technique),
     // and every trait (Calm already fills the only trait slot)
     expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual([
       "Choose a power",
       "Spark",
     ]);
+  });
+
+  it("offers a class choice before its unlock level, but not without its traits", async () => {
+    vi.stubGlobal("fetch", async (request: Request) =>
+      Response.json(
+        request.url.endsWith("/api/powers")
+          ? powers
+          : professions.map((profession) => ({
+            ...profession,
+            levelRewards: [
+              {
+                level: 1,
+                grants: [
+                  { type: "professionChoice", options: ["meteor", "smite"] },
+                ],
+              },
+            ],
+          })),
+      ),
+    );
+    render(
+      <Provider store={store}>
+        <CharacterProgression
+          formData={{
+            ...defaultCharacterFormData,
+            archetype: { profession: "warden" },
+            progression: {
+              level: 1,
+              claimedLevel: 0,
+              powerSlots: { spells: 3, traits: 3 },
+            },
+          }}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    expect(await screen.findByRole("button", { name: /^Meteor/ })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Smite/ })).toBeNull();
   });
 });

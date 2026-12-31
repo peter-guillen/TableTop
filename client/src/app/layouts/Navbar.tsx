@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import {
   NavLink,
   Outlet,
+  ScrollRestoration,
   useLocation,
   useNavigate,
   useNavigation,
@@ -602,6 +603,9 @@ export const Navbar = () => {
       <main aria-busy={isPageLoading}>
         <Outlet />
       </main>
+      {/* Back and Forward return to where the page was scrolled; a new page
+          opens at the top */}
+      <ScrollRestoration />
     </>
   );
 };

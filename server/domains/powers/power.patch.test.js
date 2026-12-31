@@ -63,7 +63,7 @@ const setUp = () => {
       name: "Cleave",
       description: "A sweeping heavy strike.",
       kind: "technique",
-      requirements: { properties: ["heavy"] },
+      requirements: { powerLevel: 1, properties: ["heavy"] },
     }),
   );
   return vi.spyOn(Power.prototype, "save").mockImplementation(async function () {
@@ -111,7 +111,7 @@ describe("PATCH /api/powers/:id", () => {
       _id: POWER_ID,
       name: "Great Cleave",
       kind: "technique",
-      requirements: { properties: ["heavy"] },
+      requirements: { powerLevel: 1, properties: ["heavy"] },
     });
     expect(ActivityLog.create).toHaveBeenCalled();
   });
