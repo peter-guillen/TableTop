@@ -219,6 +219,7 @@ characterSchema.pre("validate", async function () {
   const powersById = new Map(powers.map((p) => [String(p._id), p]));
 
   const autoIds = new Set();
+  const choiceIds = new Set();
   // A trait picked before its species or background granted it is free as well
   const freeIds = new Set(originIds);
   let classSkills = [];
@@ -240,13 +241,23 @@ characterSchema.pre("validate", async function () {
         freeIds.add(String(grant.trait));
       }
     }
-    // A class choice makes one of its options free, not all of them
+    // A class choice makes one of its options free, not all of them. With
+    // several owned it's the one with the highest power level, since that one
+    // may only be allowed because the class offered it
     for (const grant of grants) {
       if (grant.type !== "professionChoice") continue;
-      const chosen = (grant.options ?? [])
+      const [chosen] = (grant.options ?? [])
         .map(String)
-        .find((id) => ownedIds.includes(id) && !freeIds.has(id));
-      if (chosen) freeIds.add(chosen);
+        .filter((id) => ownedIds.includes(id) && !freeIds.has(id))
+        .sort(
+          (a, b) =>
+            (powersById.get(b)?.requirements?.powerLevel ?? 1) -
+            (powersById.get(a)?.requirements?.powerLevel ?? 1),
+        );
+      if (chosen) {
+        freeIds.add(chosen);
+        choiceIds.add(chosen);
+      }
     }
   }
 
@@ -271,7 +282,9 @@ characterSchema.pre("validate", async function () {
 
       const unlockLevel =
         POWER_LEVEL_UNLOCKS[power.requirements?.powerLevel ?? 1];
-      if (unlockLevel > level) {
+      // The class can offer a choice before the level that unlocks it. Its
+      // required traits still apply
+      if (unlockLevel > level && !choiceIds.has(id)) {
         throw Object.assign(
           new Error(`${power.name} requires level ${unlockLevel}`),
           { status: 400 },

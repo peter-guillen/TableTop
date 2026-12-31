@@ -104,7 +104,7 @@ if (byHand.length > 0) {
 
 // Some powers unlock later than before (level 4 became 5). The server refuses
 // to save changes to the powers, level, class or origin of a character who has
-// one too early, unless a class level they claimed grants it automatically
+// one too early, unless a class level they claimed grants or offers it
 const names = new Map(powers.map((p) => [String(p._id), p.name]));
 const professions = await Profession.find({}, "levelRewards").lean();
 const characters = await Character.find(
@@ -120,21 +120,32 @@ for (const character of characters) {
     professions.find(
       (p) => String(p._id) === String(character.archetype?.profession),
     );
-  const granted = ((profession && profession.levelRewards) || [])
+  const grants = ((profession && profession.levelRewards) || [])
     .filter((reward) => reward.level <= claimed)
-    .flatMap((reward) => reward.grants ?? [])
-    .filter((grant) => grant.type === "auto" && grant.trait)
-    .map((grant) => String(grant.trait));
-
-  const early = [
+    .flatMap((reward) => reward.grants ?? []);
+  const owned = [
     ...(character.powers?.spells ?? []),
     ...(character.powers?.traits ?? []),
-  ]
-    .map(String)
-    .filter(
-      (id) =>
-        !granted.includes(id) && POWER_LEVEL_UNLOCKS[levels.get(id)] > level,
-    );
+  ].map(String);
+
+  // Automatic grants, plus one owned option per class choice: the one with the
+  // highest power level, as in character.model.js
+  const granted = grants
+    .filter((grant) => grant.type === "auto" && grant.trait)
+    .map((grant) => String(grant.trait));
+  for (const grant of grants) {
+    if (grant.type !== "professionChoice") continue;
+    const [chosen] = (grant.options ?? [])
+      .map(String)
+      .filter((id) => owned.includes(id) && !granted.includes(id))
+      .sort((a, b) => (levels.get(b) ?? 1) - (levels.get(a) ?? 1));
+    if (chosen) granted.push(chosen);
+  }
+
+  const early = owned.filter(
+    (id) =>
+      !granted.includes(id) && POWER_LEVEL_UNLOCKS[levels.get(id)] > level,
+  );
   if (early.length > 0) {
     tooEarly.push(
       `${character.identity?.name} (level ${level}): ${early

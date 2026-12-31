@@ -258,9 +258,13 @@ export const CharacterDetails = () => {
   });
   claimedGrants.forEach((g) => {
     if (g.type !== "professionChoice") return;
-    const chosen = g.options?.find(
-      (powerId) => owned.includes(powerId) && !freeIds.has(powerId),
-    );
+    const [chosen] = (g.options ?? [])
+      .filter((powerId) => owned.includes(powerId) && !freeIds.has(powerId))
+      .sort(
+        (a, b) =>
+          (powers.find((p) => p._id === b)?.requirements?.powerLevel ?? 1) -
+          (powers.find((p) => p._id === a)?.requirements?.powerLevel ?? 1),
+      );
     if (chosen) freeIds.add(chosen);
   });
 

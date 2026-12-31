@@ -223,6 +223,52 @@ describe("slots", () => {
     ).rejects.toMatchObject({ message: "Capstone requires level 9" });
   });
 
+  it("lets one option of a class choice skip the level check", async () => {
+    levelRewards = [
+      { level: 4, grants: [{ type: "professionChoice", options: [BOLT, FIREBALL] }] },
+    ];
+    const progression = { level: 4, claimedLevel: 4 };
+
+    await expect(
+      character({ spells: [FIREBALL], progression }).validate(),
+    ).resolves.not.toThrow();
+    // Bolt was picked with a slot, so Fireball is still the class choice
+    await expect(
+      character({ spells: [BOLT, FIREBALL], progression }).validate(),
+    ).resolves.not.toThrow();
+    // Not before the level that offers it is claimed
+    await expect(
+      character({
+        spells: [FIREBALL],
+        progression: { level: 4, claimedLevel: 3 },
+      }).validate(),
+    ).rejects.toMatchObject({ message: "Fireball requires level 5" });
+  });
+
+  it("still needs a class choice's required traits, and refuses a second early option", async () => {
+    levelRewards = [
+      {
+        level: 1,
+        grants: [{ type: "professionChoice", options: [CAPSTONE, FIREBALL] }],
+      },
+    ];
+    const progression = { level: 1, claimedLevel: 1 };
+
+    await expect(
+      character({ traits: [CAPSTONE], progression }).validate(),
+    ).rejects.toMatchObject({ message: "Capstone requires Path One" });
+    await expect(
+      character({ traits: [PATH, CAPSTONE], progression }).validate(),
+    ).resolves.not.toThrow();
+    await expect(
+      character({
+        spells: [FIREBALL],
+        traits: [PATH, CAPSTONE],
+        progression,
+      }).validate(),
+    ).rejects.toMatchObject({ message: "Fireball requires level 5" });
+  });
+
   it("lets an automatic grant skip the level and trait checks", async () => {
     levelRewards = [{ level: 2, grants: [{ type: "auto", trait: CAPSTONE }] }];
     await expect(

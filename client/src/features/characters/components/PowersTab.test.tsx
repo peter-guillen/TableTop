@@ -295,4 +295,49 @@ describe("PowersTab", () => {
       powers: { spells: [], traits: ["tough", "oath", "calm"] },
     });
   });
+
+  it("lets a deselected class choice be taken back below its unlock level", async () => {
+    const patchForm = vi.fn();
+    vi.stubGlobal("fetch", async (request: Request) =>
+      Response.json(
+        request.url.endsWith("/api/powers")
+          ? powers
+          : professions.map((profession) => ({
+            ...profession,
+            levelRewards: [
+              {
+                level: 1,
+                grants: [
+                  { type: "professionChoice", options: ["meteor", "smite"] },
+                ],
+              },
+            ],
+          })),
+      ),
+    );
+    render(
+      <Provider store={store}>
+        <PowersTab
+          formData={{
+            ...defaultCharacterFormData,
+            archetype: { profession: "warden" },
+            progression: {
+              level: 1,
+              claimedLevel: 1,
+              powerSlots: { spells: 0, traits: 0 },
+            },
+          }}
+          patchForm={patchForm}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    await userEvent.click(await screen.findByText("Meteor"));
+    await userEvent.click(await screen.findByRole("button", { name: "Select" }));
+
+    expect(patchForm).toHaveBeenCalledWith({
+      powers: { spells: ["meteor"], traits: [] },
+    });
+  });
 });

@@ -206,4 +206,44 @@ describe("CharacterProgression", () => {
       "Spark",
     ]);
   });
+
+  it("offers a class choice before its unlock level, but not without its traits", async () => {
+    vi.stubGlobal("fetch", async (request: Request) =>
+      Response.json(
+        request.url.endsWith("/api/powers")
+          ? powers
+          : professions.map((profession) => ({
+            ...profession,
+            levelRewards: [
+              {
+                level: 1,
+                grants: [
+                  { type: "professionChoice", options: ["meteor", "smite"] },
+                ],
+              },
+            ],
+          })),
+      ),
+    );
+    render(
+      <Provider store={store}>
+        <CharacterProgression
+          formData={{
+            ...defaultCharacterFormData,
+            archetype: { profession: "warden" },
+            progression: {
+              level: 1,
+              claimedLevel: 0,
+              powerSlots: { spells: 3, traits: 3 },
+            },
+          }}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    expect(await screen.findByRole("button", { name: /^Meteor/ })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Smite/ })).toBeNull();
+  });
 });

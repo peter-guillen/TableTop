@@ -38,7 +38,8 @@ export const PowersTab = ({
   const originIds = [...speciesTraits, ...backgroundTraits];
 
   // What the class granted at claimed levels uses no slot: automatic grants,
-  // plus one option per class choice. Same rule as character.model.js.
+  // plus one option per class choice (the highest power level, if several are
+  // owned). Same rule as character.model.js.
   const profession =
     formData.mode === "classed"
       ? professions.find((p) => p._id === formData.archetype.profession)
@@ -50,13 +51,18 @@ export const PowersTab = ({
     g.type === "auto" && g.trait ? [g.trait] : [],
   );
   const freeIds = new Set([...autoIds, ...originIds]);
-  // Options of a class choice whose free pick was deselected: taking one back is free
+  // Options of a class choice whose free pick was deselected: taking one back
+  // is free, and skips the level check
   const openChoiceIds: string[] = [];
   claimedGrants.forEach((g) => {
     if (g.type !== "professionChoice") return;
-    const chosen = g.options?.find(
-      (id) => owned.includes(id) && !freeIds.has(id),
-    );
+    const [chosen] = (g.options ?? [])
+      .filter((id) => owned.includes(id) && !freeIds.has(id))
+      .sort(
+        (a, b) =>
+          (powers.find((p) => p._id === b)?.requirements?.powerLevel ?? 1) -
+          (powers.find((p) => p._id === a)?.requirements?.powerLevel ?? 1),
+      );
     if (chosen) freeIds.add(chosen);
     else openChoiceIds.push(...(g.options ?? []));
   });
@@ -120,7 +126,11 @@ export const PowersTab = ({
                   ];
                 // Automatic grants skip the level and trait checks, as on the server
                 const isAuto = autoIds.includes(id);
-                const tooLow = unlockLevel > level && !sel && !isAuto;
+                const tooLow =
+                  unlockLevel > level &&
+                  !sel &&
+                  !isAuto &&
+                  !openChoiceIds.includes(id);
                 const missingTraits = powers.filter(
                   (p) =>
                     p._id &&

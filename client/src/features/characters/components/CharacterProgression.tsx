@@ -72,7 +72,8 @@ export const CharacterProgression = ({
   ];
 
   // What the class granted at claimed levels uses no slot: automatic grants,
-  // plus one option per class choice. Same rule as character.model.js.
+  // plus one option per class choice (the highest power level, if several are
+  // owned). Same rule as character.model.js.
   const claimedGrants = track
     .filter((r) => r.level <= Math.min(claimedLevel, level))
     .flatMap((r) => r.grants ?? []);
@@ -82,9 +83,13 @@ export const CharacterProgression = ({
   });
   claimedGrants.forEach((g) => {
     if (g.type !== "professionChoice") return;
-    const chosen = g.options?.find(
-      (id) => owned.includes(id) && !freeIds.has(id),
-    );
+    const [chosen] = (g.options ?? [])
+      .filter((id) => owned.includes(id) && !freeIds.has(id))
+      .sort(
+        (a, b) =>
+          (allPowers.find((p) => p._id === b)?.requirements?.powerLevel ?? 1) -
+          (allPowers.find((p) => p._id === a)?.requirements?.powerLevel ?? 1),
+      );
     if (chosen) freeIds.add(chosen);
   });
   // Powers deleted from the library don't count, as on the server
@@ -124,7 +129,9 @@ export const CharacterProgression = ({
           otherIds.includes(p._id)
         )
           return false;
+        // A class choice can come before the level that unlocks it
         if (
+          grant.type !== "professionChoice" &&
           constants.POWER_LEVEL_UNLOCKS[p.requirements?.powerLevel ?? 1] >
           nextLevel
         )
