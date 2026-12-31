@@ -5,6 +5,7 @@ import {
   DAMAGE_TYPES,
   EFFECT_TYPES,
   SPELL_SCHOOLS,
+  TRAIT_DISCIPLINES,
 } from "../../shared/constants/constants.js";
 
 const PowerSchema = new mongoose.Schema(
@@ -21,6 +22,12 @@ const PowerSchema = new mongoose.Schema(
     school: {
       type: String,
       enum: Object.values(SPELL_SCHOOLS),
+    },
+
+    // Trait-only, and optional: a trait that fits no discipline has none
+    discipline: {
+      type: String,
+      enum: Object.values(TRAIT_DISCIPLINES),
     },
 
     // Trait-only
@@ -159,6 +166,12 @@ PowerSchema.pre("validate", function () {
   if (this.kind !== "technique" && this.requirements?.properties?.length > 0) {
     throw Object.assign(
       new Error(`${this.kind} documents cannot declare properties`),
+      { status: 400 },
+    );
+  }
+  if (this.kind !== "trait" && this.discipline) {
+    throw Object.assign(
+      new Error(`${this.kind} documents cannot declare a discipline`),
       { status: 400 },
     );
   }

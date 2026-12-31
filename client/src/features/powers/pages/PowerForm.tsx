@@ -119,6 +119,15 @@ export function PowerForm() {
         delete data.school;
       }
     }
+    // Same for a discipline, which only a trait can have. "None" in the select
+    // is "", which the server's enum rejects
+    if (data.kind !== "trait" || !data.discipline) {
+      if (isEditing) {
+        data.discipline = null;
+      } else {
+        delete data.discipline;
+      }
+    }
     // Same for skill ranks, which only a trait can give. 0 clears a saved value
     if (data.kind !== "trait" && data.bonusSkillRanks) data.bonusSkillRanks = 0;
     const result = isEditing
@@ -165,9 +174,11 @@ export function PowerForm() {
                 name={formData.name}
                 kind={formData.kind}
                 school={formData.school ?? ""}
+                discipline={formData.discipline ?? ""}
                 offensiveStat={formData.offensiveStat}
                 offensiveStatOptions={constants?.OFFENSIVE_STATS ?? []}
                 schoolOptions={constants?.SPELL_SCHOOLS ?? []}
+                disciplineOptions={constants?.TRAIT_DISCIPLINES ?? []}
                 onInputChange={handleInputChange}
               />
 

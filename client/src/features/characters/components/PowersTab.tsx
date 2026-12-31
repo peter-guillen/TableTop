@@ -176,6 +176,11 @@ export const PowersTab = ({
                             {power.school}
                           </span>
                         )}
+                        {power.discipline && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 border-stone-200 dark:border-stone-700">
+                            {power.discipline}
+                          </span>
+                        )}
                         {originLabel && (
                           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wide bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40">
                             {originLabel}

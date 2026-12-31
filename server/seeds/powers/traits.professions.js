@@ -6,6 +6,7 @@ import {
   STATS,
   DAMAGE_TYPES,
   EFFECT_TYPES,
+  TRAIT_DISCIPLINES,
 } from "../../shared/constants/constants.js";
 
 export const traitsProfessions = [
@@ -22,6 +23,7 @@ export const traitsProfessions = [
   {
     name: "Weapon Flow",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "When you use a technique with a different weapon than the last technique you used this fight, gain 1 Momentum. Once per round.",
     requirements: {
       powerLevel: 1,
@@ -31,6 +33,7 @@ export const traitsProfessions = [
   {
     name: "Battle-Hardened",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FORTITUDE,
     description: "You catch your breath mid-fight, and your fists are weapons too.",
     requirements: {
       powerLevel: 2,
@@ -41,6 +44,7 @@ export const traitsProfessions = [
   {
     name: "Rolling Steel",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "Weapon Flow also triggers on Reaction techniques (still once per round). Swapping to a ready weapon as part of a Reaction is free.",
     requirements: {
       powerLevel: 3,
@@ -59,6 +63,7 @@ export const traitsProfessions = [
   {
     name: "Formation",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Your Formation is the area within 5 ft of you. Allies inside it get +1 Evasion (doesn't stack with Bulwark Stance, Bulwark Stance). When an enemy enters or leaves your Formation, you can use your Reaction to make an at-will technique against it. The Knight's tank protection (§11).",
     targeting: {
       targetCategory: "creature",
@@ -75,6 +80,7 @@ export const traitsProfessions = [
   {
     name: "Shield Training",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Anyone can bash with a shield; you're trained to fight with one.",
     requirements: {
       powerLevel: 2,
@@ -85,6 +91,7 @@ export const traitsProfessions = [
   {
     name: "Wider Line",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Your Formation grows to 10 ft. The first ally hit inside it each round takes 2 less damage from that hit.",
     requirements: {
       powerLevel: 3,
@@ -94,6 +101,7 @@ export const traitsProfessions = [
   {
     name: "Unbreakable Line",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Allies in your Formation can't be moved or knocked prone against their will. Once per round, a Formation Reaction doesn't spend your Reaction.",
     requirements: {
       powerLevel: 5,
@@ -103,6 +111,7 @@ export const traitsProfessions = [
   {
     name: "Bear the Burden",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "When an ally within 10 ft is hit by an attack, you take the hit instead; your Resilience and affinities apply. Or, when an ally within 10 ft fails a save against a condition or debuff, you take the effect instead and roll the save again with your own Resolve. Either way, gain 1 Conviction (max 3). The Paladin's tank protection (§11).",
     activation: {
       action: "reaction",
@@ -124,6 +133,7 @@ export const traitsProfessions = [
   {
     name: "Unbowed",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FORTITUDE,
     description: "At the start of your turn, you can spend 1 Conviction to end one condition on yourself.",
     requirements: {
       powerLevel: 2,
@@ -133,6 +143,7 @@ export const traitsProfessions = [
   {
     name: "Heavier Burdens",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Bear the Burden reaches 30 ft (the burden passes to you; you don't move). Conviction max 5. You learn the last two vows.",
     requirements: {
       powerLevel: 3,
@@ -142,6 +153,7 @@ export const traitsProfessions = [
   {
     name: "Saint's Endurance",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FORTITUDE,
     description: "At the start of each of your turns, if your vow is unbroken, gain 1 Conviction. Once per fight, if you're downed while carrying a burden (a condition you took with Bear the Burden, or a hit you took with it this round), your rally roll succeeds automatically. It still counts as your one rally (GB-18).",
     requirements: {
       powerLevel: 5,
@@ -151,6 +163,7 @@ export const traitsProfessions = [
   {
     name: "Debt",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "Once per round, draw on your broken oath for one of these and add 1 Debt: +1d6 damage on a damaging power you're using; +2 on a d20 roll you just made, before the result is known; reduce damage you're about to take by 1d6; or the creature you just hit saves or is frightened of you for 1 turn. Max Debt 3. At the end of the fight, lose 1d6 HP per Debt (no Resilience). This can drop you to 0 HP but never kills you. Then Debt resets.",
     requirements: {
       powerLevel: 1,
@@ -169,6 +182,7 @@ export const traitsProfessions = [
   {
     name: "Borrowed Time",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "Pay off any amount of Debt now: lose 1d6 HP per Debt paid (no Resilience).",
     activation: {
       action: "minor_action",
@@ -182,6 +196,7 @@ export const traitsProfessions = [
   {
     name: "Deeper Debt",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "Max Debt 5. Two new draws: your power ignores the target's resistance to its damage type (not immunity); or, once per fight, take an extra Minor Action.",
     requirements: {
       powerLevel: 3,
@@ -191,6 +206,7 @@ export const traitsProfessions = [
   {
     name: "Debt Collector",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "When a creature frightened of you is downed, cancel 2 Debt.",
     requirements: {
       powerLevel: 5,
@@ -200,6 +216,7 @@ export const traitsProfessions = [
   {
     name: "Openings",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Once per turn, when you hit with a technique a target that has any condition (from any source), choose one effect: the hit threatens a crit if it beats the target by 8 (doesn't stack with Keen or Improved Critical); the target saves or drops one held weapon, which lands within 5 ft; you take one small item it carries that isn't held; its movement is −10 ft until the end of its next turn; or it bleeds for 1d4 persistent for 2 turns.",
     requirements: {
       powerLevel: 1,
@@ -210,6 +227,7 @@ export const traitsProfessions = [
   {
     name: "Tumble",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "You can move through enemies' spaces (you can't end your move in one). Climbing costs no extra movement.",
     requirements: {
       powerLevel: 2,
@@ -219,6 +237,7 @@ export const traitsProfessions = [
   {
     name: "Double Opening",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Once per turn, pick two different Opening effects on one hit.",
     requirements: {
       powerLevel: 3,
@@ -228,6 +247,7 @@ export const traitsProfessions = [
   {
     name: "Every Weakness",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "A creature an ally has hit since the end of your last turn counts as having a condition for Openings.",
     requirements: {
       powerLevel: 5,
@@ -237,6 +257,7 @@ export const traitsProfessions = [
   {
     name: "The Hunt",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "At the end of each of your turns that your Quarry is in sight, you learn the next of these: (1) its Evasion, Resilience and Resolve; (2) its affinities; (3) its weak point: your powers deal +1d6 damage to it (once per turn) for the rest of the fight. Moving the mark starts over.",
     requirements: {
       powerLevel: 1,
@@ -247,6 +268,7 @@ export const traitsProfessions = [
   {
     name: "Fieldcraft",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "When a fight starts, before Initiative, prepare one feature within 30 ft of you: cover (a 5 ft spot that gives half cover; you built it, so it's terrain under §6), a snare (a 5 ft square; the first enemy to enter it saves or is restrained 1 turn), or a perch (a 5 ft spot; your ranged powers used from it get +30 ft range). With 10 minutes out of combat, you can prepare it ahead of time.",
     requirements: {
       powerLevel: 1,
@@ -256,6 +278,7 @@ export const traitsProfessions = [
   {
     name: "Tracker",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "+2 on checks to track creatures (counts as one skill rank toward the cap).",
     requirements: {
       powerLevel: 2,
@@ -266,6 +289,7 @@ export const traitsProfessions = [
   {
     name: "Seasoned Hunter",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Prepare two Fieldcraft features. What you learn about a Quarry carries into later fights against that same creature.",
     requirements: {
       powerLevel: 3,
@@ -275,6 +299,7 @@ export const traitsProfessions = [
   {
     name: "Apex Hunter",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "When your Quarry is downed, mark a new one with no action and no cost. You already know step 1 about it.",
     requirements: {
       powerLevel: 5,
@@ -284,6 +309,7 @@ export const traitsProfessions = [
   {
     name: "Spellbook",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Your spellbook holds every spell you have slotted, plus 2 more. It grows by 1 at L3, L5 and L8 (when you gain spell slots). After a long rest, choose which book spells fill your slots. Out of combat, you can cast a book spell with the Ritual flag as a ritual even if it isn't slotted.",
     requirements: {
       powerLevel: 1,
@@ -293,6 +319,7 @@ export const traitsProfessions = [
   {
     name: "Glyphs",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "When you cast a spell, you can write one glyph into it (table below). Each glyph adds its MP to the spell's cost, so a glyph on an at-will spell makes it a costed spell. The same glyph can't go into one spell twice. You know Extend and Widen.",
     requirements: {
       powerLevel: 1,
@@ -302,6 +329,7 @@ export const traitsProfessions = [
   {
     name: "Scribe",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Copy a spell into your book from a scroll or a willing caster, 1 hour per tier. You can copy only spells of a tier you could learn.",
     requirements: {
       powerLevel: 2,
@@ -312,6 +340,7 @@ export const traitsProfessions = [
   {
     name: "Fluent",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Two glyphs per spell. You learn Split and Shift.",
     requirements: {
       powerLevel: 3,
@@ -321,6 +350,7 @@ export const traitsProfessions = [
   {
     name: "Grammar of Magic",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Three glyphs per spell. On a short rest, you can swap one slotted spell. You learn Delay and Seal; if you already know both (Warden), you can keep one more sealed spell active.",
     requirements: {
       powerLevel: 5,
@@ -382,6 +412,7 @@ export const traitsProfessions = [
   {
     name: "Moon Phase",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "In a fight you track the moon: new, waxing, full, waning. Choose the starting phase when the fight starts. It advances one step at the end of each of your turns (waning wraps to new). Witch powers with a phase bonus work only in that phase. Call the Moon: once per round, as a Minor Action, jump to the phase you choose.",
     activation: {
       action: "minor_action",
@@ -394,6 +425,7 @@ export const traitsProfessions = [
   {
     name: "Cauldron",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "During a long rest, brew 2 brews (3 from L5, 4 from L9) from the list below. Brews last until your next long rest. Anyone can use one as a Minor Action.",
     requirements: {
       powerLevel: 2,
@@ -403,6 +435,7 @@ export const traitsProfessions = [
   {
     name: "Phase Echo",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "When the phase changes, the previous phase's bonuses last until the end of your next turn. The cauldron brews one more.",
     requirements: {
       powerLevel: 3,
@@ -412,6 +445,7 @@ export const traitsProfessions = [
   {
     name: "Eclipse",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Once per fight: two phases of your choice are active until the end of your next turn. The cauldron brews one more.",
     activation: {
       action: "minor_action",
@@ -424,6 +458,7 @@ export const traitsProfessions = [
   {
     name: "Doubles",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Minor: create an illusory double of yourself in a space within 30 ft (max 1). It lasts the fight, has your Evasion, and is destroyed by any hit or failed save. When you move, you can move it the same distance. Enemies can't tell which is real until one is hit. Reaction: when you're targeted by an attack or a single-target power, swap places with a double within 60 ft. The attack or power targets the double instead.",
     requirements: {
       powerLevel: 1,
@@ -433,6 +468,7 @@ export const traitsProfessions = [
   {
     name: "Sleight of Hand",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Your spells can start from a double's space (range and line of sight count from there).",
     requirements: {
       powerLevel: 2,
@@ -443,6 +479,7 @@ export const traitsProfessions = [
   {
     name: "Second Double",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Up to two doubles at once.",
     requirements: {
       powerLevel: 3,
@@ -452,6 +489,7 @@ export const traitsProfessions = [
   {
     name: "Which One Is Real",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Once per round, one double uses one of your at-will powers from its space, with your stats (like commanding a summon, PB-4).",
     activation: {
       action: "minor_action",
@@ -464,6 +502,7 @@ export const traitsProfessions = [
   {
     name: "True Names",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "You know two spirits' true names: two spells of your choice from the spirits table (1.5) that you're high enough level to cast. They don't use spell slots. On a long rest, you can trade one name for another.",
     requirements: {
       powerLevel: 1,
@@ -474,6 +513,7 @@ export const traitsProfessions = [
   {
     name: "Bond",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "With a spirit you summoned: see through its senses until the end of your turn (Minor); swap places with it within 60 ft (Minor); or release it (no action, once per turn). A released spirit vanishes with one final effect centered on it: a burst (sphere 5 ft, save: 1d6 force for a T1 spirit, 1d8 T2, 2d6 T3, 2d8 T4), a heal (one ally within 5 ft heals 1d6, or 2d6 for a T3+ spirit), or a shield (one ally within 5 ft takes 3 less damage from the next hit before your next turn).",
     targeting: {
       targetCategory: "creature",
@@ -499,6 +539,7 @@ export const traitsProfessions = [
   {
     name: "Another Name",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "You learn a third name.",
     requirements: {
       powerLevel: 2,
@@ -564,6 +605,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Juggernaut",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FORTITUDE,
     description: "Unyielding: you can't be disarmed. Being hit by a melee attack also triggers Weapon Flow (still once per round).",
     requirements: {
       powerLevel: 1,
@@ -573,6 +615,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Skirmisher",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Returning Throw: weapons you throw return to your hand (or a ready slot) at the end of your turn.",
     requirements: {
       powerLevel: 1,
@@ -582,6 +625,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Bulwark",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Iron Shell: while you hold a shield, the first hit you take each round deals 2 less damage.",
     requirements: {
       powerLevel: 1,
@@ -592,6 +636,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Cavalier",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Bonded Steed: a warhorse, a lasting companion mount with speed 50 ft. While mounted, your Formation moves with you and you can still use its Reaction.",
     requirements: {
       powerLevel: 1,
@@ -614,6 +659,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Martyr",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Lay Down Burdens: an ally within 30 ft heals 1d6 per Conviction you spend, or you spend 1 Conviction to end one condition on it.",
     effectType: EFFECT_TYPES.HEALING,
     healthEffects: [
@@ -634,6 +680,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Inquisitor",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Verdict: spend 1 Conviction. A condition you're carrying from Bear the Burden ends on you, and the creature that caused it saves at −2 or gains it for the time it had left (save-ends, max 3 turns).",
     targeting: {
       targetCategory: "creature",
@@ -650,6 +697,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Pilgrim",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Aura of Endurance: allies within 10 ft of you get +1 Resolve, or +2 while you carry a burden (a condition or hit you took with Bear the Burden this round).",
     requirements: {
       powerLevel: 1,
@@ -659,6 +707,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Usurper",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Steal the Crown: a new Debt draw. When you hit a creature, end one of its active buffs and gain it yourself for the time it had left. If its caster's concentration ends, so does yours.",
     requirements: {
       powerLevel: 1,
@@ -668,6 +717,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Fallen Knight",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "Black Steel: your techniques can deal dark damage instead of their physical type (choose each time).",
     requirements: {
       powerLevel: 1,
@@ -677,6 +727,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Pactbound",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Soul Collateral: your soul is already sold, so you borrow deeper: max Debt +2, and at the end of a fight you lose 1d4 HP per Debt instead of 1d6.",
     requirements: {
       powerLevel: 1,
@@ -687,6 +738,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Duelist",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "En Garde: +1 Evasion while only one enemy is within your reach. You can use Riposte with any melee weapon, not only finesse or bladed ones.",
     requirements: {
       powerLevel: 1,
@@ -697,6 +749,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Assassin",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Venom Kit: coat your held weapon, 3 times per long rest. Its next hit within 1 minute: the target saves or is poisoned, save-ends (max 3 turns). The poison lands before damage, so that hit already counts as an opening.",
     targeting: {
       targetCategory: "creature",
@@ -721,6 +774,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Saboteur",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Bag of Tricks: each once per short rest. Caltrops: a 10 ft square within 15 ft; a creature entering it saves or takes 1d4 piercing and stops moving. Flash powder: one creature within 5 ft saves or is blinded 1 turn. Tripwire: strung between two points within 15 ft; the first enemy to cross it saves or falls prone.",
     targeting: {
       targetCategory: "creature",
@@ -754,6 +808,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Marksman",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Steady Aim: your next ranged attack this turn gets +2 Accuracy. You can't move this turn.",
     activation: {
       action: "minor_action",
@@ -767,6 +822,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Beastmaster",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Animal Companion: a lasting companion. Pick one. Wolf: its command can trip instead of biting (Save, prone 1 turn). Hawk: flies (description-only, like flight); its command can harry instead of attacking (the next attack against the target before your next turn gets +2). Bear: its HP is ¾ of your hpMax instead of half.",
     requirements: {
       powerLevel: 1,
@@ -776,6 +832,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Trapper",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Snares: twice per fight, hide a snare in a 5 ft square within 30 ft. The first enemy to enter it saves or is restrained, save-ends (max 3 turns).",
     targeting: {
       targetCategory: "creature",
@@ -800,6 +857,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Scholar",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Vast Library: +1 spell slot, and your spellbook holds 2 more spells.",
     requirements: {
       powerLevel: 1,
@@ -809,6 +867,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Glyphwright",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Glyph Fluency: learn Split or Shift now. The first glyph you write each turn costs 1 less MP.",
     requirements: {
       powerLevel: 1,
@@ -818,6 +877,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Warden",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Sealed Words: learn Delay and Seal now. You can keep 2 sealed spells active.",
     requirements: {
       powerLevel: 1,
@@ -845,6 +905,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Stormcaller",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Black Sky: each omen on your mark adds another +1 damage to your lightning and force spells against it (+2 per omen with the core bonus).",
     requirements: {
       powerLevel: 1,
@@ -854,6 +915,7 @@ export const traitsProfessions = [
   {
     name: "Path of Life",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Bloom: in the waxing and full moon, your healing heals +1 per die (doesn't stack with Healer's Hands, Healer's Hands). Your familiar is a hare or an owl.",
     requirements: {
       powerLevel: 1,
@@ -864,6 +926,7 @@ export const traitsProfessions = [
   {
     name: "Path of Death",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Curse Craft: in the new moon, creatures take −1 on saves against your debuffs. Your familiar is a raven or a toad.",
     requirements: {
       powerLevel: 1,
@@ -886,6 +949,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Illusionist",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Phantasm: create a still illusion within 60 ft, up to a 10 ft cube: a wall, an object or a figure. It lasts until you make another, or the fight ends (about 1 minute out of combat). It isn't solid and gives no cover, but it blocks sight for anyone who believes it. A creature that touches it, or spends a Major Action studying it and beats your DC, sees through it.",
     activation: {
       action: "minor_action",
@@ -898,6 +962,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Escapist",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Escape Artist: +2 on saves against grappled and restrained, and Fold Step ends both on you.",
     requirements: {
       powerLevel: 1,
@@ -908,6 +973,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Misdirector",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Wrong Target: an attack you redirect (with Misdirection or a double) can't crit, and the next attack against the attacker before its next turn gets +2.",
     requirements: {
       powerLevel: 1,
@@ -918,6 +984,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Legion",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Swarm Call: call three tiny spirits within 30 ft for 3 turns (1 HP each, PB-4 stats, no concentration). One Minor commands one: 1d4 force (Atk), or help (an ally next to it gets +1 on its next attack). A tiny spirit's Bond release uses d4s.",
     effectType: EFFECT_TYPES.DAMAGE,
     healthEffects: [
@@ -941,6 +1008,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Binder",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Bound Spirit: call your one great spirit within 30 ft. It uses the lasting-companion stats (GAME_RULES §9: half your hpMax, at-will dice for your level), with a damage type you choose when you take this path (light, dark or force). It lasts until the fight ends or it drops to 0 HP, with no concentration. Calling it again costs the MP again.",
     activation: {
       action: "major_action",
@@ -955,6 +1023,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Medium",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Possession: channel a spirit whose name you know into yourself for 3 turns (no concentration). You gain its gift: Spirit Wolf +2 movement, and once per turn a melee hit can knock the target prone (Save); Spirit Spark your at-will spells can deal force and ignore half cover; Hovering Edge +1 Accuracy with techniques; Bound Elemental resistance to its element; Guardian Spirit +1 Resilience. One spirit at a time.",
     activation: {
       action: "minor_action",
@@ -992,6 +1061,7 @@ export const traitsProfessions = [
   {
     name: "Path of the Empath",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Share Pain: when a linked ally takes damage, split it (after Resilience) as you like among willing linked allies, you included.",
     activation: {
       action: "reaction",
@@ -1039,6 +1109,7 @@ export const traitsProfessions = [
   {
     name: "Iron Hide",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FORTITUDE,
     description: "When you're hit, use Brace before the damage is rolled.",
     activation: {
       action: "reaction",
@@ -1053,6 +1124,7 @@ export const traitsProfessions = [
   {
     name: "Wrecking Ball",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "When a heavy technique hits, the target saves or is pushed 10 ft, and you can move with it without spending movement.",
     targeting: {
       targetCategory: "creature",
@@ -1067,6 +1139,7 @@ export const traitsProfessions = [
   {
     name: "Unstoppable Force",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FORTITUDE,
     description: "LR. For 3 turns, you can't be slowed, moved, grappled, restrained or knocked prone, and each heavy technique also hits one creature next to the target (roll separately).",
     activation: {
       action: "minor_action",
@@ -1081,6 +1154,7 @@ export const traitsProfessions = [
   {
     name: "Hit and Run",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "After you use a technique, move 10 ft. This doesn't use your Minor Action.",
     requirements: {
       powerLevel: 2,
@@ -1091,6 +1165,7 @@ export const traitsProfessions = [
   {
     name: "Steel Rain",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Once per turn, a single-target thrown technique can target two creatures within 10 ft of each other. Roll for each; each hit deals half the dice (rounded down), and Might applies to the first only.",
     targeting: {
       targetCategory: "creature",
@@ -1105,6 +1180,7 @@ export const traitsProfessions = [
   {
     name: "Storm of Blades",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "LR. Throw every ready weapon: one technique per weapon, at the same or different targets. Each counts as thrown for this, and all of them return.",
     targeting: {
       targetCategory: "creature",
@@ -1123,6 +1199,7 @@ export const traitsProfessions = [
   {
     name: "Stand Firm",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FORTITUDE,
     description: "Nothing moves you.",
     requirements: {
       powerLevel: 2,
@@ -1134,6 +1211,7 @@ export const traitsProfessions = [
   {
     name: "Bastion Step",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Shield Wall reaches allies within 10 ft, and you move to a space next to the ally as part of the Reaction.",
     requirements: {
       powerLevel: 4,
@@ -1144,6 +1222,7 @@ export const traitsProfessions = [
   {
     name: "The Last Wall",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "The final stand.",
     requirements: {
       powerLevel: 5,
@@ -1155,6 +1234,7 @@ export const traitsProfessions = [
   {
     name: "Lance Charge",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "While mounted, once per turn, a technique made right after your mount moves at least 20 ft in a straight line deals +1d8, and that movement doesn't use your Minor Action.",
     requirements: {
       powerLevel: 2,
@@ -1165,6 +1245,7 @@ export const traitsProfessions = [
   {
     name: "Ride Them Down",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "While mounted, you can move through enemies' spaces. Each enemy you pass saves or falls prone (once per creature per turn).",
     targeting: {
       targetCategory: "creature",
@@ -1179,6 +1260,7 @@ export const traitsProfessions = [
   {
     name: "Thunder of Hooves",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "LR. Charge in a 60 ft line. Each creature in the line saves or takes 3d10 and falls prone. Allies in your Formation when you start move with you and end in your Formation.",
     targeting: {
       targetCategory: "creature",
@@ -1208,6 +1290,7 @@ export const traitsProfessions = [
   {
     name: "Tactical Mind+",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Tactical Mind works once per round instead of once per fight.",
     requirements: {
       powerLevel: 4,
@@ -1233,6 +1316,7 @@ export const traitsProfessions = [
   {
     name: "Shared Relief",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Lay Down Burdens healing can be split, a whole die at a time, among allies within 30 ft.",
     requirements: {
       powerLevel: 2,
@@ -1243,6 +1327,7 @@ export const traitsProfessions = [
   {
     name: "Rally Cry of the Martyr",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Hold the line together.",
     requirements: {
       powerLevel: 4,
@@ -1254,6 +1339,7 @@ export const traitsProfessions = [
   {
     name: "Martyrdom",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "LR. Until your next turn, every condition aimed at an ally within 30 ft comes to you instead (you save with your Resolve), and every hit on one of them is split: half to them, half to you (after your Resilience). Each burden gives Conviction as usual.",
     activation: {
       action: "minor_action",
@@ -1268,6 +1354,7 @@ export const traitsProfessions = [
   {
     name: "Accusation",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Mark a foe within 60 ft (one at a time). When it uses a harmful power on one of your allies, gain 1 Conviction (once per round).",
     activation: {
       action: "minor_action",
@@ -1281,6 +1368,7 @@ export const traitsProfessions = [
   {
     name: "Sentence",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Verdict can send two conditions at once, each to its own source, for 1 Conviction each.",
     targeting: {
       targetCategory: "creature",
@@ -1295,6 +1383,7 @@ export const traitsProfessions = [
   {
     name: "Final Judgment",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "LR. Every condition you carry from Bear the Burden ends on you and returns to its source, which saves at −2 against each.",
     targeting: {
       targetCategory: "creature",
@@ -1313,6 +1402,7 @@ export const traitsProfessions = [
   {
     name: "Pilgrim's Guard",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Steady the ones beside you.",
     requirements: {
       powerLevel: 2,
@@ -1324,6 +1414,7 @@ export const traitsProfessions = [
   {
     name: "The Long Road",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Your Aura of Endurance grows to 20 ft. Allies in it take 1 less from each persistent damage tick (minimum 0).",
     requirements: {
       powerLevel: 4,
@@ -1334,6 +1425,7 @@ export const traitsProfessions = [
   {
     name: "Sanctuary of the Road",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "LR. For 3 turns, your aura is 30 ft, and allies in it can't be frightened or charmed (those conditions end on them).",
     activation: {
       action: "minor_action",
@@ -1348,6 +1440,7 @@ export const traitsProfessions = [
   {
     name: "Siphon",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Once per fight, an enemy within 30 ft saves or loses 1 Momentum, and you gain 1.",
     targeting: {
       targetCategory: "creature",
@@ -1365,6 +1458,7 @@ export const traitsProfessions = [
   {
     name: "Wear Their Strength",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "When you down a foe, gain +1 to one combat stat of your choice for the rest of the fight. A new one replaces the old.",
     requirements: {
       powerLevel: 4,
@@ -1375,6 +1469,7 @@ export const traitsProfessions = [
   {
     name: "Throne of Ash",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "LR. Every enemy within 30 ft saves or loses all its active buffs, and you gain them for the time they had left (no stacking: only the highest per stat applies).",
     targeting: {
       targetCategory: "creature",
@@ -1415,6 +1510,7 @@ export const traitsProfessions = [
   {
     name: "Cursed Blade",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "A Debt draw made on a technique adds no Debt.",
     requirements: {
       powerLevel: 4,
@@ -1425,6 +1521,7 @@ export const traitsProfessions = [
   {
     name: "Ruin Knight",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.FURY,
     description: "LR. For 3 turns, your Debt draws add no Debt, and creatures frightened of you can't move away from you.",
     activation: {
       action: "minor_action",
@@ -1439,6 +1536,7 @@ export const traitsProfessions = [
   {
     name: "Blood Pact",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Pay in blood.",
     requirements: {
       powerLevel: 2,
@@ -1450,6 +1548,7 @@ export const traitsProfessions = [
   {
     name: "The Bargain",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "The patron raises the stakes.",
     requirements: {
       powerLevel: 4,
@@ -1461,6 +1560,7 @@ export const traitsProfessions = [
   {
     name: "Patron Made Manifest",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "LR. Your patron's avatar appears within 30 ft for 3 turns: a summon (40 HP, PB-4 stats, no concentration). Command: 3d8 of a damage type you choose when you take this path: dark, fire or psychic (Atk), or a 2d8 sphere 10 ft (Save).",
     activation: {
       action: "major_action",
@@ -1475,6 +1575,7 @@ export const traitsProfessions = [
   {
     name: "Feint Mastery",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "A target that fails its save against your Feint counts as having a condition for Openings until the end of your turn.",
     requirements: {
       powerLevel: 2,
@@ -1485,6 +1586,7 @@ export const traitsProfessions = [
   {
     name: "Bind the Blade",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "When your Riposte hits, the attacker also saves or drops its weapon.",
     targeting: {
       targetCategory: "creature",
@@ -1499,6 +1601,7 @@ export const traitsProfessions = [
   {
     name: "Untouchable",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "LR. For 3 turns, when a melee attack misses you, you make Riposte at no cost and without spending your Reaction.",
     targeting: {
       targetCategory: "creature",
@@ -1517,6 +1620,7 @@ export const traitsProfessions = [
   {
     name: "From the Shadows",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Attacking a creature that can't see you counts as an opening.",
     requirements: {
       powerLevel: 2,
@@ -1527,6 +1631,7 @@ export const traitsProfessions = [
   {
     name: "Marked for Death",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Choose your mark.",
     requirements: {
       powerLevel: 4,
@@ -1538,6 +1643,7 @@ export const traitsProfessions = [
   {
     name: "Killing Stroke",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "LR. When you hit a target with an opening and the hit leaves it below ¼ of its hpMax, it's downed.",
     recharge: "long_rest",
     requirements: {
@@ -1549,6 +1655,7 @@ export const traitsProfessions = [
   {
     name: "Cut the Straps",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "A new Opening effect: the target saves or takes −1 Resilience, save-ends (max 3 turns).",
     targeting: {
       targetCategory: "creature",
@@ -1563,6 +1670,7 @@ export const traitsProfessions = [
   {
     name: "Dirty Fighting",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Allies' hits on a creature affected by one of your tricks (Bag of Tricks, Smoke Bomb, Cut the Straps) deal +1d4 (once per ally per turn).",
     requirements: {
       powerLevel: 4,
@@ -1573,6 +1681,7 @@ export const traitsProfessions = [
   {
     name: "Grand Heist",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "LR. A creature within 5 ft saves or loses one item it holds or wears (not worn armor) to you, or one use of a granted power: you can use it once this fight, and it can't until it takes a long rest.",
     targeting: {
       targetCategory: "creature",
@@ -1591,6 +1700,7 @@ export const traitsProfessions = [
   {
     name: "Called Shot",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Once you know your Quarry's weak point, a hit on it can also cripple it. It saves or takes one, save-ends (max 3 turns): leg −10 ft movement, arm −2 Accuracy, or hand it drops what it holds.",
     targeting: {
       targetCategory: "creature",
@@ -1605,6 +1715,7 @@ export const traitsProfessions = [
   {
     name: "Far Shot",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "Your ranged techniques have double range.",
     requirements: {
       powerLevel: 4,
@@ -1615,6 +1726,7 @@ export const traitsProfessions = [
   {
     name: "One Shot",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PRECISION,
     description: "LR. Your next ranged attack against your Quarry hits automatically and is a critical threat (roll to confirm as usual).",
     targeting: {
       targetCategory: "creature",
@@ -1630,6 +1742,7 @@ export const traitsProfessions = [
   {
     name: "Pack Hunt",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "You and your companion each get +1 Accuracy against a target the other hit this round.",
     requirements: {
       powerLevel: 2,
@@ -1640,6 +1753,7 @@ export const traitsProfessions = [
   {
     name: "Wild Bond",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Once per round, your companion acts without a command, at the end of your turn.",
     requirements: {
       powerLevel: 4,
@@ -1650,6 +1764,7 @@ export const traitsProfessions = [
   {
     name: "Alpha",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "LR. For 3 turns, your companion grows huge: +20 HP, its attack deals 4d10, and it acts every turn without a command.",
     activation: {
       action: "minor_action",
@@ -1664,6 +1779,7 @@ export const traitsProfessions = [
   {
     name: "Lay of the Land",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Difficult terrain doesn't slow you. Prepare one more Fieldcraft feature.",
     requirements: {
       powerLevel: 2,
@@ -1674,6 +1790,7 @@ export const traitsProfessions = [
   {
     name: "Killing Ground",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Enemies within 10 ft of a Fieldcraft feature or snare you placed take −2 on saves against your traps.",
     requirements: {
       powerLevel: 4,
@@ -1684,6 +1801,7 @@ export const traitsProfessions = [
   {
     name: "The Pit",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "LR. The ground collapses in a 15 ft sphere within 60 ft. Each creature saves or takes 3d10 bludgeoning and is prone and restrained, save-ends (max 3 turns). The area becomes difficult terrain.",
     targeting: {
       targetCategory: "creature",
@@ -1723,6 +1841,7 @@ export const traitsProfessions = [
   {
     name: "Quick Study",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Once per long rest, cast a spell from your book that isn't slotted.",
     requirements: {
       powerLevel: 2,
@@ -1733,6 +1852,7 @@ export const traitsProfessions = [
   {
     name: "Arcane Analysis",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Learn the affinities of a creature within 60 ft.",
     activation: {
       action: "minor_action",
@@ -1746,6 +1866,7 @@ export const traitsProfessions = [
   {
     name: "Archmage's Recall",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "LR. Until the fight ends, you can cast any spell in your book, slotted or not, and your first spell each turn costs half its MP (rounded up).",
     activation: {
       action: "minor_action",
@@ -1760,6 +1881,7 @@ export const traitsProfessions = [
   {
     name: "Compose",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Invent one new glyph with the GM. Examples: Echo (+3 MP, the spell repeats at the start of your next turn at half dice) or Linger (+2 MP, an area lasts one more turn).",
     requirements: {
       powerLevel: 2,
@@ -1770,6 +1892,7 @@ export const traitsProfessions = [
   {
     name: "Stacked Script",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "+1 glyph per spell.",
     requirements: {
       powerLevel: 4,
@@ -1780,6 +1903,7 @@ export const traitsProfessions = [
   {
     name: "Masterwork Spell",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "LR. Write every glyph you know into one spell, and the glyphs cost no MP.",
     recharge: "long_rest",
     requirements: {
@@ -1791,6 +1915,7 @@ export const traitsProfessions = [
   {
     name: "Warden's Watch",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "You sense glyphs, magical traps and sealed spells within 30 ft.",
     requirements: {
       powerLevel: 2,
@@ -1802,6 +1927,7 @@ export const traitsProfessions = [
   {
     name: "Warding Circle",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "A sealed spell can instead be a 10 ft protective circle: allies inside get +1 Resolve. It lasts until your next long rest.",
     requirements: {
       powerLevel: 4,
@@ -1812,6 +1938,7 @@ export const traitsProfessions = [
   {
     name: "Fortress of Script",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "You can keep up to 5 sealed spells active, and you can set one off as a Reaction if you can see it.",
     activation: {
       action: "reaction",
@@ -1901,6 +2028,7 @@ export const traitsProfessions = [
   {
     name: "Storm Focus",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "The storm answers.",
     requirements: {
       powerLevel: 2,
@@ -1912,6 +2040,7 @@ export const traitsProfessions = [
   {
     name: "Storm Pressure",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Nothing escapes untouched.",
     requirements: {
       powerLevel: 4,
@@ -1923,6 +2052,7 @@ export const traitsProfessions = [
   {
     name: "Eye of the Storm",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Become the storm.",
     requirements: {
       powerLevel: 5,
@@ -1934,6 +2064,7 @@ export const traitsProfessions = [
   {
     name: "Rooting",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "In the waxing moon, creatures take −1 on saves against your restrained, grappled and prone effects.",
     requirements: {
       powerLevel: 2,
@@ -1944,6 +2075,7 @@ export const traitsProfessions = [
   {
     name: "Green Sanctuary",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "In the full moon, at the start of each of your turns, one ally within 10 ft of your familiar heals 1d4. At most 3 times per fight (healing is never at-will).",
     requirements: {
       powerLevel: 4,
@@ -1954,6 +2086,7 @@ export const traitsProfessions = [
   {
     name: "Spring Eternal",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "LR. For 3 turns the moon stays full, and each creature you heal in that time heals 1d4 again at the start of its next turn.",
     effectType: EFFECT_TYPES.HEALING,
     healthEffects: [
@@ -1976,6 +2109,7 @@ export const traitsProfessions = [
   {
     name: "Long Curse",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "Your curses hang on.",
     requirements: {
       powerLevel: 2,
@@ -1987,6 +2121,7 @@ export const traitsProfessions = [
   {
     name: "Rot Spreads",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "When a creature with one of your debuffs is downed, the debuff jumps to another creature within 30 ft for the time it had left (that creature saves).",
     targeting: {
       targetCategory: "creature",
@@ -2001,6 +2136,7 @@ export const traitsProfessions = [
   {
     name: "Black Moon",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.SPELLCRAFT,
     description: "LR. Every enemy within 30 ft saves or is hexed (Hex, you choose the stat for each), save-ends (max 3 turns).",
     targeting: {
       targetCategory: "creature",
@@ -2019,6 +2155,7 @@ export const traitsProfessions = [
   {
     name: "Feral Familiar",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Your familiar becomes a lasting companion (GAME_RULES §9) that can fight. It can still scout.",
     requirements: {
       powerLevel: 2,
@@ -2053,6 +2190,7 @@ export const traitsProfessions = [
   {
     name: "Convincing",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Seeing through your illusions always takes a save against your DC, even by touch. Your Phantasm can move up to 30 ft (Minor) and make sounds.",
     targeting: {
       targetCategory: "creature",
@@ -2067,6 +2205,7 @@ export const traitsProfessions = [
   {
     name: "Hall of Mirrors",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "More of you.",
     requirements: {
       powerLevel: 4,
@@ -2078,6 +2217,7 @@ export const traitsProfessions = [
   {
     name: "Grand Illusion",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "LR. For 3 turns, an illusory scene fills up to a 60 ft cube: terrain, walls, creatures. An enemy that enters or starts its turn inside saves or treats it as real until the end of its next turn (illusory walls block it, illusory pits stop it).",
     targeting: {
       targetCategory: "creature",
@@ -2096,6 +2236,7 @@ export const traitsProfessions = [
   {
     name: "Through the Mirror",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Swap places with any double you can see, at any distance.",
     activation: {
       action: "minor_action",
@@ -2109,6 +2250,7 @@ export const traitsProfessions = [
   {
     name: "Now You See Me",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Gone.",
     requirements: {
       powerLevel: 4,
@@ -2120,6 +2262,7 @@ export const traitsProfessions = [
   {
     name: "The Final Trick",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "While Vanishing Trick keeps you invisible, your doubles can still act (Which One Is Real), and that doesn't end your invisibility.",
     requirements: {
       powerLevel: 5,
@@ -2131,6 +2274,7 @@ export const traitsProfessions = [
   {
     name: "Look Over There",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "An enemy within 30 ft saves or loses its next Minor Action.",
     targeting: {
       targetCategory: "creature",
@@ -2148,6 +2292,7 @@ export const traitsProfessions = [
   {
     name: "Switcheroo",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "Swap them.",
     requirements: {
       powerLevel: 4,
@@ -2159,6 +2304,7 @@ export const traitsProfessions = [
   {
     name: "The Prestige",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.CUNNING,
     description: "LR. Until your next turn, each enemy attack against you or an ally within 30 ft makes the attacker save, or the attack targets another creature of your choice within 5 ft of the original target.",
     targeting: {
       targetCategory: "creature",
@@ -2177,6 +2323,7 @@ export const traitsProfessions = [
   {
     name: "Many Hands",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "One Minor Action commands two of your T1 or tiny spirits.",
     requirements: {
       powerLevel: 2,
@@ -2187,6 +2334,7 @@ export const traitsProfessions = [
   {
     name: "Pack Call",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "When you summon a T1 spirit, two of it appear (one Minor still commands one).",
     requirements: {
       powerLevel: 4,
@@ -2197,6 +2345,7 @@ export const traitsProfessions = [
   {
     name: "Endless Host",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "LR. For 3 turns, each of your T1 or tiny spirits that's destroyed returns at the start of your turn.",
     activation: {
       action: "minor_action",
@@ -2211,6 +2360,7 @@ export const traitsProfessions = [
   {
     name: "Evolve",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Your Bound Spirit gains one: wings (flies), armor (+1 Resilience), reach (10 ft), or menace (its hit makes the target save or be frightened 1 turn).",
     requirements: {
       powerLevel: 2,
@@ -2221,6 +2371,7 @@ export const traitsProfessions = [
   {
     name: "Shared Senses",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Your Bound Spirit uses your Resolve, not 0, and you can see and hear through it at any distance with no action.",
     requirements: {
       powerLevel: 4,
@@ -2231,6 +2382,7 @@ export const traitsProfessions = [
   {
     name: "True Form",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "When you cast Call the Host, it's your Bound Spirit's true form: no concentration, and it keeps your Evolve choice.",
     requirements: {
       powerLevel: 5,
@@ -2242,6 +2394,7 @@ export const traitsProfessions = [
   {
     name: "Lend a Spirit",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "Possession can target a willing ally within 30 ft instead of you.",
     requirements: {
       powerLevel: 2,
@@ -2252,6 +2405,7 @@ export const traitsProfessions = [
   {
     name: "Two Within",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "A creature can hold two Possession gifts at once.",
     requirements: {
       powerLevel: 4,
@@ -2262,6 +2416,7 @@ export const traitsProfessions = [
   {
     name: "Ascension",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.BINDING,
     description: "LR. For 3 turns you become a spirit: you move through creatures and objects, resist bludgeoning, piercing and slashing damage, and have the gift of every spirit whose name you know.",
     activation: {
       action: "minor_action",
@@ -2327,6 +2482,7 @@ export const traitsProfessions = [
   {
     name: "Kinetic Shield",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "When a ranged attack or thrown object targets you or an ally within 30 ft, stop it in the air: the attack misses.",
     activation: {
       action: "reaction",
@@ -2369,6 +2525,7 @@ export const traitsProfessions = [
   {
     name: "Steady Minds",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Hold them together.",
     requirements: {
       powerLevel: 2,
@@ -2380,6 +2537,7 @@ export const traitsProfessions = [
   {
     name: "Common Mind",
     kind: "trait",
+    discipline: TRAIT_DISCIPLINES.PROTECTION,
     description: "Linked allies roll saves with the best Resolve among linked creatures.",
     requirements: {
       powerLevel: 4,

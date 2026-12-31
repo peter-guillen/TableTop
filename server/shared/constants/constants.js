@@ -74,6 +74,19 @@ export const SPELL_SCHOOLS = {
   VITALISM: "vitalism",
 };
 
+// What a trait is about. Only a label for browsing: it has no effect in play,
+// and a trait that fits none of these has no discipline
+// (docs/design/POWER_CATALOG.md section 4)
+export const TRAIT_DISCIPLINES = {
+  PROTECTION: "protection",
+  FORTITUDE: "fortitude",
+  FURY: "fury",
+  PRECISION: "precision",
+  CUNNING: "cunning",
+  SPELLCRAFT: "spellcraft",
+  BINDING: "binding",
+};
+
 export const STATS = {
   MIGHT: "might",
   ACCURACY: "accuracy",

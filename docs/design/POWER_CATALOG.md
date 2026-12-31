@@ -59,6 +59,7 @@ Brainstorm catalog of powers: spells, techniques and traits. **Everything here i
 2. [Abilities (removed)](#2-abilities-removed): the kind is gone; see the [mapping](#former-abilities-2026-11-27)
 3. [Techniques](#3-techniques)
 4. [Traits](#4-traits)
+   - [Disciplines](#disciplines): what each trait is about, and the breakdown by class
    - [Profession cores](#46-profession-cores): the shared core of each profession
    - [Profession paths](#47-profession-paths): the three paths of each profession (L1)
    - [Path tracks](#48-profession-paths-l3-l6-and-l10-batch-2): L3, L6 and L10 path grants
@@ -588,6 +589,49 @@ Techniques are the **main source of weapon damage**. A weapon offers a technique
 ## 4. Traits
 
 Traits are passives, origin features, class grants and feat-like picks. A trait can also be used as an action (grit and stances in 4.9, many class grants); it then shows **Act**, **Cost** and **Roll**. Only traits can have `grantedPowers`. "Source" suggests where the trait belongs: **Prof** (profession level reward), **Species**, **Bg** (background) or **Any**.
+
+### Disciplines
+
+A trait can have one **discipline** (user decision, 2026-12-27). It's a label for browsing and has no effect in play. No class owns one, and any trait keeps its usual requirements. A trait that fits none of the seven has no discipline, rather than a forced one; when enough of those share a theme, they can become a new discipline. New traits get one here and in the seeds.
+
+| Discipline | Idea | Traits | Count |
+| --- | --- | --- | --- |
+| **Protection** | Keep allies standing and punish whoever ignores you | Hold the Line, Challenger's Mark, Shield Wall, Oathbound Guard, Bloodied Fury, Martyr's Resolve, Bulwark Stance, Tactical Mind, Formation, Shield Training, Wider Line, Unbreakable Line, Path of the Bulwark, Bastion Step, The Last Wall, Tactical Mind+, Bear the Burden, Heavier Burdens, Path of the Martyr, Shared Relief, Rally Cry of the Martyr, Martyrdom, Path of the Inquisitor, Accusation, Sentence, Final Judgment, Path of the Pilgrim, Pilgrim's Guard, The Long Road, Sanctuary of the Road, Warding Circle, Kinetic Shield, Path of the Empath, Steady Minds, Common Mind | 35 |
+| **Fortitude** | Refuse to fall, move or break | Immovable, Thick Skin, Brace, Defensive Stance, Second Wind, Second Breath, Iron Will, Mind Over Pain, Unstoppable, Indomitable, Undying, Battle-Hardened, Path of the Juggernaut, Iron Hide, Unstoppable Force, Stand Firm, Unbowed, Saint's Endurance | 18 |
+| **Fury** | Build Momentum and trade safety for force | Battle-Ready, Simmering, Warlord's Tempo, Unbroken Rhythm, Avalanche, Bloodrush, Last Stand, Reckless Stance, Brawler, Weapon Flow, Rolling Steel, Wrecking Ball, Storm of Blades, Lance Charge, Ride Them Down, Thunder of Hooves, Debt, Borrowed Time, Deeper Debt, Debt Collector, Path of the Fallen Knight, Cursed Blade, Ruin Knight, Wear Their Strength | 24 |
+| **Precision** | Land the right hit at the right moment | Killer's Precision, Improved Critical, Deadeye, Spell Sniper, Opportunist, Relentless Pursuit, Dual Wielder, Swift Technique, Steel Rain, Openings, Double Opening, Every Weakness, Feint Mastery, Bind the Blade, Path of the Assassin, From the Shadows, Marked for Death, Killing Stroke, The Hunt, Tracker, Apex Hunter, Path of the Marksman, Called Shot, Far Shot, One Shot | 25 |
+| **Cunning** | Be faster, slipperier and harder to pin down; win with tricks, traps and illusions | Quickdraw, Evasive Reflex, Counterflow, Misdirector, Dodge, Sprint, Sleight, Uncanny Escape, Path of the Skirmisher, Hit and Run, Path of the Usurper, Siphon, Throne of Ash, Tumble, Path of the Duelist, Untouchable, Path of the Saboteur, Cut the Straps, Dirty Fighting, Grand Heist, Fieldcraft, Seasoned Hunter, Path of the Trapper, Lay of the Land, Killing Ground, The Pit, Doubles, Sleight of Hand, Second Double, Which One Is Real, Path of the Illusionist, Convincing, Hall of Mirrors, Grand Illusion, Path of the Escapist, Through the Mirror, Now You See Me, The Final Trick, Path of the Misdirector, Look Over There, Switcheroo, The Prestige | 42 |
+| **Spellcraft** | Shape, fuel and sharpen your magic | Spell Rhythm, Focused Mind, Elemental Focus, Overwhelm, Overcharge, Quickened Casting, Efficient Caster, Arcane Reservoir, Ritualist, Blood Magic, Healer's Hands, Lingering Hex, Psychic Static, Blood Pact, Spellbook, Glyphs, Scribe, Fluent, Grammar of Magic, Path of the Scholar, Quick Study, Arcane Analysis, Archmage's Recall, Path of the Glyphwright, Compose, Stacked Script, Masterwork Spell, Path of the Warden, Warden's Watch, Fortress of Script, Path of the Stormcaller, Storm Focus, Storm Pressure, Eye of the Storm, Moon Phase, Cauldron, Phase Echo, Eclipse, Path of Life, Rooting, Green Sanctuary, Spring Eternal, Path of Death, Long Curse, Rot Spreads, Black Moon | 46 |
+| **Binding** | Draw power from patrons, familiars, companions and spirits | Patron's Gift, Witch's Familiar, Soulbond, Twin Bind, Path of the Cavalier, Path of the Pactbound, The Bargain, Patron Made Manifest, Path of the Beastmaster, Pack Hunt, Wild Bond, Alpha, Feral Familiar, True Names, Bond, Another Name, Path of the Legion, Many Hands, Pack Call, Endless Host, Path of the Binder, Evolve, Shared Senses, True Form, Path of the Medium, Lend a Spirit, Two Within, Ascension | 28 |
+
+**No discipline yet.** Origin traits (4.5) have none on purpose: a species or background already explains them. The rest are grouped by theme, as candidates for a new discipline:
+
+| Theme | Traits | Count |
+| --- | --- | --- |
+| Fate and time | Foresight, Omens, Fate Surge, Two Fates, Fate Sealed, Path of the Doomsayer, Twist of Fate, Prophecy, Doom Fulfilled, Path of the Chronomancer, Echo, Stutter Time, The Stolen Hour | 13 |
+| Mind | The Web, Read Intent, Wider Web, Hive, One Mind, Path of the Dominator, Iron Grip, Lock the Mind, Absolute Rule, Path of the Telekinetic, Grip, Mountain Mover | 12 |
+| Weapon mastery | Arsenal, Master of Arms, Path of the Armsmaster, Second Combination, Weapon Dance, Grand Combination | 6 |
+| Command | Path of the Banneret, Field Commander, Rally to Me | 3 |
+| Shapeshifting | Path of the Wild, Second Skin, Moonbeast | 3 |
+| Fear | Dread, Aura of Dread | 2 |
+| Oaths | Vows | 1 |
+
+**By class.** How many of each class's core and path traits (4.6 to 4.8, all three paths together) fall in each discipline. A character takes one path, so it gets fewer.
+
+| Class | Protection | Fortitude | Fury | Precision | Cunning | Spellcraft | Binding | None |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Warrior | 1 | 4 | 4 | 1 | 2 | — | — | 6 |
+| Knight | 8 | 1 | 3 | — | — | — | 1 | 3 |
+| Paladin | 14 | 2 | — | — | — | — | — | 1 |
+| Warlock | — | — | 8 | — | 3 | 1 | 3 | 2 |
+| Rogue | — | — | — | 9 | 7 | — | — | — |
+| Ranger | — | — | — | 7 | 6 | — | 4 | — |
+| Wizard | 1 | — | — | — | — | 16 | — | — |
+| Sorcerer | — | — | — | — | — | 4 | — | 13 |
+| Witch | — | — | — | — | — | 12 | 2 | 3 |
+| Magician | — | — | — | — | 16 | — | — | — |
+| Summoner | — | — | — | — | — | — | 17 | — |
+| Psychic | 4 | — | — | — | — | — | — | 12 |
 
 ### 4.1 Tank protection (§11: Knight, Paladin and Warrior get one at L1)
 

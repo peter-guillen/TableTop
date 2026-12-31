@@ -71,6 +71,34 @@ describe("Power pre('validate') rules", () => {
       new Power({ ...base, kind: "trait" }).validate(),
     ).resolves.toBeUndefined();
   });
+
+  it("accepts a trait with a discipline, or with it cleared to null", async () => {
+    for (const discipline of ["protection", null]) {
+      await expect(
+        new Power({ ...base, kind: "trait", discipline }).validate(),
+      ).resolves.toBeUndefined();
+    }
+  });
+
+  it("rejects a discipline that isn't in the list", async () => {
+    await expect(
+      new Power({ ...base, kind: "trait", discipline: "command" }).validate(),
+    ).rejects.toMatchObject({ name: "ValidationError" });
+  });
+
+  it("rejects a non-trait with a discipline as a 400", async () => {
+    const power = new Power({
+      ...base,
+      kind: "spell",
+      school: "vitalism",
+      discipline: "fury",
+    });
+
+    await expect(power.validate()).rejects.toMatchObject({
+      status: 400,
+      message: "spell documents cannot declare a discipline",
+    });
+  });
 });
 
 describe("Power powerLevel", () => {

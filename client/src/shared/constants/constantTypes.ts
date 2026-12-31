@@ -6,6 +6,7 @@ import type {
   EffectType,
   OffensiveStat,
   SpellSchool,
+  TraitDiscipline,
 } from "../../features/powers/powerTypes";
 import type { Armor } from "../../features/professions/professionTypes";
 
@@ -156,6 +157,7 @@ export interface Constants {
   DAMAGE_TYPES: DamageType[];
   EFFECT_TYPES: EffectType[];
   SPELL_SCHOOLS: SpellSchool[];
+  TRAIT_DISCIPLINES: TraitDiscipline[];
   SKILLS: Record<string, Skills>;
 
   RARITY: Rarity[];

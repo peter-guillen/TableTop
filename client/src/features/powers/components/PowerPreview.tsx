@@ -170,13 +170,14 @@ export const PowerPreview = ({ powers, showKind }: PowerPreviewProps) => {
           ];
 
           // The muted line under the name: what kind of power it is (on the
-          // All tab), its school, a technique's weapon tags or what a trait
-          // grants, then the description. Duration, recharge and conditions
+          // All tab), its school or discipline, a technique's weapon tags or what
+          // a trait grants, then the description. Duration, recharge and conditions
           // are on the power's own page
           const grantCount = power.grantedPowers?.length ?? 0;
           const meta = [
             showKind ? power.kind : null,
             isSpell ? power.school : null,
+            power.kind === "trait" ? power.discipline : null,
             power.kind === "technique" &&
             (power.requirements?.properties?.length ?? 0) > 0
               ? power.requirements?.properties?.join(", ")

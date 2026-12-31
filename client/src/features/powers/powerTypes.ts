@@ -13,6 +13,15 @@ export type SpellSchool =
   | "noetics"
   | "vitalism";
 
+export type TraitDiscipline =
+  | "protection"
+  | "fortitude"
+  | "fury"
+  | "precision"
+  | "cunning"
+  | "spellcraft"
+  | "binding";
+
 export type EffectType =
   | "damage"
   | "healing"
@@ -85,6 +94,8 @@ export interface Power {
   description: string;
   // Spells only. null when an edit cleared it (a spell changed to another kind)
   school?: SpellSchool | null;
+  // Traits only, and optional. null when an edit cleared it
+  discipline?: TraitDiscipline | null;
   effectType?: EffectType;
 
   healthEffects: HealthEffect[];

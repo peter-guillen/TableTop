@@ -33,13 +33,17 @@ const TRAIT_FLAG_OPTIONS = ["grants_powers", "no_prerequisite"] as const;
 // /api/constants
 const UNTYPED_DAMAGE = "untyped";
 
+// Finds the traits that fit no discipline, next to the real ones from
+// /api/constants
+const NO_DISCIPLINE = "none";
+
 // The URL keys each tab's filters live under. A tab's filters stay set while
 // another tab is open, and come back with it; Clear drops only the filters on
 // screen (the open tab's and the shared ones). Tab ("kind") and search ("q")
 // are not filters
 const SPELL_FILTER_KEYS = ["school", "tier", "action", "flag"];
 const TECHNIQUE_FILTER_KEYS = ["weapon"];
-const TRAIT_FILTER_KEYS = ["activation", "level", "traitFlag"];
+const TRAIT_FILTER_KEYS = ["discipline", "activation", "level", "traitFlag"];
 const SHARED_FILTER_KEYS = ["effect", "damage"];
 
 export const PowerList = () => {
@@ -66,6 +70,7 @@ export const PowerList = () => {
   const selectedWeaponTags = searchParams.get("weapon")?.split(",") ?? [];
   const selectedEffects = searchParams.get("effect")?.split(",") ?? [];
   const selectedDamageTypes = searchParams.get("damage")?.split(",") ?? [];
+  const selectedDisciplines = searchParams.get("discipline")?.split(",") ?? [];
   const selectedTraitActivations =
     searchParams.get("activation")?.split(",") ?? [];
   const selectedTraitLevels = searchParams.get("level")?.split(",") ?? [];
@@ -113,6 +118,10 @@ export const PowerList = () => {
   const damageTypeOptions = [
     ...(constants?.DAMAGE_TYPES ?? []),
     UNTYPED_DAMAGE,
+  ];
+  const disciplineOptions = [
+    ...(constants?.TRAIT_DISCIPLINES ?? []),
+    NO_DISCIPLINE,
   ];
   // Power levels 1-5, from the server. The spell tab adds at-will: a power
   // level 1 spell with no cost and no recharge
@@ -203,6 +212,14 @@ export const PowerList = () => {
 
     if (
       selectedKind === "trait" &&
+      selectedDisciplines.length > 0 &&
+      !selectedDisciplines.includes(power.discipline ?? NO_DISCIPLINE)
+    ) {
+      return false;
+    }
+
+    if (
+      selectedKind === "trait" &&
       selectedTraitActivations.length > 0 &&
       !selectedTraitActivations.includes(power.activation?.action ?? "passive")
     ) {
@@ -248,6 +265,7 @@ export const PowerList = () => {
       selectedFlags.length,
     technique: selectedWeaponTags.length,
     trait:
+      selectedDisciplines.length +
       selectedTraitActivations.length +
       selectedTraitLevels.length +
       selectedTraitFlags.length,
@@ -269,6 +287,11 @@ export const PowerList = () => {
       : []),
     ...(selectedKind === "trait"
       ? [
+          {
+            key: "discipline",
+            label: "Discipline",
+            values: selectedDisciplines,
+          },
           {
             key: "activation",
             label: "Activation",
@@ -398,6 +421,22 @@ export const PowerList = () => {
 
       {selectedKind === "trait" && (
         <>
+          <FilterCheckboxGroup
+            label="Discipline"
+            options={disciplineOptions}
+            selected={selectedDisciplines}
+            onChange={(values) =>
+              setSearchParams(
+                (prev) => {
+                  if (values.length > 0)
+                    prev.set("discipline", values.join(","));
+                  else prev.delete("discipline");
+                  return prev;
+                },
+                { replace: true },
+              )
+            }
+          />
           <FilterCheckboxGroup
             label="Activation"
             options={TRAIT_ACTIVATION_OPTIONS}
