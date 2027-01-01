@@ -64,7 +64,7 @@ export const AccessoriesTab = ({
     <div className="flex flex-col gap-2">
       {accessories.length === 0 && (
         <p className="text-sm italic text-stone-400 dark:text-stone-500">
-          No accessories carried. Add some in the Inventory tab.
+          No accessories carried. Add some in the Item Catalog tab.
         </p>
       )}
       {accessories.map((accessory) => {

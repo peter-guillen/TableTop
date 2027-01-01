@@ -226,6 +226,11 @@ export const LEVEL_ONE_STAT_CAP = 5;
 export const SKILL_RANK_BONUS = 2;
 export const SKILL_RANK_CAPS = [2, 2, 2, 3, 3, 3, 4, 4, 4, 5];
 
+// How many techniques a character can pick from its equipped weapons, both hands
+// together (the first entry is level 1). Techniques with no cost and no recharge
+// are always available and don't count (docs/design/GAME_RULES.md section 9).
+export const TECHNIQUE_PICKS = [2, 2, 3, 3, 4, 4, 5, 5, 6, 6];
+
 // Extra ranks a classless character has to spend, in place of class skills
 export const CLASSLESS_SKILL_RANKS = 2;
 

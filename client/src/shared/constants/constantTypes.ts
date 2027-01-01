@@ -175,6 +175,8 @@ export interface Constants {
   // One entry per level, starting at level 1
   SKILL_RANK_CAPS: number[];
   CLASSLESS_SKILL_RANKS: number;
+  // One entry per level, starting at level 1
+  TECHNIQUE_PICKS: number[];
   MAX_ACCESSORIES: number;
   SHORT_REST_RECOVERY: number;
   BASE_MOM_MAX: number;

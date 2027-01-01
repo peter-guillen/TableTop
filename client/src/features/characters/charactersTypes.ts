@@ -49,6 +49,8 @@ export interface Stats {
 export interface InventoryItem {
   item: Id;
   quantity: number;
+  // The techniques picked for a weapon. Missing until one is picked
+  techniques?: Id[];
 }
 
 export interface Equipment {

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import Character from "./character.model.js";
 import { updateCharacter } from "./character.service.js";
+import Item from "../items/item.model.js";
 import Power from "../powers/power.model.js";
 import Profession from "../professions/profession.model.js";
 import Species from "../species/species.model.js";
@@ -500,6 +501,121 @@ describe("gear", () => {
     await expect(saved.validate()).resolves.not.toThrow();
     saved.set("equipment.armor", RINGS[0]);
     await expect(saved.validate()).rejects.toMatchObject({ status: 400 });
+  });
+});
+
+describe("technique picks", () => {
+  const SWORD = id(811);
+  const DAGGER = id(812);
+  const technique = (n, name, rest = {}) => ({
+    _id: id(n),
+    name,
+    kind: "technique",
+    activation: { cost: 2 },
+    recharge: "unlimited",
+    ...rest,
+    requirements: { properties: ["bladed"], ...rest.requirements },
+  });
+  const [CUT, SPLIT, REND] = [id(821), id(822), id(823)];
+  const SLASH = id(824); // free, so no pick is needed
+  const EXECUTE = id(825); // no cost, but a recharge; level 7
+  const STAB = id(826); // light weapons only
+  const TAUGHT = id(827);
+  const techniques = [
+    technique(821, "Cut"),
+    technique(822, "Split"),
+    technique(823, "Rend"),
+    technique(824, "Slash", { activation: { cost: 0 } }),
+    technique(825, "Execute", {
+      activation: { cost: 0 },
+      recharge: "short_rest",
+      requirements: { powerLevel: 4 },
+    }),
+    technique(826, "Stab", { requirements: { properties: ["light"] } }),
+    technique(827, "Taught", { requirements: { requiredTraits: [PATH] } }),
+    { _id: BOLT, name: "Bolt", kind: "spell" },
+  ];
+  const armed = (inventory, weapons, level = 1) =>
+    character({
+      inventory: inventory.map(([item, ...picks]) => ({
+        item,
+        techniques: picks,
+      })),
+      equipment: { weapons },
+      progression: { level },
+    }).validate();
+
+  beforeEach(() => {
+    Power.find.mockImplementation((query) => ({
+      select: () => ({
+        lean: async () =>
+          techniques.filter((t) =>
+            query._id.$in.map(String).includes(t._id),
+          ),
+      }),
+    }));
+    vi.spyOn(Item, "find").mockImplementation(() => ({
+      select: () => ({
+        lean: async () => [
+          { _id: SWORD, name: "Sword", properties: ["bladed"] },
+          { _id: DAGGER, name: "Dagger", properties: ["bladed", "light"] },
+        ],
+      }),
+    }));
+  });
+
+  it("allows two at level 1 and one more at level 3", async () => {
+    const hands = { mainHand: SWORD };
+    await expect(armed([[SWORD, CUT, SPLIT]], hands)).resolves.not.toThrow();
+    await expect(armed([[SWORD, CUT, SPLIT, REND]], hands)).rejects.toMatchObject(
+      {
+        message: "Too many techniques: 3 picked, 2 allowed at level 1",
+        status: 400,
+      },
+    );
+    await expect(
+      armed([[SWORD, CUT, SPLIT, REND]], hands, 3),
+    ).resolves.not.toThrow();
+  });
+
+  it("shares the limit between two weapons in hand, in either order", async () => {
+    const hands = { mainHand: SWORD, offHand: DAGGER };
+    for (const inventory of [
+      [[SWORD, CUT], [DAGGER, SPLIT, STAB]],
+      [[DAGGER, SPLIT, STAB], [SWORD, CUT]],
+    ]) {
+      await expect(armed(inventory, hands)).rejects.toMatchObject({
+        message: "Too many techniques: 3 picked, 2 allowed at level 1",
+      });
+      // A weapon in the backpack keeps its own picks
+      await expect(armed(inventory, { mainHand: SWORD })).resolves.not.toThrow();
+    }
+    // The same technique on both counts once
+    await expect(
+      armed([[SWORD, CUT, SPLIT], [DAGGER, CUT, SPLIT]], hands),
+    ).resolves.not.toThrow();
+  });
+
+  it("limits a weapon that isn't in hand too", async () => {
+    await expect(
+      armed([[SWORD, CUT, SPLIT, REND]], {}),
+    ).rejects.toMatchObject({ status: 400 });
+  });
+
+  it("doesn't count free or trait-taught techniques, or deleted ones", async () => {
+    await expect(
+      armed([[SWORD, CUT, SPLIT, SLASH, TAUGHT, DELETED]], { mainHand: SWORD }),
+    ).resolves.not.toThrow();
+  });
+
+  it.each([
+    ["one the weapon can't use", STAB, "Sword can't use Stab"],
+    ["a spell", BOLT, "Sword can't use Bolt"],
+    ["one above the level", EXECUTE, "Execute requires level 7"],
+  ])("refuses %s", async (_case, pick, message) => {
+    await expect(
+      armed([[SWORD, pick]], { mainHand: SWORD }),
+    ).rejects.toMatchObject({ message, status: 400 });
   });
 });
 

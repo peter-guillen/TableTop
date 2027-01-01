@@ -61,6 +61,40 @@ export const WeaponsTab = ({
   ];
   const twoHandedEquipped = mainHand !== null && mainHand === offHand;
 
+  const { inventory } = formData;
+  const { level } = formData.progression;
+  // Technique picks. Same rule as character.model.js: each weapon keeps its own,
+  // and the weapons in hand share the limit. A technique with no cost and no
+  // recharge, or one taught by a trait, needs no pick.
+  const limit = constants.TECHNIQUE_PICKS[level - 1];
+  const pickable = powers.filter(
+    (p) =>
+      p.kind === "technique" &&
+      (p.activation?.cost > 0 || p.recharge !== "unlimited") &&
+      (p.requirements?.requiredTraits ?? []).length === 0,
+  );
+  const inHandPicks = new Set(
+    inventory
+      .filter((entry) => entry.item === mainHand || entry.item === offHand)
+      .flatMap((entry) => entry.techniques ?? [])
+      .filter((pick) => pickable.some((p) => p._id === pick)),
+  );
+
+  function toggleTechnique(weaponId: string, techniqueId: string) {
+    patchForm({
+      inventory: inventory.map((entry) => {
+        if (entry.item !== weaponId) return entry;
+        const picks = entry.techniques ?? [];
+        return {
+          ...entry,
+          techniques: picks.includes(techniqueId)
+            ? picks.filter((pick) => pick !== techniqueId)
+            : [...picks, techniqueId],
+        };
+      }),
+    });
+  }
+
   function patchWeapons(next: {
     mainHand: string | null;
     offHand: string | null;
@@ -97,7 +131,14 @@ export const WeaponsTab = ({
     <div className="flex flex-col gap-2">
       {weapons.length === 0 && (
         <p className="text-sm italic text-stone-400 dark:text-stone-500">
-          No weapons carried. Add some in the Inventory tab.
+          No weapons carried. Add some in the Item Catalog tab.
+        </p>
+      )}
+      {inHandPicks.size > limit && (
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+          The weapons in hand have {inHandPicks.size} techniques picked, and
+          level {level} allows {limit}. Remove {inHandPicks.size - limit} before
+          saving.
         </p>
       )}
       {weapons.map((weapon) => {
@@ -124,30 +165,58 @@ export const WeaponsTab = ({
         const damageTypes = [
           ...new Set(weapon.healthEffects.map((e) => e.damageType)),
         ];
-        // A technique is available if the weapon has at least one of its properties
-        const techniqueNames = powers
+        // A weapon offers a technique if it has at least one of its properties
+        const offered = powers.filter(
+          (p) =>
+            p.kind === "technique" &&
+            (p.requirements?.properties ?? []).some((prop) =>
+              (weapon.properties as string[]).includes(prop),
+            ),
+        );
+        // No pick needed: free basics, and techniques taught by a trait
+        const always = offered.filter(
+          (p) =>
+            !pickable.includes(p) &&
+            constants.POWER_LEVEL_UNLOCKS[p.requirements?.powerLevel ?? 1] <=
+              level &&
+            (p.requirements?.requiredTraits ?? []).every((trait) =>
+              traitIds.includes(trait),
+            ),
+        );
+        const untaught = offered.filter((p) =>
+          (p.requirements?.requiredTraits ?? []).some(
+            (trait) => !traitIds.includes(trait),
+          ),
+        );
+        const picks =
+          inventory.find((entry) => entry.item === id)?.techniques ?? [];
+        // A pick that stopped fitting, because the library or the level changed,
+        // stays listed so it can be removed
+        const options = powers
           .filter(
             (p) =>
-              p.kind === "technique" &&
-              (p.requirements?.properties ?? []).some((prop) =>
-                (weapon.properties as string[]).includes(prop),
-              ),
+              (p._id && picks.includes(p._id)) ||
+              (offered.includes(p) &&
+                pickable.includes(p) &&
+                constants.POWER_LEVEL_UNLOCKS[
+                  p.requirements?.powerLevel ?? 1
+                ] <= level),
           )
-          .map((p) => {
-            // What the character still needs: the level that unlocks the
-            // power's level, or the trait teaching it
-            const unlockLevel =
-              constants.POWER_LEVEL_UNLOCKS[p.requirements?.powerLevel ?? 1];
-            const needs = [
-              unlockLevel > formData.progression.level && `Lv ${unlockLevel}`,
-              ...(p.requirements?.requiredTraits ?? [])
-                .filter((trait) => !traitIds.includes(trait))
-                .map((trait) => powers.find((t) => t._id === trait)?.name),
-            ].filter(Boolean);
-            return needs.length > 0
-              ? `${p.name} (${needs.join(", ")})`
-              : p.name;
-          });
+          .sort(
+            (x, y) =>
+              (x.requirements?.powerLevel ?? 1) -
+                (y.requirements?.powerLevel ?? 1) ||
+              x.name.localeCompare(y.name),
+          );
+        const lockedCount = offered.filter(
+          (p) => pickable.includes(p) && !options.includes(p),
+        ).length;
+        // Weapons in hand share the limit
+        const used = sel
+          ? inHandPicks.size
+          : pickable.filter((p) => p._id && picks.includes(p._id)).length;
+        const sharesLimit =
+          sel && mainHand !== null && offHand !== null && mainHand !== offHand;
         const grantedNames = [
           ...weapon.grantedPowers
             .map((g) => powers.find((p) => p._id === g.power)?.name)
@@ -195,6 +264,19 @@ export const WeaponsTab = ({
                     {slotLabel}
                   </span>
                 )}
+                {options.length > 0 && (
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      used > limit
+                        ? "text-red-600 dark:text-red-400"
+                        : used < limit
+                          ? "text-amber-700 dark:text-amber-400"
+                          : "text-stone-500 dark:text-stone-400"
+                    }`}
+                  >
+                    Techniques {used}/{limit}
+                  </span>
+                )}
               </div>
               <span className="text-[10px] text-stone-400 dark:text-stone-500 ml-2">
                 {open ? "▲" : "▼"}
@@ -211,10 +293,88 @@ export const WeaponsTab = ({
                     {damageTypes.join(", ")}
                   </p>
                 )}
-                {techniqueNames.length > 0 && (
-                  <p className="text-xs font-bold text-amber-700 dark:text-amber-400 mt-2">
-                    Techniques: {techniqueNames.join(", ")}
+                {always.length > 0 && (
+                  <p className="text-xs text-stone-600 dark:text-stone-300 mt-2">
+                    <span className="font-bold">Always available:</span>{" "}
+                    {always.map((p) => p.name).join(", ")}
                   </p>
+                )}
+                {untaught.length > 0 && (
+                  <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                    Taught by a trait:{" "}
+                    {untaught
+                      .map(
+                        (p) =>
+                          `${p.name} (${(p.requirements?.requiredTraits ?? [])
+                            .filter((trait) => !traitIds.includes(trait))
+                            .map(
+                              (trait) =>
+                                powers.find((t) => t._id === trait)?.name,
+                            )
+                            .filter(Boolean)
+                            .join(", ")})`,
+                      )
+                      .join(", ")}
+                  </p>
+                )}
+                {options.length > 0 && (
+                  <div className="mt-3">
+                    <p className="text-xs font-bold text-stone-900 dark:text-white">
+                      Pick techniques ({used}/{limit})
+                      {sharesLimit && (
+                        <span className="font-normal text-stone-500 dark:text-stone-400">
+                          {" "}
+                          · shared by both weapons
+                        </span>
+                      )}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 max-h-96 overflow-y-auto">
+                      {options.map((p) => {
+                        if (!p._id) return null;
+                        const techniqueId = p._id;
+                        const picked = picks.includes(techniqueId);
+                        return (
+                          <button
+                            key={techniqueId}
+                            type="button"
+                            aria-pressed={picked}
+                            // One already picked on the other weapon costs nothing
+                            disabled={
+                              !picked &&
+                              used >= limit &&
+                              !(sel && inHandPicks.has(techniqueId))
+                            }
+                            onClick={() => toggleTechnique(id, techniqueId)}
+                            className={`text-left rounded-lg border px-3 py-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                              picked
+                                ? "bg-emerald-100 dark:bg-emerald-500/20 border-emerald-500 dark:border-emerald-400"
+                                : "bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 enabled:hover:border-emerald-300 dark:enabled:hover:border-emerald-500/40"
+                            }`}
+                          >
+                            <span className="flex items-baseline justify-between gap-2">
+                              <span className="text-xs font-bold text-stone-900 dark:text-white">
+                                {picked && "✓ "}
+                                {p.name}
+                              </span>
+                              <span className="shrink-0 text-[11px] text-amber-700 dark:text-amber-400">
+                                {p.activation?.cost > 0
+                                  ? `${p.activation.cost} ${p.activation.resource.toUpperCase()}`
+                                  : p.recharge.replace("_", " ")}
+                              </span>
+                            </span>
+                            <span className="block text-[11px] text-stone-600 dark:text-stone-300 mt-0.5">
+                              {p.description}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {lockedCount > 0 && (
+                      <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-2">
+                        {lockedCount} more unlock at higher levels.
+                      </p>
+                    )}
+                  </div>
                 )}
                 {grantedNames.length > 0 && (
                   <p className="text-xs font-bold text-amber-700 dark:text-amber-400 mt-2">

@@ -2,12 +2,20 @@ import { useState } from "react";
 
 import { EquipmentTab } from "./EquipmentTab";
 import { InventoryTab } from "./InventoryTab";
+import { ItemCatalogTab } from "./ItemCatalogTab";
 import { PowersTab } from "./PowersTab";
 import { SkillsTab } from "./SkillsTab";
 
 import type { CharacterSectionProps } from "../charactersTypes";
 
-const TABS = ["Equipment", "Inventory", "Powers", "Skills"] as const;
+const TABS = [
+  "Equipment",
+  "Inventory",
+  "Item Catalog",
+  "Spells",
+  "Traits",
+  "Skills",
+] as const;
 type Tab = (typeof TABS)[number];
 
 export const CharacterPanel = ({
@@ -29,9 +37,21 @@ export const CharacterPanel = ({
         );
       case "Inventory":
         return <InventoryTab formData={formData} patchForm={patchForm} />;
-      case "Powers":
+      case "Item Catalog":
+        return (
+          <ItemCatalogTab
+            formData={formData}
+            patchForm={patchForm}
+            constants={constants}
+          />
+        );
+      // The key gives each tab its own search and filters
+      case "Spells":
+      case "Traits":
         return (
           <PowersTab
+            key={currentTab}
+            group={currentTab === "Spells" ? "spells" : "traits"}
             formData={formData}
             patchForm={patchForm}
             constants={constants}

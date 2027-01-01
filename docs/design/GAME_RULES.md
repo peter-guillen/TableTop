@@ -268,9 +268,16 @@ Used on species and items (`resistances[]`). They're rare: most creatures have n
 | --------- | ------------------------ | ----- |
 | spell     | `powers.spells` slot     | Has a `school` and follows the spell rules (below). Typically costs MP. |
 | trait     | `powers.traits` slot     | Passives, origin features, class grants and feat-like picks. A trait can also be used as an action (grit, stances, many class grants). Only traits may have `grantedPowers`. |
-| technique | Not slotted              | The main source of weapon damage. A weapon offers a technique if it has **at least one** of the technique's `requirements.properties`. Techniques must list ≥1 property. |
+| technique | Picked per weapon        | The main source of weapon damage. A weapon offers a technique if it has **at least one** of the technique's `requirements.properties`. Techniques must list ≥1 property. See **Technique picks** below. |
 
 - **Slots:** each group starts at 3 (`BASE_POWER_SLOTS`). Level rewards add more.
+- **Technique picks** (user decision, 2026-12-31). A character doesn't get everything a weapon offers. They pick some, so two longsword users can fight differently:
+  - **Each weapon keeps its own picks.** Swapping weapons swaps the techniques.
+  - **Free techniques need no pick.** One with no cost and no recharge is always available.
+  - **2 picks at level 1, plus 1 at levels 3, 5, 7 and 9**, for 6 in total (`TECHNIQUE_PICKS`). New techniques in the library add choices, not picks.
+  - **Two weapons in hand share the limit.** A technique picked on both counts once.
+  - **Picks can change on a long rest.** The app allows it at any time and leaves the timing to the table.
+  - **Techniques taught by a trait are extra.** They need no pick.
 - **Spell schools.** Every spell belongs to one of five schools:
 
 | School | Domain | Example spells |
@@ -366,7 +373,7 @@ Some traits let you take a **form** (the Wild Witch's beast shapes).
 
 **A shield can give Evasion** (user decision, 2026-12-09). The common Kite Shield gives +1. It offers shield techniques and works with traits that need one.
 
-A weapon usually carries 2–3 properties (a halberd is heavy, reach, polearm, bladed), which lets it offer more techniques. Write technique requirements against these tags. Note that "light" the property and "light" the damage type share a name but are unrelated.
+A weapon usually carries 2–3 properties (a halberd is heavy, reach, polearm, bladed), which gives it more techniques to pick from (section 9). Write technique requirements against these tags. Note that "light" the property and "light" the damage type share a name but are unrelated.
 - **Weapon riders** (`healthEffects` on a weapon) are optional bonus damage, usually from quality (runed, blessed, cursed). They apply only to techniques made with that weapon; spells are not weapon-based. Most common weapons have none.
 - **rarity:** common, uncommon, rare, heroic, epic, legendary, mythical.
 - **Value is in gold (gp)**, the standard currency. Value rises with rarity (draft bands):

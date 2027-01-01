@@ -81,6 +81,18 @@ export default async function globalSetup() {
     name: "Boat Spear",
     category: "weapon",
     handedness: "one_handed",
+    properties: ["polearm"],
+  });
+  const technique = {
+    kind: "technique",
+    description: "A technique for the browser tests.",
+    requirements: { powerLevel: 1, properties: ["polearm"] },
+  };
+  await post("/api/powers", { ...technique, name: "Prod" });
+  await post("/api/powers", {
+    ...technique,
+    name: "Harpoon",
+    activation: { action: "major_action", resource: "mp", cost: 2 },
   });
   await post("/api/items", {
     ...item,

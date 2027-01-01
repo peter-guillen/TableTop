@@ -40,7 +40,13 @@ export const CharacterStats = ({
   patchForm,
   constants,
   totals,
-}: CharacterSectionProps & { totals: Record<Stats, number> }) => {
+  ungeared,
+}: CharacterSectionProps & {
+  totals: Record<Stats, number>;
+  // The same stats with nothing equipped. A difference is colored: green when
+  // gear raises the stat, red when it lowers it
+  ungeared: Record<Stats, number>;
+}) => {
   const [editing, setEditing] = useState<ResourceKey | null>(null);
 
   function setResource(key: ResourceKey, value: number) {
@@ -67,6 +73,11 @@ export const CharacterStats = ({
           ({ label, currentKey, maxKey, color, labelColor, barClasses }) => {
             const max = totals[maxKey];
             const current = totals[currentKey];
+            const fromGear = max - ungeared[maxKey];
+            const gearNote =
+              fromGear !== 0
+                ? `${fromGear > 0 ? "+" : ""}${fromGear} from gear`
+                : undefined;
             const percent = max > 0 ? (current / max) * 100 : 0;
 
             return (
@@ -122,7 +133,21 @@ export const CharacterStats = ({
                         )}
                       </span>
                       {" / "}
-                      {max}
+                      <span
+                        title={gearNote}
+                        className={`${
+                          fromGear > 0
+                            ? "text-emerald-700 dark:text-emerald-400"
+                            : fromGear < 0
+                              ? "text-red-600 dark:text-red-400"
+                              : "text-stone-400 dark:text-stone-500"
+                        }`}
+                      >
+                        {max}
+                        {gearNote && (
+                          <span className="sr-only"> ({gearNote})</span>
+                        )}
+                      </span>
                     </p>
                   </div>
                   <div className="h-1.5 w-full bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
@@ -175,6 +200,11 @@ export const CharacterStats = ({
             <div className="rounded-lg border px-2.5 py-1 bg-stone-50 dark:bg-stone-950/60 border-stone-200 dark:border-stone-800 divide-y divide-stone-100 dark:divide-stone-800">
               {stats.map((key) => {
                 const value = totals[key];
+                const fromGear = value - ungeared[key];
+                const gearNote =
+                  fromGear !== 0
+                    ? `${fromGear > 0 ? "+" : ""}${fromGear} from gear`
+                    : undefined;
                 const signed = SIGNED_STATS.includes(key);
                 return (
                   <div
@@ -184,9 +214,21 @@ export const CharacterStats = ({
                     <span className="text-[11px] font-semibold text-stone-600 dark:text-stone-400">
                       {key.charAt(0).toUpperCase() + key.slice(1)}
                     </span>
-                    <span className="text-sm font-extrabold text-stone-900 dark:text-stone-100">
+                    <span
+                      title={gearNote}
+                      className={`text-sm font-extrabold ${
+                        fromGear > 0
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : fromGear < 0
+                            ? "text-red-600 dark:text-red-400"
+                            : "text-stone-900 dark:text-stone-100"
+                      }`}
+                    >
                       {signed && value >= 0 ? "+" : ""}
                       {value}
+                      {gearNote && (
+                        <span className="sr-only"> ({gearNote})</span>
+                      )}
                     </span>
                   </div>
                 );

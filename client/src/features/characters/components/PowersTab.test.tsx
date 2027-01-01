@@ -12,9 +12,11 @@ import { defaultCharacterFormData } from "../characterDefaults";
 import type { CharacterInput } from "../charactersTypes";
 import { PowersTab } from "./PowersTab";
 
-// The tab reads only the power level unlocks
+// Only what the tab reads
 const constants = {
   POWER_LEVEL_UNLOCKS: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 },
+  SPELL_SCHOOLS: ["manifestation", "vitalism"],
+  TRAIT_DISCIPLINES: ["protection", "fury"],
 } as unknown as Constants;
 
 const powers = [
@@ -78,6 +80,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="spells"
           formData={formData}
           patchForm={patchForm}
           constants={constants}
@@ -116,6 +119,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="spells"
           formData={defaultCharacterFormData}
           patchForm={vi.fn()}
           constants={constants}
@@ -123,6 +127,7 @@ describe("PowersTab", () => {
       </Provider>,
     );
 
+    await userEvent.selectOptions(await screen.findByLabelText("Show"), "all");
     expect(await screen.findByText("3 mp")).toBeDefined();
     expect(screen.getAllByText(/\bmp$/)).toHaveLength(1);
   });
@@ -141,6 +146,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="spells"
           formData={formData}
           patchForm={patchForm}
           constants={constants}
@@ -166,6 +172,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="spells"
           formData={defaultCharacterFormData}
           patchForm={vi.fn()}
           constants={constants}
@@ -173,6 +180,8 @@ describe("PowersTab", () => {
       </Provider>,
     );
 
+    // Hidden until "All spells" is chosen
+    await userEvent.selectOptions(await screen.findByLabelText("Show"), "all");
     await userEvent.click(await screen.findByText("Meteor"));
     expect(
       screen.getByRole<HTMLButtonElement>("button", {
@@ -185,6 +194,7 @@ describe("PowersTab", () => {
     const { rerender } = render(
       <Provider store={store}>
         <PowersTab
+          group="spells"
           formData={defaultCharacterFormData}
           patchForm={vi.fn()}
           constants={constants}
@@ -192,6 +202,8 @@ describe("PowersTab", () => {
       </Provider>,
     );
 
+    // Hidden until "All spells" is chosen
+    await userEvent.selectOptions(await screen.findByLabelText("Show"), "all");
     await userEvent.click(await screen.findByText("Smite"));
     expect(
       screen.getByRole<HTMLButtonElement>("button", { name: "Requires Oath" })
@@ -201,6 +213,7 @@ describe("PowersTab", () => {
     rerender(
       <Provider store={store}>
         <PowersTab
+          group="spells"
           formData={{
             ...defaultCharacterFormData,
             powers: { spells: [], traits: ["oath"] },
@@ -220,6 +233,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="traits"
           formData={{
             ...defaultCharacterFormData,
             powers: { spells: ["smite"], traits: ["oath"] },
@@ -241,6 +255,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="traits"
           formData={{
             ...defaultCharacterFormData,
             archetype: { profession: "warden" },
@@ -272,6 +287,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="traits"
           formData={{
             ...defaultCharacterFormData,
             archetype: { profession: "warden" },
@@ -318,6 +334,7 @@ describe("PowersTab", () => {
     render(
       <Provider store={store}>
         <PowersTab
+          group="spells"
           formData={{
             ...defaultCharacterFormData,
             archetype: { profession: "warden" },
@@ -339,5 +356,55 @@ describe("PowersTab", () => {
     expect(patchForm).toHaveBeenCalledWith({
       powers: { spells: ["meteor"], traits: [] },
     });
+  });
+
+  it("keeps spells and traits apart", async () => {
+    render(
+      <Provider store={store}>
+        <PowersTab
+          group="traits"
+          formData={defaultCharacterFormData}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    expect(await screen.findByText("Oath")).toBeTruthy();
+    expect(screen.queryByText("Spark")).toBeNull();
+  });
+
+  it("hides what the character can't have yet, and searches and filters the rest", async () => {
+    vi.stubGlobal("fetch", async (request: Request) =>
+      Response.json(
+        request.url.endsWith("/api/powers")
+          ? powers.map((p) =>
+              p._id === "frost" ? { ...p, school: "vitalism" } : p,
+            )
+          : professions,
+      ),
+    );
+    render(
+      <Provider store={store}>
+        <PowersTab
+          group="spells"
+          formData={defaultCharacterFormData}
+          patchForm={vi.fn()}
+          constants={constants}
+        />
+      </Provider>,
+    );
+
+    // Meteor needs level 5 and Smite needs Oath
+    expect(await screen.findByText("Showing 2 of 4 spells")).toBeTruthy();
+    expect(screen.queryByText("Meteor")).toBeNull();
+    expect(screen.queryByText("Smite")).toBeNull();
+
+    await userEvent.selectOptions(screen.getByLabelText("School"), "vitalism");
+    expect(screen.getByText("Frost")).toBeTruthy();
+    expect(screen.queryByText("Spark")).toBeNull();
+
+    await userEvent.type(screen.getByLabelText("Search spells..."), "spark");
+    expect(screen.getByText(/^No spells match/)).toBeTruthy();
   });
 });

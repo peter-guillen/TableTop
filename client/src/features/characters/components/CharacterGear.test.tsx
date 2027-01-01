@@ -11,12 +11,18 @@ import type { Background } from "../../backgrounds/backgroundTypes";
 import type { Item } from "../../items/itemTypes";
 import type { Profession } from "../../professions/professionTypes";
 import { defaultItemFormData } from "../../items/itemDefaults";
+import { defaultPowerFormData } from "../../powers/powerDefaults";
 import { defaultCharacterFormData } from "../characterDefaults";
 import type { CharacterInput } from "../charactersTypes";
 import { CharacterArchetype } from "./CharacterArchetype";
 import { CharacterPanel } from "./CharacterPanel";
 
-const constants = { MAX_ACCESSORIES: 2 } as Constants;
+const constants = {
+  MAX_ACCESSORIES: 2,
+  POWER_LEVEL_UNLOCKS: { 1: 1, 2: 3 },
+  TECHNIQUE_PICKS: [2, 2, 3],
+  RARITY: ["common", "rare"],
+} as unknown as Constants;
 
 const items = [
   ["sword", "weapon"],
@@ -31,7 +37,22 @@ const items = [
   _id: id,
   name: `Test ${id}`,
   category,
-  ...(category === "weapon" && { handedness: "one_handed" }),
+  ...(category === "weapon" && {
+    handedness: "one_handed",
+    properties: ["bladed"],
+  }),
+  ...(id === "sword" && {
+    rarity: "rare",
+    healthEffects: [
+      {
+        direction: "damage",
+        damageType: "slashing",
+        diceCount: 1,
+        diceSize: 8,
+      },
+    ],
+    statModifiers: [{ stat: "might", value: 1 }],
+  }),
 })) as Item[];
 
 const professions = [
@@ -58,6 +79,26 @@ const backgrounds = [
   },
   { _id: "heir", name: "Heir", startingItems: [{ item: "ring", quantity: 1 }] },
 ] as unknown as Background[];
+
+const technique = (name: string, changes: object = {}) => ({
+  ...defaultPowerFormData,
+  _id: name,
+  name,
+  kind: "technique",
+  activation: { ...defaultPowerFormData.activation, resource: "mp", cost: 2 },
+  requirements: { powerLevel: 1, properties: ["bladed"] },
+  ...changes,
+});
+const powers = [
+  technique("Slash", { activation: { resource: "mp", cost: 0 } }),
+  technique("Cut"),
+  technique("Split"),
+  technique("Rend"),
+  technique("Whirl", {
+    requirements: { powerLevel: 2, properties: ["bladed"] },
+  }),
+  technique("Smash", { requirements: { properties: ["blunt"] } }),
+];
 
 // What the form would save
 let saved: CharacterInput;
@@ -92,7 +133,13 @@ const Builder = ({ start }: { start: Partial<CharacterInput> }) => {
 
 beforeEach(() => {
   vi.stubGlobal("fetch", async (request: Request) =>
-    Response.json(request.url.endsWith("/api/items") ? items : []),
+    Response.json(
+      request.url.endsWith("/api/items")
+        ? items
+        : request.url.endsWith("/api/powers")
+          ? powers
+          : [],
+    ),
   );
 });
 
@@ -108,11 +155,11 @@ describe("inventory and equipment", () => {
     render(<Builder start={{}} />);
     expect(
       await screen.findByText(
-        "No armor carried. Add some in the Inventory tab.",
+        "No armor carried. Add some in the Item Catalog tab.",
       ),
     ).toBeTruthy();
 
-    await user.click(screen.getByRole("button", { name: "Inventory" }));
+    await user.click(screen.getByRole("button", { name: "Item Catalog" }));
     await user.click(
       await screen.findByRole("button", { name: "Add Test mail" }),
     );
@@ -137,15 +184,41 @@ describe("inventory and equipment", () => {
         }}
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Inventory" }));
+    await user.click(screen.getByRole("button", { name: "Item Catalog" }));
     await user.click(
       await screen.findByRole("button", { name: "Add Test ring" }),
     );
     expect(saved.inventory).toEqual([{ item: "ring", quantity: 2 }]);
 
+    await user.click(screen.getByRole("button", { name: "Inventory" }));
+    await user.click(
+      screen.getByRole("button", { name: "One more Test ring" }),
+    );
+    expect(saved.inventory).toEqual([{ item: "ring", quantity: 3 }]);
     await user.click(screen.getByRole("button", { name: "Remove Test ring" }));
     expect(saved.inventory).toEqual([]);
     expect(saved.equipment.accessories).toEqual([]);
+  });
+
+  it("keeps the catalog out of the inventory, and filters it", async () => {
+    const user = userEvent.setup();
+    render(<Builder start={{ inventory: [{ item: "ring", quantity: 2 }] }} />);
+    await user.click(screen.getByRole("button", { name: "Inventory" }));
+    expect(await screen.findByText("Test ring")).toBeTruthy();
+    expect(screen.queryByText("Test cloak")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Item Catalog" }));
+    expect(screen.getByText("Showing 7 of 7 items")).toBeTruthy();
+    expect(screen.getByText("2 carried")).toBeTruthy();
+    expect(screen.getByText("1d8 slashing · might +1")).toBeTruthy();
+
+    await user.selectOptions(screen.getByLabelText("Item type"), "weapon");
+    expect(screen.getByText("Showing 2 of 7 items")).toBeTruthy();
+    await user.selectOptions(screen.getByLabelText("Rarity"), "rare");
+    expect(screen.getByText("Showing 1 of 7 items")).toBeTruthy();
+    expect(screen.getByText("Test sword")).toBeTruthy();
+    await user.type(screen.getByLabelText("Search items..."), "axe");
+    expect(screen.getByText(/No items match/)).toBeTruthy();
   });
 
   it("blocks a third accessory", async () => {
@@ -170,6 +243,74 @@ describe("inventory and equipment", () => {
   });
 });
 
+describe("technique picks", () => {
+  const pick = (name: string) =>
+    screen.getByRole<HTMLButtonElement>("button", {
+      name: new RegExp(`^(✓ )?${name}`),
+    });
+
+  it("keeps each weapon's own picks, up to the limit", async () => {
+    const user = userEvent.setup();
+    render(
+      <Builder
+        start={{
+          inventory: ["sword", "axe"].map((item) => ({ item, quantity: 1 })),
+          equipment: {
+            ...defaultCharacterFormData.equipment,
+            weapons: { mainHand: "sword", offHand: null },
+          },
+        }}
+      />,
+    );
+    await user.click(await screen.findByText("Test sword"));
+    expect(
+      (await screen.findByText("Always available:")).parentElement?.textContent,
+    ).toBe("Always available: Slash");
+    expect(screen.getByText("1 more unlock at higher levels.")).toBeTruthy();
+    expect(screen.queryByText("Smash")).toBeNull();
+
+    await user.click(pick("Cut"));
+    await user.click(pick("Split"));
+    expect(pick("Rend").disabled).toBe(true);
+    expect(saved.inventory).toEqual([
+      { item: "sword", quantity: 1, techniques: ["Cut", "Split"] },
+      { item: "axe", quantity: 1 },
+    ]);
+
+    await user.click(pick("Cut"));
+    await user.click(pick("Rend"));
+    expect(saved.inventory[0].techniques).toEqual(["Split", "Rend"]);
+  });
+
+  it("shares the limit between two weapons in hand", async () => {
+    const user = userEvent.setup();
+    render(
+      <Builder
+        start={{
+          inventory: [
+            { item: "sword", quantity: 1, techniques: ["Cut"] },
+            { item: "axe", quantity: 1, techniques: ["Split", "Rend"] },
+          ],
+          equipment: {
+            ...defaultCharacterFormData.equipment,
+            weapons: { mainHand: "sword", offHand: null },
+          },
+        }}
+      />,
+    );
+    await user.click(await screen.findByText("Test axe"));
+    expect(screen.queryByRole("alert")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Off hand" }));
+    expect(screen.getByRole("alert").textContent).toContain("Remove 1");
+
+    await user.click(pick("Rend"));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(pick("Rend").disabled).toBe(true);
+    // Already picked on the sword, so it takes no extra pick
+    expect(pick("Cut").disabled).toBe(false);
+  });
+});
+
 describe("starting gear", () => {
   it("swaps with the class and background, and keeps added items", async () => {
     const user = userEvent.setup();
@@ -183,7 +324,7 @@ describe("starting gear", () => {
       armor: "mail",
     });
 
-    await user.click(screen.getByRole("button", { name: "Inventory" }));
+    await user.click(screen.getByRole("button", { name: "Item Catalog" }));
     await user.click(
       await screen.findByRole("button", { name: "Add Test cloak" }),
     );

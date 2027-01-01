@@ -56,7 +56,7 @@ export const ArmorsTab = ({ formData, patchForm }: CharacterSectionProps) => {
     <div className="flex flex-col gap-2">
       {armors.length === 0 && (
         <p className="text-sm italic text-stone-400 dark:text-stone-500">
-          No armor carried. Add some in the Inventory tab.
+          No armor carried. Add some in the Item Catalog tab.
         </p>
       )}
       {armors.map((armor) => {

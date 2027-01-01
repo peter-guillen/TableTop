@@ -21,17 +21,28 @@ test("a player builds a character and levels it up", async ({ page }) => {
     .selectOption("Warden");
 
   // Level 1: the class grants Tough, and the player picks Swift over Calm
+  await page.getByRole("button", { name: "Choose level 1 rewards" }).click();
   await page.getByRole("button", { name: /^Swift/ }).click();
-  await page.getByRole("button", { name: "Claim Rewards" }).click();
+  await page.getByRole("button", { name: "Claim level 1" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Powers", exact: true }).click();
+  await page.getByRole("button", { name: "Traits", exact: true }).click();
   await expect(
     page.getByText("Traits (0/3, +2 from class, +1 from origin)"),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Spells", exact: true }).click();
+  // Meteor is above the character's level, so it's hidden at first. Enter in
+  // the search box must not save the character
+  await expect(page.getByText("Spark", { exact: true })).toBeVisible();
+  await expect(page.getByText("Meteor", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Show", { exact: true }).selectOption("all");
+  await page.getByLabel("Search spells...").fill("meteor");
+  await page.getByLabel("Search spells...").press("Enter");
   await page.getByText("Meteor", { exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Requires level 5" }),
   ).toBeDisabled();
+  await page.getByLabel("Search spells...").fill("");
   await page.getByText("Spark", { exact: true }).click();
   await page.getByRole("button", { name: "Select", exact: true }).click();
   await expect(page.getByText("Spells (1/3)")).toBeVisible();
@@ -44,15 +55,21 @@ test("a player builds a character and levels it up", async ({ page }) => {
 
   // An item from the library has to be carried before it can be worn. Enter in
   // the search box must not save the character
-  await page.getByRole("button", { name: "Inventory", exact: true }).click();
-  await page.getByLabel("Search items").fill("tide");
-  await page.getByLabel("Search items").press("Enter");
+  await page.getByRole("button", { name: "Item Catalog", exact: true }).click();
+  await page.getByLabel("Search items...").fill("tide");
+  await page.getByLabel("Search items...").press("Enter");
   await page.getByRole("button", { name: "Add Tide Ring" }).click();
   await page.getByRole("button", { name: "Equipment", exact: true }).click();
   await expect(page.getByText("Accessories (0/2)")).toBeVisible();
   await page.getByText("Tide Ring", { exact: true }).click();
   await page.getByRole("button", { name: "Equip", exact: true }).click();
   await expect(page.getByText("Accessories (1/2)")).toBeVisible();
+
+  // A technique with a cost is picked for the weapon. Prod is free
+  await page.getByText("Boat Spear", { exact: true }).last().click();
+  await expect(page.getByText("Always available: Prod")).toBeVisible();
+  await page.getByRole("button", { name: /^Harpoon/ }).click();
+  await expect(page.getByText("Pick techniques (1/2)")).toBeVisible();
 
   await page.getByRole("button", { name: "Create Character" }).click();
 
@@ -70,6 +87,8 @@ test("a player builds a character and levels it up", async ({ page }) => {
     /^Swift/,
     /^Gills/,
     /^Brass Compass/,
+    /^Prod/,
+    /^Harpoon/,
   ]) {
     await expect(page.getByRole("link", { name })).toBeVisible();
   }
@@ -82,7 +101,7 @@ test("a player builds a character and levels it up", async ({ page }) => {
   // Level 2 opens one more spell slot
   await page.getByRole("link", { name: "Edit" }).click();
   await page.getByRole("button", { name: "Level Up" }).click();
-  await page.getByRole("button", { name: "Claim Rewards" }).click();
+  await page.getByRole("button", { name: "Claim level 2" }).click();
   await page.getByRole("button", { name: "Save Changes" }).click();
   // Wait for the sheet: the editor shows the same "Level 2" line before saving
   await expect(page).toHaveURL(/\/characters\/[0-9a-f]{24}$/);

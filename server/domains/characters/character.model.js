@@ -5,9 +5,11 @@ import {
   POWER_LEVEL_UNLOCKS,
   BASE_POWER_SLOTS,
   SKILL_RANK_CAPS,
+  TECHNIQUE_PICKS,
   CLASSLESS_SKILL_RANKS,
   MAX_ACCESSORIES,
 } from "../../shared/constants/constants.js";
+import Item from "../items/item.model.js";
 import Power from "../powers/power.model.js";
 import Background from "../backgrounds/background.model.js";
 import Species from "../species/species.model.js";
@@ -77,6 +79,9 @@ const characterSchema = new Schema(
       {
         item: { type: Schema.Types.ObjectId, ref: "Item", required: true },
         quantity: { type: Number, default: 1, min: 1 },
+        // The techniques picked for this weapon. They stay with it, so each
+        // weapon has its own (decided 2026-12-31)
+        techniques: [{ type: Schema.Types.ObjectId, ref: "Power" }],
       },
     ],
 
@@ -152,6 +157,92 @@ characterSchema.pre("validate", function () {
       new Error("Equipped items must be in the character's inventory"),
       { status: 400 },
     );
+  }
+});
+
+// Technique picks: a weapon's picks are techniques it offers (they share a
+// property) that the character's level unlocks. One weapon, or the two in hand
+// together, can have TECHNIQUE_PICKS of them for the level. Techniques that are
+// free to use or taught by a trait are available without a pick, so they don't
+// count. Techniques and weapons deleted from the library are ignored, like
+// powers below.
+characterSchema.pre("validate", async function () {
+  if (
+    !this.isNew &&
+    !this.isModified("inventory") &&
+    !this.isModified("equipment") &&
+    !this.isModified("progression")
+  ) {
+    return;
+  }
+
+  const entries = this.inventory.filter((entry) => entry.techniques.length > 0);
+  if (entries.length === 0) return;
+
+  const level = this.progression?.level ?? 1;
+  const limit = TECHNIQUE_PICKS[level - 1];
+  const weapons = await Item.find({
+    _id: { $in: entries.map((entry) => entry.item) },
+  })
+    .select("name properties")
+    .lean();
+  const techniques = await Power.find({
+    _id: { $in: entries.flatMap((entry) => entry.techniques) },
+  })
+    .select("name kind activation.cost recharge requirements")
+    .lean();
+
+  const inHand = [
+    this.equipment?.weapons?.mainHand,
+    this.equipment?.weapons?.offHand,
+  ].map(String);
+  // A technique picked on both weapons in hand counts once
+  const inHandPicks = new Set();
+  for (const entry of entries) {
+    const weapon = weapons.find((w) => String(w._id) === String(entry.item));
+    if (!weapon) continue;
+
+    const picks = new Set();
+    for (const id of entry.techniques.map(String)) {
+      const technique = techniques.find((t) => String(t._id) === id);
+      if (!technique) continue;
+
+      const { properties = [], requiredTraits = [], powerLevel = 1 } =
+        technique.requirements ?? {};
+      if (
+        technique.kind !== "technique" ||
+        !properties.some((property) => weapon.properties?.includes(property))
+      ) {
+        throw Object.assign(
+          new Error(`${weapon.name} can't use ${technique.name}`),
+          { status: 400 },
+        );
+      }
+      if (POWER_LEVEL_UNLOCKS[powerLevel] > level) {
+        throw Object.assign(
+          new Error(
+            `${technique.name} requires level ${POWER_LEVEL_UNLOCKS[powerLevel]}`,
+          ),
+          { status: 400 },
+        );
+      }
+      const isBasic =
+        !technique.activation?.cost &&
+        (technique.recharge ?? "unlimited") === "unlimited";
+      if (isBasic || requiredTraits.length > 0) continue;
+      picks.add(id);
+      if (inHand.includes(String(entry.item))) inHandPicks.add(id);
+    }
+
+    const used = Math.max(picks.size, inHandPicks.size);
+    if (used > limit) {
+      throw Object.assign(
+        new Error(
+          `Too many techniques: ${used} picked, ${limit} allowed at level ${level}`,
+        ),
+        { status: 400 },
+      );
+    }
   }
 });
 

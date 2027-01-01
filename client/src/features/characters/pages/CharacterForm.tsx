@@ -139,13 +139,13 @@ export const CharacterForm = () => {
   };
 
   const { identity, origin, archetype, mode, progression } = formData;
-  const totals = getCharacterStats(formData, {
-    species,
-    backgrounds,
-    professions,
-    items,
-    constants,
-  });
+  const library = { species, backgrounds, professions, items, constants };
+  const totals = getCharacterStats(formData, library);
+  // The same character with nothing equipped, to color what gear changes
+  const ungeared = getCharacterStats(
+    { ...formData, equipment: defaultCharacterFormData.equipment },
+    library,
+  );
   const professionName =
     mode === "classless"
       ? "Classless"
@@ -254,7 +254,11 @@ export const CharacterForm = () => {
                 patchForm={patchForm}
                 constants={constants}
               />
-              <CharacterLoadout formData={formData} patchForm={patchForm} />
+              <CharacterLoadout
+                formData={formData}
+                patchForm={patchForm}
+                constants={constants}
+              />
             </div>
             <div className="lg:order-3">
               <CharacterStats
@@ -262,6 +266,7 @@ export const CharacterForm = () => {
                 patchForm={patchForm}
                 constants={constants}
                 totals={totals}
+                ungeared={ungeared}
               />
             </div>
           </div>
