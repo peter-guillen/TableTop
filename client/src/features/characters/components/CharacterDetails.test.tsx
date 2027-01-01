@@ -19,9 +19,10 @@ const library: Record<string, unknown> = {
       DEFENSIVE: { label: "Defense", stats: ["evasion"] },
       MOBILITY: { label: "Mobility", stats: ["movement"] },
     },
-    SKILLS: {},
+    SKILLS: { STEALTH: "stealth" },
     POWER_LEVEL_UNLOCKS: { 1: 1, 2: 3, 3: 5, 4: 7, 5: 9 },
     SKILL_RANK_BONUS: 2,
+    TECHNIQUE_PICKS: [2],
     SKILL_RANK_CAPS: [2],
     LEVEL_ONE_STAT_CAP: 5,
     BASE_MOM_MAX: 5,
@@ -76,6 +77,14 @@ const library: Record<string, unknown> = {
       kind: "technique",
       requirements: { properties: ["shield"], requiredTraits: ["training"] },
     },
+    {
+      ...defaultPowerFormData,
+      _id: "crush",
+      name: "Crush",
+      kind: "technique",
+      activation: { ...defaultPowerFormData.activation, cost: 2 },
+      requirements: { properties: ["shield"] },
+    },
   ],
   "/api/items": [
     {
@@ -84,6 +93,20 @@ const library: Record<string, unknown> = {
       properties: ["shield"],
       healthEffects: [],
       statModifiers: [],
+      resistances: [],
+      grantedPowers: [],
+    },
+    {
+      _id: "boots",
+      name: "Boots",
+      properties: [],
+      healthEffects: [],
+      statModifiers: [
+        { stat: "evasion", value: 2 },
+        { stat: "movement", value: -1 },
+        { stat: "hpMax", value: 5 },
+        { stat: "stealth", value: 2 },
+      ],
       resistances: [],
       grantedPowers: [],
     },
@@ -239,6 +262,32 @@ describe("play mode", () => {
   });
 });
 
+describe("what gear changes", () => {
+  it("colors bonuses green and penalties red, and leaves the rest", async () => {
+    saved = {
+      ...saved,
+      equipment: {
+        ...defaultCharacterFormData.equipment,
+        accessories: ["boots"],
+      },
+    };
+    await openSheet();
+    // Evasion and stealth
+    const raised = screen.getAllByTitle("+2 from gear");
+    expect(raised).toHaveLength(2);
+    raised.forEach((el) => expect(el.className).toContain("text-emerald"));
+    expect(screen.getByTitle("+5 from gear").textContent).toContain("35");
+    expect(screen.getByTitle("-1 from gear").className).toContain("text-red");
+    // Might, MP and Momentum
+    expect(screen.getAllByTitle(/from gear/)).toHaveLength(4);
+  });
+
+  it("colors nothing without gear", async () => {
+    await openSheet();
+    expect(screen.queryByTitle(/from gear/)).toBeNull();
+  });
+});
+
 describe("techniques", () => {
   const equipment = {
     ...defaultCharacterFormData.equipment,
@@ -250,6 +299,23 @@ describe("techniques", () => {
     await openSheet();
     expect(screen.getByRole("link", { name: "Bash" })).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Slam" })).toBeNull();
+  });
+
+  it("shows one with a cost only when it's picked for the weapon", async () => {
+    saved = { ...saved, equipment };
+    await openSheet();
+    expect(screen.getByText("Techniques (0/2 picked)")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Crush" })).toBeNull();
+    cleanup();
+    store.dispatch(baseApi.util.resetApiState());
+
+    saved = {
+      ...saved,
+      inventory: [{ item: "shield", quantity: 1, techniques: ["crush"] }],
+    };
+    await openSheet();
+    expect(screen.getByText("Techniques (1/2 picked)")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Crush" })).toBeTruthy();
   });
 
   it("shows it once the trait is there", async () => {

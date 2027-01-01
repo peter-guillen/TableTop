@@ -7,6 +7,7 @@ import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
 import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
 import { useGetAllSpeciesQuery } from "../../species/api/speciesApi";
+import { defaultCharacterFormData } from "../characterDefaults";
 import { getCharacterSkills } from "../characterStats";
 
 const STEP_BUTTON =
@@ -29,14 +30,23 @@ export const SkillsTab = ({
   if (isError)
     return <p className="text-sm text-red-500">Failed to load skills.</p>;
 
-  const { skills, cap, available, spent } = getCharacterSkills(formData, {
+  const library = {
     species,
     backgrounds,
     professions,
     items,
     powers,
     constants,
-  });
+  };
+  const { skills, cap, available, spent } = getCharacterSkills(
+    formData,
+    library,
+  );
+  // The same skills with nothing equipped, to color what gear changes
+  const ungeared = getCharacterSkills(
+    { ...formData, equipment: defaultCharacterFormData.equipment },
+    library,
+  ).skills;
   const left = available - spent;
 
   function setRanks(skill: Skills, ranks: number) {
@@ -63,6 +73,12 @@ export const SkillsTab = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {skills.map(({ skill, sources, spent: ranks, rank, bonus }) => {
           const overCap = sources.length + ranks > cap;
+          const fromGear =
+            bonus - (ungeared.find((s) => s.skill === skill)?.bonus ?? 0);
+          const gearNote =
+            fromGear !== 0
+              ? `${fromGear > 0 ? "+" : ""}${fromGear} from gear`
+              : undefined;
           return (
             <div
               key={skill}
@@ -85,8 +101,18 @@ export const SkillsTab = ({
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="w-8 text-right text-sm font-extrabold text-stone-900 dark:text-stone-100">
+                <span
+                  title={gearNote}
+                  className={`w-8 text-right text-sm font-extrabold ${
+                    fromGear > 0
+                      ? "text-emerald-700 dark:text-emerald-400"
+                      : fromGear < 0
+                        ? "text-red-600 dark:text-red-400"
+                        : "text-stone-900 dark:text-stone-100"
+                  }`}
+                >
                   {bonus < 0 ? bonus : `+${bonus}`}
+                  {gearNote && <span className="sr-only"> ({gearNote})</span>}
                 </span>
                 <button
                   type="button"

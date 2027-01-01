@@ -44,9 +44,10 @@ Verify changes with `npm test`, `npm run lint` and `npm run build` (which type-c
 ## Character stats
 
 - **A character's stats are never saved.** `getCharacterStats` in `features/characters/characterStats.ts` adds them up from the class (or the classless base line), species, background, claimed level rewards and equipped gear, then applies the level 1 cap. The builder, the sheet and the list all call it. It's an approved exception to primary rule 2: change the math there, never inline.
+- **Green and red numbers mean gear.** The builder and the sheet run the same math again with nothing equipped (`ungeared`) and color the difference. Bonuses from the class, species, background and levels stay neutral.
 - **Skills work the same way.** `getCharacterSkills`, in the same file, adds ranks from the class, background, gear and the player's own `skillRanks` (the only part that's saved). `character.model.js` checks the spent ranks with the same rules: change them together.
 - **Traits from the species and background aren't saved either.** They use no slot and count for `requiredTraits`. `PowersTab`, `CharacterProgression` and `CharacterDetails` read them from the species and background.
-- **Only carried items can be equipped.** The gear tabs list what's in `inventory`, and removing an item unequips it. `character.model.js` checks this and `MAX_ACCESSORIES`.
+- **Only carried items can be equipped.** The gear tabs list what's in `inventory`, and removing an item in `InventoryTab` unequips it. Items are added in `ItemCatalogTab`. A weapon's technique picks are in its inventory entry (`techniques`) and chosen in `WeaponsTab`. `character.model.js` checks this and `MAX_ACCESSORIES`.
 - **Play mode saves on its own.** `CharacterDetails` sends only `stats` and `conditions`, one request at a time, so fast clicks can't save an older value last. The server doesn't log these saves.
 - Only current values are saved: `stats.resources.mom`, plus `hp` and `mp` when they're below full. A missing `hp` or `mp` means full.
 

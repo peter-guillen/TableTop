@@ -35,6 +35,8 @@ const RESOURCE_BARS = [
 
 interface CharacterPlayProps {
   totals: Record<Stats, number>;
+  // The same stats with nothing equipped, to color what gear changes
+  ungeared: Record<Stats, number>;
   conditions: Id[];
   constants: Constants;
   onResources: (changes: Partial<Record<ResourceKey, number>>) => void;
@@ -45,6 +47,7 @@ interface CharacterPlayProps {
 // saves every change on its own
 export const CharacterPlay = ({
   totals,
+  ungeared,
   conditions,
   constants,
   onResources,
@@ -66,6 +69,11 @@ export const CharacterPlay = ({
         ({ label, currentKey, maxKey, color, labelColor, barClasses }) => {
           const max = totals[maxKey];
           const current = totals[currentKey];
+          const fromGear = max - ungeared[maxKey];
+          const gearNote =
+            fromGear !== 0
+              ? `${fromGear > 0 ? "+" : ""}${fromGear} from gear`
+              : undefined;
           const percent = max > 0 ? (current / max) * 100 : 0;
           return (
             <div key={label}>
@@ -91,7 +99,21 @@ export const CharacterPlay = ({
                         {current}
                       </span>
                       {" / "}
-                      {max}
+                      <span
+                        title={gearNote}
+                        className={`${
+                          fromGear > 0
+                            ? "text-emerald-700 dark:text-emerald-400"
+                            : fromGear < 0
+                              ? "text-red-600 dark:text-red-400"
+                              : "text-stone-400 dark:text-stone-500"
+                        }`}
+                      >
+                        {max}
+                        {gearNote && (
+                          <span className="sr-only"> ({gearNote})</span>
+                        )}
+                      </span>
                     </p>
                   </div>
                   <div className="h-1.5 w-full bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">

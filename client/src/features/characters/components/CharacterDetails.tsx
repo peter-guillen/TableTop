@@ -17,7 +17,10 @@ import { useGetAllProfessionsQuery } from "../../professions/api/professionApi";
 import { useGetAllItemsQuery } from "../../items/api/itemApi";
 import { useGetAllPowersQuery } from "../../powers/api/powerApi";
 import { getCharacterSkills, getCharacterStats } from "../characterStats";
-import { defaultProgression } from "../characterDefaults";
+import {
+  defaultCharacterFormData,
+  defaultProgression,
+} from "../characterDefaults";
 import { CharacterPlay } from "./CharacterPlay";
 import type { PlayState, ResourceKey } from "../charactersTypes";
 import type { Power } from "../../powers/powerTypes";
@@ -146,19 +149,29 @@ export const CharacterDetails = () => {
   const progression = { ...defaultProgression, ...character.progression };
   // Classless characters saved before 2026-12-09 have no archetype
   const archetype = character.archetype ?? {};
-  const skills = getCharacterSkills(
-    {
-      ...character,
-      progression,
-      archetype,
-      // Characters saved before skill ranks have none
-      skillRanks: character.skillRanks ?? [],
-    },
-    { species, backgrounds, professions, items, powers, constants },
-  ).skills.filter(({ bonus }) => bonus !== 0);
-  const totals = getCharacterStats(
-    { ...character, ...play, progression, archetype },
-    { species, backgrounds, professions, items, constants },
+  const library = {
+    species,
+    backgrounds,
+    professions,
+    items,
+    powers,
+    constants,
+  };
+  const sheet = {
+    ...character,
+    ...play,
+    progression,
+    archetype,
+    // Characters saved before skill ranks have none
+    skillRanks: character.skillRanks ?? [],
+  };
+  const totals = getCharacterStats(sheet, library);
+  // The same character with nothing equipped, to color what gear changes
+  const bare = { ...sheet, equipment: defaultCharacterFormData.equipment };
+  const ungeared = getCharacterStats(bare, library);
+  const ungearedSkills = getCharacterSkills(bare, library).skills;
+  const skills = getCharacterSkills(sheet, library).skills.filter(
+    ({ bonus }) => bonus !== 0,
   );
 
   // Characters saved before play mode have no conditions
@@ -281,11 +294,16 @@ export const CharacterDetails = () => {
     .map((accessoryId) => items.find((i) => i._id === accessoryId))
     .filter((i) => i !== undefined);
 
-  // A technique is available if an equipped weapon has at least one of its properties
-  const weaponProperties = weaponSlots.flatMap(
-    ({ id: weaponId }) =>
-      (items.find((i) => i._id === weaponId)?.properties as string[]) ?? [],
-  );
+  // A weapon in hand offers a technique if it has at least one of its
+  // properties. The technique is then free, taught by a trait, or picked for
+  // that weapon. Same rule as character.model.js.
+  const weaponsInHand = weaponSlots.map(({ id: weaponId }) => ({
+    properties: (items.find((i) => i._id === weaponId)?.properties ??
+      []) as string[],
+    picks:
+      character.inventory.find((entry) => entry.item === weaponId)
+        ?.techniques ?? [],
+  }));
   // Some techniques also have to be taught by a trait
   const traitIds = [
     ...character.powers.traits,
@@ -294,13 +312,27 @@ export const CharacterDetails = () => {
   const techniques = powers.filter(
     (p) =>
       p.kind === "technique" &&
-      (p.requirements?.properties ?? []).some((prop) =>
-        weaponProperties.includes(prop),
+      constants.POWER_LEVEL_UNLOCKS[p.requirements?.powerLevel ?? 1] <=
+        progression.level &&
+      weaponsInHand.some(
+        ({ properties, picks }) =>
+          (p.requirements?.properties ?? []).some((prop) =>
+            properties.includes(prop),
+          ) &&
+          ((!p.activation?.cost && p.recharge === "unlimited") ||
+            (p.requirements?.requiredTraits ?? []).length > 0 ||
+            picks.includes(p._id ?? "")),
       ) &&
       (p.requirements?.requiredTraits ?? []).every((trait) =>
         traitIds.includes(trait),
       ),
   );
+
+  const techniquesPicked = techniques.filter(
+    (p) =>
+      (p.activation?.cost > 0 || p.recharge !== "unlimited") &&
+      (p.requirements?.requiredTraits ?? []).length === 0,
+  ).length;
 
   return (
     <div className="min-h-screen bg-stone-50 dark:bg-stone-950 p-4 sm:p-6 transition-colors duration-300">
@@ -548,7 +580,8 @@ export const CharacterDetails = () => {
                 {techniques.length > 0 && (
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-2">
-                      Techniques (from equipped weapons)
+                      Techniques ({techniquesPicked}/
+                      {constants.TECHNIQUE_PICKS[progression.level - 1]} picked)
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {techniques.map((technique) => (
@@ -562,22 +595,7 @@ export const CharacterDetails = () => {
                           >
                             {technique.name}
                           </Link>
-                          {/* Equipping the weapon isn't enough below the
-                              technique's level */}
-                          {constants.POWER_LEVEL_UNLOCKS[
-                            technique.requirements?.powerLevel ?? 1
-                          ] > progression.level ? (
-                            <span className="text-stone-400 dark:text-stone-500">
-                              Lv{" "}
-                              {
-                                constants.POWER_LEVEL_UNLOCKS[
-                                  technique.requirements?.powerLevel ?? 1
-                                ]
-                              }
-                            </span>
-                          ) : (
-                            renderUse(technique)
-                          )}
+                          {renderUse(technique)}
                         </span>
                       ))}
                     </div>
@@ -597,17 +615,37 @@ export const CharacterDetails = () => {
                 </p>
               ) : (
                 <div className="flex flex-wrap gap-2">
-                  {skills.map(({ skill, bonus }) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 text-sm text-emerald-800 dark:text-emerald-300 capitalize"
-                    >
-                      {skill}{" "}
-                      <span className="font-bold">
-                        {bonus > 0 ? `+${bonus}` : bonus}
+                  {skills.map(({ skill, bonus }) => {
+                    const fromGear =
+                      bonus -
+                      (ungearedSkills.find((s) => s.skill === skill)?.bonus ??
+                        0);
+                    const gearNote =
+                      fromGear !== 0
+                        ? `${fromGear > 0 ? "+" : ""}${fromGear} from gear`
+                        : undefined;
+                    return (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950/60 px-3 py-1 text-sm text-stone-700 dark:text-stone-300"
+                      >
+                        <span className="capitalize">{skill}</span>{" "}
+                        <span
+                          title={gearNote}
+                          className={`font-bold ${
+                            fromGear > 0
+                              ? "text-emerald-700 dark:text-emerald-400"
+                              : fromGear < 0
+                                ? "text-red-600 dark:text-red-400"
+                                : "text-stone-900 dark:text-stone-100"
+                          }`}
+                        >
+                          {bonus > 0 ? `+${bonus}` : bonus}
+                          {gearNote && <span className="sr-only"> ({gearNote})</span>}
+                        </span>
                       </span>
-                    </span>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -657,6 +695,7 @@ export const CharacterDetails = () => {
             <div className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm p-5 flex flex-col gap-4">
               <CharacterPlay
                 totals={totals}
+                ungeared={ungeared}
                 conditions={current.conditions}
                 constants={constants}
                 onResources={changeResources}
@@ -689,6 +728,11 @@ export const CharacterDetails = () => {
                     <div className="rounded-lg border px-3 py-1 bg-stone-50 dark:bg-stone-950/60 border-stone-200 dark:border-stone-800 divide-y divide-stone-100 dark:divide-stone-800">
                       {statKeys.map((key) => {
                         const value = totals[key];
+                        const fromGear = value - ungeared[key];
+                        const gearNote =
+                          fromGear !== 0
+                            ? `${fromGear > 0 ? "+" : ""}${fromGear} from gear`
+                            : undefined;
                         const signed = SIGNED_STATS.includes(key);
                         return (
                           <div
@@ -698,9 +742,19 @@ export const CharacterDetails = () => {
                             <span className="text-xs font-semibold text-stone-600 dark:text-stone-400">
                               {key.charAt(0).toUpperCase() + key.slice(1)}
                             </span>
-                            <span className="text-sm font-extrabold text-stone-900 dark:text-stone-100">
+                            <span
+                              title={gearNote}
+                              className={`text-sm font-extrabold ${
+                                fromGear > 0
+                                  ? "text-emerald-700 dark:text-emerald-400"
+                                  : fromGear < 0
+                                    ? "text-red-600 dark:text-red-400"
+                                    : "text-stone-900 dark:text-stone-100"
+                              }`}
+                            >
                               {signed && value >= 0 ? "+" : ""}
                               {value}
+                              {gearNote && <span className="sr-only"> ({gearNote})</span>}
                             </span>
                           </div>
                         );
